@@ -204,9 +204,35 @@ body {
 }
 
 /* Hollow display type for the marquee strips */
+/* #202020 on #0a0a0a measured about 1.5:1 — effectively invisible.
+   Brighter and slightly heavier so the strip actually reads. */
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1px var(--surface-3);
+  -webkit-text-stroke: 1.5px #4a4a4a;
+}
+
+/* Every third item picks up the brand, so the strip has rhythm */
+.outline-text-brand {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 82, 26, 0.65);
+}
+
+/* Fade the strip into the page at both ends instead of hard-cutting */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
 }
 
 @keyframes marquee-left {

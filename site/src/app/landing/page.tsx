@@ -20,6 +20,7 @@ import {
   credentials,
   mapsUrl,
   productLines,
+  QUOTE_MESSAGE,
   site,
   units,
   whatsappUrl,
@@ -483,7 +484,7 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <PillLink href="/quote">
+              <PillLink href={whatsappUrl(QUOTE_MESSAGE)} external>
                 Request a quote
                 <Arrow />
               </PillLink>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { credentials, site, whatsappUrl } from "@/lib/site";
+import { credentials, QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui";
 import { PerforationField } from "./PerforationField";
 
@@ -125,8 +125,10 @@ export function Hero() {
           className="hero-rise mt-11 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6"
           style={{ ["--rise-delay" as string]: "660ms" }}
         >
-          <Link
-            href="/quote"
+          <a
+            href={whatsappUrl(QUOTE_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
           >
             Request a quote
@@ -144,7 +146,7 @@ export function Hero() {
                 strokeLinejoin="round"
               />
             </svg>
-          </Link>
+          </a>
 
           <Link
             href="/tools/pattern-designer"

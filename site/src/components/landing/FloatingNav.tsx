@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
 
 /**
  * Floating pill nav — the landing page's only chrome.
@@ -51,12 +51,14 @@ export function FloatingNav() {
         >
           Products
         </Link>
-        <Link
-          href="/quote"
+        <a
+          href={whatsappUrl(QUOTE_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
           className="ml-1 rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover"
         >
           Get a quote
-        </Link>
+        </a>
       </nav>
       <span className="sr-only">{site.name}</span>
     </div>

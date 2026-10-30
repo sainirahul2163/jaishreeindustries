@@ -23,11 +23,12 @@ export const credentials = {
 } as const;
 
 export const contact = {
-  phonePrimary: "+918181815592",
-  phonePrimaryDisplay: "+91 81818 15592",
-  phoneSecondary: "+919320204154",
-  phoneSecondaryDisplay: "+91 93202 04154",
-  whatsapp: "918181815592",
+  /** The number enquiries should land on — WhatsApp and calls alike. */
+  phonePrimary: "+919320204154",
+  phonePrimaryDisplay: "+91 93202 04154",
+  phoneSecondary: "+918181815592",
+  phoneSecondaryDisplay: "+91 81818 15592",
+  whatsapp: "919320204154",
   email: "inder@jaishreegroup.in",
   emailAlt: "inderjangid@gmail.com",
 } as const;
@@ -172,6 +173,17 @@ export const productLines: ProductLine[] = [
     signature: { label: "Max sheet", value: "2200 × 4000 mm" },
   },
 ];
+
+/**
+ * Default enquiry text.
+ *
+ * Lives here rather than in a client component: importing a plain value
+ * from a "use client" module into a server component yields a client
+ * reference proxy, not the string — which silently serialises into the
+ * WhatsApp link as React internals.
+ */
+export const QUOTE_MESSAGE =
+  "Hello Jai Shree Industries, I'd like a quote. My requirement:";
 
 /** Pre-fills a WhatsApp enquiry. Tools pass a computed spec here. */
 export function whatsappUrl(message?: string) {
