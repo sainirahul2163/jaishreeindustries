@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { ButtonLink, WhatsAppIcon } from "./ui";
@@ -24,6 +25,7 @@ const navSecondary = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -40,6 +42,9 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // The landing page is immersive — its only chrome is the floating pill.
+  if (pathname === "/landing") return null;
 
   return (
     <>

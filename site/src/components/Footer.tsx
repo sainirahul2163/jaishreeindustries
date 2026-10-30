@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   contact,
   credentials,
@@ -30,7 +33,10 @@ const companyLinks = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
   const plant = units.find((u) => u.primary)!;
+
+  if (pathname === "/landing") return <LandingFooter />;
 
   return (
     <footer className="mt-auto border-t border-border bg-surface">
@@ -176,8 +182,39 @@ export function Footer() {
   );
 }
 
+/** Stripped-back footer for the landing page. */
+function LandingFooter() {
+  return (
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-5 px-5 py-10 text-center md:flex-row md:justify-between md:px-8 md:text-left lg:px-12">
+        <p className="text-[13px] font-semibold tracking-wide text-white">
+          JAI SHREE <span className="text-brand">INDUSTRIES</span>
+        </p>
+        <p className="tnum text-[11px] text-muted">
+          {credentials.iso} · GST {credentials.gst} · IEC {credentials.iec}
+        </p>
+        <div className="flex items-center gap-5 text-[13px]">
+          <Link href="/" className="text-secondary transition-colors hover:text-brand">
+            Full site →
+          </Link>
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-secondary transition-colors hover:text-brand"
+          >
+            WhatsApp →
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 /** Floating WhatsApp button — the primary conversion path in Indian B2B. */
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  if (pathname === "/landing") return null;
   return (
     <a
       href={`https://wa.me/${contact.whatsapp}`}
