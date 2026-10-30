@@ -1,0 +1,192 @@
+import Link from "next/link";
+import {
+  contact,
+  credentials,
+  mapsUrl,
+  productLines,
+  site,
+  units,
+} from "@/lib/site";
+import { WhatsAppIcon } from "./ui";
+
+/* Evaluated once at build time — Cache Components disallows
+   unstable values such as new Date() during render. */
+const BUILD_YEAR = new Date().getFullYear();
+
+const toolLinks = [
+  { href: "/tools/pattern-designer", label: "Pattern designer" },
+  { href: "/tools/demister-selector", label: "Demister selector" },
+];
+
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/materials", label: "Materials" },
+  { href: "/applications", label: "Industries" },
+  { href: "/resources", label: "Reference" },
+  { href: "/mumbai", label: "Across Mumbai" },
+  { href: "/certifications", label: "Certifications" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function Footer() {
+  const plant = units.find((u) => u.primary)!;
+
+  return (
+    <footer className="mt-auto border-t border-border bg-surface">
+      <div className="mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Identity */}
+          <div className="lg:col-span-4">
+            <p className="text-[15px] font-semibold tracking-tight text-white">
+              JAI SHREE <span className="text-brand">INDUSTRIES</span>
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-secondary">
+              {site.tagline}
+            </p>
+            <a
+              href={site.groupSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-block text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-brand"
+            >
+              A Jai Shree Group Company ↗
+            </a>
+          </div>
+
+          {/* Products */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs uppercase tracking-[0.14em] text-muted">
+              Products
+            </h3>
+            <ul className="mt-5 space-y-3">
+              {productLines.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="text-sm text-secondary transition-colors hover:text-white"
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tools + company */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs uppercase tracking-[0.14em] text-muted">
+              Tools
+            </h3>
+            <ul className="mt-5 space-y-3">
+              {toolLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-sm text-secondary transition-colors hover:text-white"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-8 text-xs uppercase tracking-[0.14em] text-muted">
+              Company
+            </h3>
+            <ul className="mt-5 space-y-3">
+              {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-sm text-secondary transition-colors hover:text-white"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Plant + contact */}
+          <div className="lg:col-span-4">
+            <h3 className="text-xs uppercase tracking-[0.14em] text-muted">
+              Plant
+            </h3>
+            <address className="mt-5 text-sm not-italic leading-relaxed text-secondary">
+              {plant.address.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+              <span className="block">
+                {plant.city} — {plant.pincode}
+              </span>
+            </address>
+
+            <div className="mt-5 flex flex-col gap-2 text-sm">
+              <a
+                href={`tel:${contact.phonePrimary}`}
+                className="tnum text-secondary transition-colors hover:text-white"
+              >
+                {contact.phonePrimaryDisplay}
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                className="text-secondary transition-colors hover:text-white"
+              >
+                {contact.email}
+              </a>
+              <a
+                href={mapsUrl(plant.mapQuery)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-brand"
+              >
+                Get directions ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="rule-fade my-12" />
+
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <p className="tnum text-[11px] leading-relaxed tracking-wide text-muted">
+            {credentials.iso}
+            <span className="mx-2 text-border-strong">·</span>
+            GST {credentials.gst}
+            <span className="mx-2 text-border-strong">·</span>
+            IEC {credentials.iec}
+          </p>
+          <p className="text-[11px] text-muted">
+            © {BUILD_YEAR} {site.name}. All rights reserved.
+            <span className="mx-2 text-border-strong">·</span>
+            <Link href="/privacy" className="transition-colors hover:text-secondary">
+              Privacy
+            </Link>
+            <span className="mx-2 text-border-strong">·</span>
+            <Link href="/terms" className="transition-colors hover:text-secondary">
+              Terms
+            </Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/** Floating WhatsApp button — the primary conversion path in Indian B2B. */
+export function WhatsAppFloat() {
+  return (
+    <a
+      href={`https://wa.me/${contact.whatsapp}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform duration-200 hover:scale-105"
+    >
+      <WhatsAppIcon className="h-7 w-7" />
+    </a>
+  );
+}

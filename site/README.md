@@ -1,0 +1,147 @@
+# Jai Shree Industries — website
+
+Mumbai / Bhayandar unit of Jai Shree Group.
+Target domain: **jaishreeindustries.co**
+
+Planning documents live in [`../docs/`](../docs/README.md).
+
+## Running
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+pnpm lint
+```
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript strict · Tailwind v4 · Geist / Geist Mono.
+All routes prerender as static.
+
+## Structure
+
+```
+src/
+  app/
+    layout.tsx              Root layout, metadata, Organization/LocalBusiness schema
+    page.tsx                Home
+    contact/                Three Mumbai units
+    quote/                  RFQ form
+    products/               Index + four line pages
+    applications/           Index + six sector pages
+    resources/              Index + five reference articles
+    mumbai/                 Index + eight locality pages
+    tools/                  Tools index
+      pattern-designer/     Full pattern designer
+      demister-selector/    Souders–Brown pad sizing
+    sitemap.ts, robots.ts   Generated at build
+    about/                  1985 story, timeline, group relationship
+    capabilities/           Limits, processes, full pattern library
+    materials/              Alloy reference and finishes
+    certifications/         ISO / GST / IEC explained, QC checks
+    {privacy,terms}/        Stubs
+  components/
+    Header.tsx              Credential strip + sticky nav + mobile menu
+    Footer.tsx              Footer + floating WhatsApp
+    Logo.tsx                Perforation-cell mark
+    PatternTeaser.tsx       Live pattern designer (client)
+    QuoteForm.tsx           RFQ → WhatsApp / email (client)
+    HolePatterns.tsx        The 10 brochure patterns drawn as SVG (server)
+    ResourceBlocks.tsx      Renders article blocks — tables, formulas, callouts
+    tools/
+      PatternDesigner.tsx   Full designer (client)
+      DemisterSelector.tsx  Pad sizing (client)
+      PatternSvg.tsx        Tiled pattern renderer with dimension lines
+      controls.tsx          Sliders, number fields, choice groups, verdict panel
+      useIsClient.tsx       Browser-only render gate + skeleton
+    SpecTable.tsx           Label / value / note spec rows
+    Faqs.tsx                FAQ list + FAQPage schema
+    ui.tsx                  Button, Section, SectionHeading, Spec, icons
+  lib/
+    site.ts                 Company facts — single source of truth
+    products.ts             Per-line copy, specs, applications, FAQs
+    materials.ts            Alloy reference — densities, corrosion, finishes
+    perforation.ts          Open-area, weight and manufacturability maths
+    demister.ts             Souders–Brown sizing and pad selection
+    applications.ts         Six sectors — what each specifies and why
+    resources.ts            Five reference articles as structured blocks
+    localities.ts           Eight Mumbai localities
+scripts/
+  verify.ts                 Numerical checks — `pnpm verify`
+```
+
+## Two conventions worth keeping
+
+**Orange is action, teal is computed.** `--brand` (`#e8521a`) marks brand and
+interaction. `--spec` (`#4ab8a8`) is used *only* for values the site calculated
+or published specs — open area, ligament, weight, capability limits. A number
+the user typed is white; a number we worked out is teal. Use the `<Spec>`
+component and the `.tnum` class for these.
+
+**`lib/site.ts` is the only place company facts live.** Addresses, GST, IEC,
+phone numbers and product lines are all there. Nothing is hardcoded in a page.
+
+## Verified against source
+
+`pnpm verify` checks the maths numerically and fails the run on any mismatch:
+
+- every open-area formula against the brochure's printed constants (90.69, 78.54, 100, 0.215)
+- a sanity case — hexagons at pitch = across-flats must tile to exactly 100%
+- the worked example: Ø5 mm round on 8 mm 60° pitch, SS 304, 2 mm, 1250 × 2500 mm
+  → 35.4% open, 3.0 mm ligament, 53,704 holes, 49.56 kg gross, 32.84 kg net, 10.24 kg/m²
+- Souders–Brown K factors, V_max, pad area, segmentation, and that the
+  suggested larger vessel actually brings loading back under 85%
+
+Open area is computed as hole area ÷ cell area rather than as a table of
+special cases. That single model reproduces all five printed formulas and
+extends cleanly to shapes the brochure does not tabulate.
+
+## Why the tools render client-only
+
+Both read initial state from the URL (and the designer from `localStorage`),
+which cannot be done during a server render without a hydration mismatch.
+`useIsClient()` uses `useSyncExternalStore` to gate on the browser, so state
+is initialised lazily from `window` with no `setState` inside an effect. The
+page's own content — heading, copy, FAQs, schema — is still server-rendered,
+so nothing SEO-relevant depends on JavaScript.
+
+## Local SEO: one page per locality, not per permutation
+
+`/mumbai/<locality>` covers eight areas — Bhayandar, Vasai-Virar,
+Palghar-Boisar, Thane, Navi Mumbai, Taloja, Masjid Bunder and Andheri. These
+are **not** locality × product permutations. Forty thin pages saying the same
+thing with the place name swapped is a liability; eight that say something true
+about each area is an asset. Every entry carries a real industrial character,
+a real distance from the plant, and the product mix that area genuinely orders
+— Taloja gets 316L process internals, Andheri gets facade panels.
+
+Add a locality only when you can write all three honestly.
+
+## Still to do
+
+- **PDF export** from the spec sheet (currently copy-to-clipboard + WhatsApp).
+- **/projects — deliberately not built.** Case studies need real photographs
+  and client permission. An empty or invented case-study page is worse than
+  none, so this is blocked on client content rather than on code.
+- **Phase 5** — sitemap, robots, redirects, Google Business Profile, analytics.
+- **Drawing upload** on the RFQ form needs a serverless endpoint; the form
+  currently hands off to WhatsApp and email, which works without a backend.
+- **Confirm with the client**: the `minLigamentFactor` of 0.7 in
+  `lib/perforation.ts` (industry default, not yet checked against their
+  tooling), and the founder/plant-year conflict in the history copy.
+- **Have a process engineer review** the demister K factors and the pressure
+  drop estimate, which is scaled from a nominal figure rather than a vendor curve.
+- **Real photography** — the site uses generated SVG patterns as placeholders
+  for the facade and factory imagery.
+- **Certificate scans** — the certifications page states these are available on
+  request; publishing the ISO scan would be stronger.
+
+## Hole patterns
+
+`components/HolePatterns.tsx` draws all ten standard patterns from the group
+brochure (p.5) as tiled SVG rather than photographs — round 60°/45°, straight
+round, square staggered and straight, hexagonal, ornamental, side- and
+end-staggered slots, straight rectangular. They scale cleanly, theme with the
+page, and ship no JavaScript. `<HolePatternGallery only={[...]} />` filters to
+the patterns relevant to a given product line.

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Jai Shree Industries — design tokens
+   Palette inherited from jaishreegroup.com for family consistency.
+   One addition: --spec (teal) used ONLY for computed/technical
+   output, so a number the user typed reads differently from a
+   number the site calculated.
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --background: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --surface-3: #202020;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+
+  /* Brand — action and identity */
+  --brand: #e8521a;
+  --brand-hover: #ff6b35;
+  --brand-dim: #8a3010;
+
+  /* Text */
+  --foreground: #ffffff;
+  --text-secondary: #a0a0a0;
+  /* Lightened from the group site's #666666, which measures 3.45:1 on
+     this background and fails WCAG AA for the small labels it carries.
+     #8a8a8a clears 5.0:1 on background, surface and surface-2. */
+  --text-muted: #8a8a8a;
+
+  /* Spec — computed values only */
+  --spec: #4ab8a8;
+  --spec-dim: #2d7a70;
+  --spec-faint: #1a3d38;
+
+  /* Validation */
+  --ok: #4ab8a8;
+  --warn: #e8a51a;
+  --fail: #e8521a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-dim: var(--brand-dim);
+
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-spec: var(--spec);
+  --color-spec-dim: var(--spec-dim);
+  --color-spec-faint: var(--spec-faint);
+
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-fail: var(--fail);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ---------- base ---------- */
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--spec);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- utilities ---------- */
+
+/* Numeric / spec output — always mono, always tabular */
+.tnum {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section eyebrow label */
+.eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* Perforation texture — the brand's own material, used as background */
+.perf-bg {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.055) 1.6px,
+    transparent 1.7px
+  );
+  background-size: 14px 14px;
+}
+
+.perf-bg-lg {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.04) 2.5px,
+    transparent 2.6px
+  );
+  background-size: 26px 26px;
+}
+
+/* Hairline rule that fades at both ends */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-strong) 15%,
+    var(--border-strong) 85%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
