@@ -252,3 +252,76 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Hero entrance ---------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* The brand line's gradient drifts, so the headline is never quite static */
+@keyframes brand-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.display-brand {
+  background-size: 200% 100%;
+  animation: brand-drift 9s ease-in-out infinite;
+}
+
+/* When an element carries both, the shorthand would otherwise drop one —
+   declare them together so the line rises in AND the gradient drifts. */
+.display-brand.hero-rise {
+  animation:
+    hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0ms)
+      forwards,
+    brand-drift 9s ease-in-out infinite;
+}
+
+/* Soft pulse on the badge dot */
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(232, 82, 26, 0.5);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 5px rgba(232, 82, 26, 0);
+  }
+}
+
+.live-dot {
+  animation: live-dot 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    opacity: 1;
+    animation: none;
+  }
+  .display-brand,
+  .display-brand.hero-rise,
+  .live-dot {
+    animation: none;
+  }
+}

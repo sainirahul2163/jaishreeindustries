@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { credentials, site, whatsappUrl } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui";
+import { PerforationField } from "./PerforationField";
 
 /**
  * Hero.
@@ -50,26 +51,14 @@ export function Hero() {
 
   const cx = `${pos.x * 100}%`;
   const cy = `${pos.y * 100}%`;
-  const spotlight = `radial-gradient(circle 300px at ${cx} ${cy}, #000 0%, rgba(0,0,0,0.55) 40%, transparent 70%)`;
 
   return (
     <section
       ref={ref}
       className="relative flex min-h-[92svh] items-center overflow-hidden border-b border-border"
     >
-      {/* 1 — neutral grid */}
-      <div className="dot-grid absolute inset-0" aria-hidden="true" />
-
-      {/* 2 — brand grid, revealed under the pointer */}
-      <div
-        className="dot-grid-brand absolute inset-0 transition-opacity duration-500"
-        aria-hidden="true"
-        style={{
-          opacity: active ? 1 : 0,
-          maskImage: spotlight,
-          WebkitMaskImage: spotlight,
-        }}
-      />
+      {/* 1 + 2 — the sheet itself: breathing wave, cursor pool, laser sweep */}
+      <PerforationField />
 
       {/* 3 — ambient glow */}
       <div
@@ -89,8 +78,11 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-24 md:px-8 md:py-28 lg:px-12">
         {/* Badge */}
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-brand/30 bg-brand/5 px-4 py-2 text-[11px] tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <p
+          className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-brand/30 bg-brand/5 px-4 py-2 text-[11px] tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs"
+          style={{ ["--rise-delay" as string]: "60ms" }}
+        >
+          <span className="live-dot h-1.5 w-1.5 rounded-full bg-brand" />
           EST. {site.established}
           <span className="text-brand/50">—</span>
           BHAYANDAR, MUMBAI
@@ -100,18 +92,39 @@ export function Hero() {
 
         {/* Headline */}
         <h1 className="display mt-8 text-[clamp(2.75rem,10.5vw,7.5rem)] text-white">
-          <span className="block">Every sheet</span>
-          <span className="display-ghost block">built to</span>
-          <span className="display-brand block">your drawing</span>
+          <span
+            className="hero-rise block"
+            style={{ ["--rise-delay" as string]: "160ms" }}
+          >
+            Every sheet
+          </span>
+          <span
+            className="hero-rise display-ghost block"
+            style={{ ["--rise-delay" as string]: "280ms" }}
+          >
+            built to
+          </span>
+          <span
+            className="hero-rise display-brand block"
+            style={{ ["--rise-delay" as string]: "400ms" }}
+          >
+            your drawing
+          </span>
         </h1>
 
-        <p className="mt-9 max-w-xl text-pretty text-base leading-relaxed text-secondary sm:text-lg">
+        <p
+          className="hero-rise mt-9 max-w-xl text-pretty text-base leading-relaxed text-secondary sm:text-lg"
+          style={{ ["--rise-delay" as string]: "540ms" }}
+        >
           Forty years in Bhayandar. Three factory bays. One honest answer on
           every drawing — including the ones we tell you we cannot make.
         </p>
 
         {/* CTAs */}
-        <div className="mt-11 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+        <div
+          className="hero-rise mt-11 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6"
+          style={{ ["--rise-delay" as string]: "660ms" }}
+        >
           <Link
             href="/quote"
             className="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
