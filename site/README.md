@@ -145,3 +145,34 @@ round, square staggered and straight, hexagonal, ornamental, side- and
 end-staggered slots, straight rectangular. They scale cleanly, theme with the
 page, and ship no JavaScript. `<HolePatternGallery only={[...]} />` filters to
 the patterns relevant to a given product line.
+
+## /analytics — client-facing dashboard
+
+A private dashboard at `/analytics` reading Vercel Web Analytics server-side,
+so the client can see traffic and conversions without a Vercel account.
+
+It needs four environment variables (Vercel → Project → Settings →
+Environment Variables). Until they exist the page shows its own setup notice
+rather than erroring:
+
+| Variable | What it is |
+|---|---|
+| `VERCEL_ANALYTICS_TOKEN` | Vercel API token with read access to the team |
+| `VERCEL_ANALYTICS_PROJECT` | `prj_NATS224WhxMnxdCzi4eI6VgKJY2X` |
+| `VERCEL_ANALYTICS_TEAM` | `team_ZWdMIqDaphvHUJzdxPpVlZy3` |
+| `ANALYTICS_PASSWORD` | Shared password for the page |
+
+**Add the token yourself in the Vercel dashboard.** It grants access to the
+account, so it should not be pasted into a chat, a commit, or a file.
+
+Web Analytics must also be enabled: Vercel → Project → Analytics → Enable.
+
+**Security notes.** The route is `noindex, nofollow`, excluded from
+`sitemap.ts`, and gated by a password held only in the environment — the
+cookie stores a SHA-256 derivation, never the password, and is compared with
+`timingSafeEqual`. The API token is read inside a server component and never
+serialised to the client; this is verified by grepping the rendered HTML.
+
+This is the one dynamic route on an otherwise fully static site. Under Cache
+Components, `export const dynamic = "force-dynamic"` is rejected — the
+supported equivalent is `await connection()` plus `export const instant = false`.
