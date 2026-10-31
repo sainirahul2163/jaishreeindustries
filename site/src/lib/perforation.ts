@@ -516,8 +516,17 @@ export function patternFromQuery(
       material && material in DENSITIES ? material : DEFAULT_PATTERN.material,
     sheetWidth: num("w", DEFAULT_PATTERN.sheetWidth),
     sheetLength: num("l", DEFAULT_PATTERN.sheetLength),
-    margin: Number(params.get("mg")) >= 0 ? Number(params.get("mg")) : DEFAULT_PATTERN.margin,
+    // Margin is the one field where 0 is legitimate, so it cannot use num().
+    // Number(null) is 0 and 0 >= 0, so a missing param previously read as a
+    // zero margin and silently inflated hole count and net weight.
+    margin: marginFromQuery(params.get("mg")),
   };
+}
+
+function marginFromQuery(raw: string | null): number {
+  if (raw === null || raw.trim() === "") return DEFAULT_PATTERN.margin;
+  const v = Number(raw);
+  return Number.isFinite(v) && v >= 0 ? v : DEFAULT_PATTERN.margin;
 }
 
 /** Everything the UI and the spec sheet need, computed once. */

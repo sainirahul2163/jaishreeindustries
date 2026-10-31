@@ -9,6 +9,7 @@ Target domain: **jaishreeindustries.co**
 | [01-BRAND-AND-CONTENT.md](01-BRAND-AND-CONTENT.md) | Positioning, brand relationship to the group, voice, messaging pillars, product architecture, content to commission from the client. |
 | [02-TECHNICAL-SPEC.md](02-TECHNICAL-SPEC.md) | Stack, design tokens, sitemap, page anatomy, SEO and schema, performance budget, accessibility, build phases. |
 | [03-TOOLS-SPEC.md](03-TOOLS-SPEC.md) | Engineering spec for the two flagship tools — formulas, manufacturability rules, outputs. Worked examples verified. |
+| [04-AUDIT-2026-10-31.md](04-AUDIT-2026-10-31.md) | End-to-end audit: security headers, bugs, missing pieces, and a prioritised fix order. Measured, not assumed. |
 
 ## Source material
 
