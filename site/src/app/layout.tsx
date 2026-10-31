@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -15,8 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      "Perforated Aluminium Facade, Jali & Demister Pads — Mumbai | Jai Shree Industries",
-    template: "%s | Jai Shree Industries",
+      "Perforated Facade, Jali & Demister Pads — Mumbai | Jai Shree",
+    // 12 chars rather than 23 — titles have ~53 to work with before
+    // Google truncates at roughly 65.
+    template: "%s | Jai Shree",
   },
   description:
     "Architectural perforated metal, expanded jali, ceiling mesh and demister pads from Bhayandar, Mumbai. ISO 9001:2015. Built to your drawing since 1985.",
@@ -109,6 +113,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppFloat />
         <OrganizationSchema />
+        {/* Cookieless, no cross-site identifiers. Both are same-origin on
+            Vercel (/_vercel/insights, /_vercel/speed-insights), so the CSP's
+            script-src 'self' already covers them. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

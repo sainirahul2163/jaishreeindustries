@@ -5,9 +5,9 @@ import { productDetails, productSlugs } from "@/lib/products";
 import { productLines } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Products — perforated sheet, jali, filtration media",
+  title: "Products — facade, jali & filtration media",
   description:
-    "Four product lines from Bhayandar, Mumbai: architectural facade and jali, filtration media and demister pads, specialty alloys and fine perforation, and custom work to drawing.",
+    "Four lines from Bhayandar, Mumbai: architectural facade and jali, filtration media, specialty alloys, and custom work to drawing.",
   alternates: { canonical: "/products" },
 };
 

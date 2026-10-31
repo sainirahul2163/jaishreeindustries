@@ -25,9 +25,9 @@ export const applications: Application[] = [
   {
     slug: "architecture-facades",
     name: "Architecture & facades",
-    metaTitle: "Perforated Metal for Architecture & Facades — Mumbai",
+    metaTitle: "Perforated Metal for Facades — Mumbai",
     metaDescription:
-      "Perforated aluminium facade panels, expanded jali, ceiling mesh and screens for architects and facade contractors in Mumbai. Specified by open area and daylight.",
+      "Perforated aluminium facade panels, expanded jali and ceiling mesh for architects and facade contractors in Mumbai. Specified by open area.",
     lead: "Ventilated facades, jali screens, ceiling systems and balustrade infill — specified by open area and daylight rather than by part number.",
     body: [
       "Architectural perforation is really a daylight calculation. Open area governs how much light passes, how far the facade can be seen through, and how much solar gain the building takes. Everything else — hole shape, pitch, finish — follows from that decision.",
@@ -69,7 +69,7 @@ export const applications: Application[] = [
   {
     slug: "petrochemical",
     name: "Petrochemical & refining",
-    metaTitle: "Demister Pads & Perforated Internals for Refineries — Mumbai",
+    metaTitle: "Demister Pads for Refineries — Mumbai",
     metaDescription:
       "Knitted mesh demister pads, separator internals and filter screens in SS 316L and Monel for refineries and petrochemical plants across the Mumbai belt.",
     lead: "Demister pads, separator internals and filter screens for the refineries and petrochemical plants around Mumbai and the Tarapur belt.",
@@ -112,7 +112,7 @@ export const applications: Application[] = [
   {
     slug: "pharmaceutical",
     name: "Pharmaceutical",
-    metaTitle: "Perforated Screens & Sieves for Pharmaceutical Plants — Mumbai",
+    metaTitle: "Pharma Screens & Sieve Plates — Mumbai",
     metaDescription:
       "Perforated screens, sieve plates and clean-room panels in SS 316L for pharmaceutical manufacturers across Mumbai, Taloja, Tarapur and the Thane belt.",
     lead: "Sieve plates, screens and clean-room panels in 316L — for an industry where the finish matters as much as the hole.",
@@ -155,9 +155,9 @@ export const applications: Application[] = [
   {
     slug: "food-processing",
     name: "Food processing",
-    metaTitle: "Huller Screens, De-stoners & Food Processing Screens — Mumbai",
+    metaTitle: "Huller Screens & De-stoners — Mumbai",
     metaDescription:
-      "Huller screens, dimple de-stoners, herringbone screens and perforated trays for rice, grain, sugar and food processing machinery. Made to drawing in Bhayandar, Mumbai.",
+      "Huller screens, dimple de-stoners, herringbone screens and perforated trays for rice, grain and sugar machinery. Made to drawing in Mumbai.",
     lead: "Huller screens, de-stoners, herringbone screens and perforated trays — the specialist shapes that grain and sugar machinery runs on.",
     body: [
       "This is the oldest kind of work the group does, and the least catalogue-like. Huller screens for rice mills, dimple plates for de-stoning, herringbone screens for sugar, perforated trays for drying — most of it arrives as a drawing or a worn-out part to copy.",
@@ -199,7 +199,7 @@ export const applications: Application[] = [
   {
     slug: "water-treatment",
     name: "Water & effluent treatment",
-    metaTitle: "Intake Screens & Strainer Baskets for Water Treatment — Mumbai",
+    metaTitle: "Intake Screens & Strainer Baskets — Mumbai",
     metaDescription:
       "Perforated intake screens, strainer baskets, filter underdrains and effluent screens in SS 316 and Monel for water and effluent treatment plants in Mumbai.",
     lead: "Intake screens, strainer baskets, underdrain plate and effluent screening — where corrosion is constant rather than occasional.",
@@ -242,7 +242,7 @@ export const applications: Application[] = [
   {
     slug: "marine-export",
     name: "Marine & export",
-    metaTitle: "Monel & SS 316 Perforated Metal for Marine and Export — Mumbai",
+    metaTitle: "Monel & SS 316 for Marine Duty — Mumbai",
     metaDescription:
       "Monel and SS 316L perforated sheet and mesh for marine and offshore duty, with export documentation handled in-house. IEC 0304084174. Bhayandar, Mumbai.",
     lead: "Monel and 316L for seawater duty, with the export paperwork handled in-house rather than through an agent.",

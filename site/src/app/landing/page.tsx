@@ -27,8 +27,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Jai Shree Industries — Architectural Metal & Filtration, Bhayandar Mumbai",
+  title: "Architectural Metal & Filtration — Bhayandar, Mumbai",
   description:
     "Perforated aluminium facade, expanded jali, ceiling mesh and demister pads from Bhayandar, Mumbai. Built to your drawing since 1985. ISO 9001:2015.",
   alternates: { canonical: "/landing" },

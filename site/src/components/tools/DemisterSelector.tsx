@@ -15,6 +15,7 @@ import {
   type Service,
 } from "@/lib/demister";
 import { credentials, site, whatsappUrl } from "@/lib/site";
+import { track } from "@/lib/track";
 import { ButtonLink, WhatsAppIcon } from "@/components/ui";
 import {
   ChoiceGroup,
@@ -127,6 +128,7 @@ function Selector() {
       await navigator.clipboard.writeText(
         `${datasheet}\n\n${window.location.href}`,
       );
+      track("spec_copied", { tool: "demister-selector", verdict });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -317,6 +319,13 @@ function Selector() {
                 href={whatsappUrl(datasheet)}
                 external
                 className="flex-1 !py-2.5"
+                onClick={() =>
+                  track("sizing_sent", {
+                    service: input.service,
+                    material: r.material.material,
+                    flooding: r.flooding,
+                  })
+                }
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Send this sizing

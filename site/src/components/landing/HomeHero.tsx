@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { credentials, QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui";
+import { track } from "@/lib/track";
 import { PerforationField } from "./PerforationField";
 
 /**
@@ -83,6 +84,7 @@ export function HomeHero() {
             href={whatsappUrl(QUOTE_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track("quote_whatsapp", { from: "home-hero" })}
             className="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
           >
             <WhatsAppIcon className="h-5 w-5" />

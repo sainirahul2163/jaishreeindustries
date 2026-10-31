@@ -6,9 +6,9 @@ import { Section } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Perforated sheet pattern designer & open area calculator",
+  title: "Pattern designer & open area calculator",
   description:
-    "Design a perforation pattern and see it drawn at true proportion. Computes open area, ligament, hole count and weight, and checks the design against real tooling limits.",
+    "Design a perforation pattern drawn at true proportion. Computes open area, ligament, hole count and weight against real tooling limits.",
   alternates: { canonical: "/tools/pattern-designer" },
 };
 

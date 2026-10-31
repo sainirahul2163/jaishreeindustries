@@ -6,7 +6,7 @@ import { applications } from "@/lib/applications";
 export const metadata: Metadata = {
   title: "Industries we supply",
   description:
-    "Perforated metal, expanded jali and filtration media for architecture, petrochemical, pharmaceutical, food processing, water treatment and marine applications from Mumbai.",
+    "Perforated metal, expanded jali and filtration media for architecture, petrochemical, pharmaceutical, food, water and marine duty.",
   alternates: { canonical: "/applications" },
 };
 

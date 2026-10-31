@@ -37,7 +37,7 @@ export const localities: Locality[] = [
     name: "Bhayandar",
     district: "Mira-Bhayandar, Thane",
     distanceKm: 0,
-    metaTitle: "Perforated Sheet Manufacturer in Bhayandar — Jai Shree Industries",
+    metaTitle: "Perforated Sheet Manufacturer, Bhayandar",
     metaDescription:
       "Perforated sheet, expanded metal jali and demister pads made in Bhayandar East since 1985. Factory L-8, L-9 and L-11, Swastik Industrial Estate. ISO 9001:2015.",
     lead: "This is where the plant is. Three bays of Swastik Industrial Estate on Goddev Road, perforating metal since 1985.",
@@ -72,9 +72,9 @@ export const localities: Locality[] = [
     name: "Vasai & Virar",
     district: "Palghar",
     distanceKm: 15,
-    metaTitle: "Perforated Sheet & Expanded Metal Supplier — Vasai, Virar",
+    metaTitle: "Perforated Sheet Supplier — Vasai & Virar",
     metaDescription:
-      "Perforated sheet, expanded metal and fabrication screens delivered to Vasai, Virar and the Vasai East industrial belt from our Bhayandar plant, about 15 km away.",
+      "Perforated sheet, expanded metal and fabrication screens delivered to Vasai, Virar and the Vasai East belt from our Bhayandar plant.",
     lead: "The Vasai East industrial belt is the nearest large concentration of fabrication and engineering work to our plant — close enough that delivery is routine rather than scheduled.",
     character: [
       "Vasai East carries one of the region's larger clusters of small-scale engineering, fabrication and chemical units",
@@ -107,9 +107,9 @@ export const localities: Locality[] = [
     name: "Palghar & Boisar",
     district: "Palghar",
     distanceKm: 55,
-    metaTitle: "Perforated Screens & Filtration for Tarapur MIDC — Palghar, Boisar",
+    metaTitle: "Perforated Screens — Tarapur MIDC, Palghar",
     metaDescription:
-      "Perforated screens, filter elements and demister pads in SS 316L for chemical and pharmaceutical plants at Tarapur MIDC, Boisar and Palghar. Group unit in Palghar West.",
+      "Perforated screens, filter elements and demister pads in SS 316L for chemical and pharmaceutical plants at Tarapur MIDC, Boisar and Palghar.",
     lead: "Tarapur MIDC is one of Maharashtra's heaviest concentrations of chemical and pharmaceutical manufacturing — and the group has its own unit in Palghar West.",
     character: [
       "Tarapur MIDC at Boisar holds a dense cluster of chemical, dyestuff, pharmaceutical and engineering plants",
@@ -142,7 +142,7 @@ export const localities: Locality[] = [
     name: "Thane",
     district: "Thane",
     distanceKm: 25,
-    metaTitle: "Perforated Metal Supplier in Thane — Wagle Estate & Around",
+    metaTitle: "Perforated Metal Supplier — Thane",
     metaDescription:
       "Perforated sheet, expanded metal and custom screens for Wagle Estate and the Thane engineering belt, delivered from our Bhayandar plant about 25 km away.",
     lead: "Wagle Estate and the surrounding belt hold a long-established mix of engineering, electrical and packaging manufacture — steady, specification-driven work.",
@@ -177,7 +177,7 @@ export const localities: Locality[] = [
     name: "Navi Mumbai",
     district: "Thane",
     distanceKm: 45,
-    metaTitle: "Perforated Sheet Supplier in Navi Mumbai — Turbhe, Rabale, MIDC",
+    metaTitle: "Perforated Sheet Supplier — Navi Mumbai",
     metaDescription:
       "Perforated sheet, expanded metal and process screens for the Turbhe, Rabale and Mahape MIDC belt in Navi Mumbai, supplied from our Bhayandar plant.",
     lead: "The Turbhe–Rabale–Mahape corridor is a planned engineering belt with a strong OEM and electronics presence — drawing-led work with tolerances that matter.",
@@ -212,9 +212,9 @@ export const localities: Locality[] = [
     name: "Taloja",
     district: "Raigad",
     distanceKm: 65,
-    metaTitle: "Process Screens & Demister Pads for Taloja MIDC — Mumbai",
+    metaTitle: "Process Screens & Demister Pads — Taloja",
     metaDescription:
-      "SS 316L perforated screens, filter elements and knitted mesh demister pads for chemical and pharmaceutical plants at Taloja MIDC, supplied from Bhayandar, Mumbai.",
+      "SS 316L perforated screens, filter elements and knitted mesh demister pads for chemical and pharmaceutical plants at Taloja MIDC.",
     lead: "Taloja MIDC is chemical and pharmaceutical territory, and the work that comes from it is almost entirely process internals in corrosion-resistant grades.",
     character: [
       "Taloja MIDC carries a heavy concentration of chemical, pharmaceutical and dyestuff manufacturing",
@@ -247,7 +247,7 @@ export const localities: Locality[] = [
     name: "Masjid Bunder",
     district: "Mumbai City",
     distanceKm: 45,
-    metaTitle: "Perforated Sheet & Wire Mesh at Masjid Bunder — Jai Shree Filtration",
+    metaTitle: "Perforated Sheet & Wire Mesh — Masjid Bunder",
     metaDescription:
       "Jai Shree Filtration, Khadak Street, Masjid Bunder — the group's Mumbai trade counter for perforated sheet, wire mesh and filtration products. Since 1970.",
     lead: "Masjid Bunder is Mumbai's steel and hardware market, and the group's trade counter — Jai Shree Filtration — has been on Khadak Street for decades.",
@@ -282,9 +282,9 @@ export const localities: Locality[] = [
     name: "Andheri & western suburbs",
     district: "Mumbai Suburban",
     distanceKm: 30,
-    metaTitle: "Architectural Perforated Metal — Andheri & Western Suburbs, Mumbai",
+    metaTitle: "Architectural Perforated Metal — Andheri",
     metaDescription:
-      "Perforated aluminium facade panels, ceiling mesh and decorative screens for architects, interior contractors and fit-out firms across Andheri and the western suburbs.",
+      "Perforated aluminium facade panels, ceiling mesh and decorative screens for architects and fit-out firms across Andheri and the suburbs.",
     lead: "Andheri and the western suburbs are where the architects and fit-out contractors are — so the work from here is architectural rather than industrial.",
     character: [
       "Andheri MIDC holds light engineering and media production, but the dominant demand is commercial fit-out",

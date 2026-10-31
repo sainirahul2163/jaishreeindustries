@@ -37,9 +37,9 @@ export const resources: Resource[] = [
   {
     slug: "open-area-formulas",
     title: "Open area formulas for perforated sheet",
-    metaTitle: "Perforated Sheet Open Area Formulas & Worked Examples",
+    metaTitle: "Open Area Formulas for Perforated Sheet",
     metaDescription:
-      "Every open area formula for perforated metal — round, square, hexagonal, slot and rectangular holes, staggered and straight pitch — with worked examples and the single model behind them.",
+      "Every open area formula for perforated metal — round, square, hex, slot and rectangular holes, staggered and straight pitch — with worked examples.",
     lead: "Every pattern reduces to one idea: hole area divided by the area of the cell that contains it. Here is that model, the formulas it produces, and how to check your own numbers.",
     readingMinutes: 6,
     updated: "2026-10-30",
@@ -174,9 +174,9 @@ export const resources: Resource[] = [
   {
     slug: "perforation-spec-guide",
     title: "How to write a perforation spec that can be quoted",
-    metaTitle: "How to Specify Perforated Sheet — A Buyer's Guide",
+    metaTitle: "How to Specify Perforated Sheet",
     metaDescription:
-      "What a perforated sheet enquiry needs to contain to get a firm price: hole shape, pitch, material, thickness, sheet size, finish and tolerance — and the three rules that make a design unmakeable.",
+      "What a perforated sheet enquiry needs to get a firm price — and the three rules that quietly decide whether a drawing can be made at all.",
     lead: "Most enquiries arrive missing the same four things. Here is what to include, and the three rules that quietly decide whether a drawing can be made at all.",
     readingMinutes: 5,
     updated: "2026-10-30",
@@ -267,9 +267,9 @@ export const resources: Resource[] = [
   {
     slug: "demister-pad-sizing-guide",
     title: "Sizing a demister pad with Souders–Brown",
-    metaTitle: "Demister Pad Sizing Guide — Souders–Brown Explained",
+    metaTitle: "Demister Pad Sizing: Souders–Brown",
     metaDescription:
-      "How to size a knitted mesh demister pad: the Souders–Brown equation, K factors by service and orientation, pad density and wire selection, pressure drop and segmentation.",
+      "How to size a knitted mesh demister pad: the Souders–Brown equation, K factors by service, pad density, wire selection and pressure drop.",
     lead: "A mist eliminator is a simple object with an unforgiving specification. Size it above its capacity and it floods; below, and it is money spent on pressure drop.",
     readingMinutes: 7,
     updated: "2026-10-30",
@@ -394,9 +394,9 @@ export const resources: Resource[] = [
   {
     slug: "ss304-vs-ss316",
     title: "SS 304 or SS 316: choosing without overspending",
-    metaTitle: "SS 304 vs SS 316 for Perforated Metal — Which to Specify",
+    metaTitle: "SS 304 vs SS 316: Which to Specify",
     metaDescription:
-      "When 304 is sufficient and when 316 is essential for perforated sheet and mesh: chlorides, coastal exposure, welding, cost difference and the L grades explained.",
+      "When 304 is sufficient and when 316 is essential: chlorides, coastal exposure, welding, cost difference and the L grades explained.",
     lead: "316 costs meaningfully more than 304 and is specified far more often than it is needed — and occasionally not specified when it is essential.",
     readingMinutes: 4,
     updated: "2026-10-30",
@@ -489,9 +489,9 @@ export const resources: Resource[] = [
   {
     slug: "facade-perforation-daylight",
     title: "Open area, daylight and privacy in perforated facades",
-    metaTitle: "Perforated Facade Open Area — Daylight & Privacy Guide",
+    metaTitle: "Perforated Facade Open Area & Daylight",
     metaDescription:
-      "How open area governs daylight, transparency, solar shading and privacy in perforated metal facades, and how to choose a pattern that behaves the way the drawing intends.",
+      "How open area governs daylight, transparency, solar shading and privacy in perforated facades — and how to choose a pattern that behaves.",
     lead: "A perforated facade does four things at once — shades, screens, ventilates and is seen. Open area is the single number that trades them against each other.",
     readingMinutes: 5,
     updated: "2026-10-30",

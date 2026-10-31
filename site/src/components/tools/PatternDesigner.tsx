@@ -19,6 +19,7 @@ import {
   type Shape,
 } from "@/lib/perforation";
 import { credentials, site, whatsappUrl } from "@/lib/site";
+import { track } from "@/lib/track";
 import { ButtonLink, WhatsAppIcon } from "@/components/ui";
 import {
   ChoiceGroup,
@@ -144,6 +145,7 @@ function Designer() {
       await navigator.clipboard.writeText(
         `${specSheet}\n\n${window.location.href}`,
       );
+      track("spec_copied", { tool: "pattern-designer", verdict: r.verdict });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -411,7 +413,10 @@ function Designer() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setPattern(fix)}
+                    onClick={() => {
+                      track("fix_applied", { from: r.verdict });
+                      setPattern(fix);
+                    }}
                     className="mt-3 rounded-md border border-brand bg-brand/10 px-3 py-1.5 text-xs text-white transition-colors hover:bg-brand/20"
                   >
                     Apply this correction
@@ -426,6 +431,15 @@ function Designer() {
                 href={whatsappUrl(specSheet)}
                 external
                 className="flex-1 !py-2.5"
+                onClick={() =>
+                  track("spec_sent", {
+                    shape: pattern.shape,
+                    material: pattern.material,
+                    thickness: pattern.thickness,
+                    openArea: Math.round(r.openArea),
+                    verdict: r.verdict,
+                  })
+                }
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Send this spec

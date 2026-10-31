@@ -6,7 +6,7 @@ import { resources } from "@/lib/resources";
 export const metadata: Metadata = {
   title: "Technical reference",
   description:
-    "Reference articles on perforated metal: open area formulas, how to write a spec that can be quoted, demister pad sizing, SS 304 vs 316, and facade daylight design.",
+    "Reference on perforated metal: open area formulas, writing a spec that can be quoted, demister sizing, SS 304 vs 316, facade daylight.",
   alternates: { canonical: "/resources" },
 };
 

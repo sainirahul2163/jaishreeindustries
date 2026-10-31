@@ -11,7 +11,7 @@ import { finishes, materials } from "@/lib/materials";
 export const metadata: Metadata = {
   title: "Materials — alloys, densities & finishes",
   description:
-    "Alloy reference for perforated metal: SS 304, SS 316L, Monel, titanium, aluminium, copper, brass. Densities, corrosion resistance, typical use and finish options.",
+    "Alloy reference for perforated metal: SS 304, SS 316L, Monel, titanium, aluminium, copper and brass. Densities, corrosion and finishes.",
   alternates: { canonical: "/materials" },
 };
 

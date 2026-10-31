@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { contact, productLines, whatsappUrl } from "@/lib/site";
+import { track } from "@/lib/track";
 import { ButtonLink, WhatsAppIcon } from "./ui";
 
 const field =
@@ -158,6 +159,9 @@ export function QuoteForm() {
           external={ready}
           className={`flex-1 ${ready ? "" : "pointer-events-none opacity-50"}`}
           aria-disabled={!ready}
+          onClick={() =>
+            ready && track("quote_form_sent", { via: "whatsapp", product: form.product })
+          }
         >
           <WhatsAppIcon className="h-4 w-4" />
           Send on WhatsApp
@@ -167,6 +171,9 @@ export function QuoteForm() {
           external
           variant="secondary"
           className="flex-1"
+          onClick={() =>
+            track("quote_form_sent", { via: "email", product: form.product })
+          }
         >
           Send by email
         </ButtonLink>

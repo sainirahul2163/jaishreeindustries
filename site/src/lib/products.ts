@@ -32,7 +32,7 @@ export const productDetails: Record<string, ProductDetail> = {
     slug: "facade-architectural",
     name: "Facade & Architectural",
     heading: "Perforated facade, jali & ceiling mesh",
-    metaTitle: "Perforated Aluminium Facade & Expanded Metal Jali — Mumbai",
+    metaTitle: "Perforated Aluminium Facade & Jali — Mumbai",
     metaDescription:
       "Perforated aluminium facade panels, expanded metal jali, ceiling mesh and decorative screens from Bhayandar, Mumbai. Specified by open area. ISO 9001:2015.",
     lead: "Panels specified by open area, not by catalogue number. Aluminium facades, expanded jali, ceiling mesh and decorative screens, made to the elevation you send us.",
@@ -94,7 +94,7 @@ export const productDetails: Record<string, ProductDetail> = {
     slug: "filtration-media",
     name: "Filtration Media",
     heading: "Demister pads, screens & filtration media",
-    metaTitle: "Demister Pad Manufacturer Mumbai | Filter Screens & Wire Mesh",
+    metaTitle: "Demister Pads & Filter Screens — Mumbai",
     metaDescription:
       "Knitted wire mesh demister pads, filter screens, strainer baskets and vibrating screen cloth in SS 316L, Monel and copper. Bhayandar, Mumbai. ISO 9001:2015.",
     lead: "Knitted wire mesh demister pads, filter and strainer screens, vibrating screen cloth. Separation duty in SS 316L, Monel and copper.",
@@ -153,7 +153,7 @@ export const productDetails: Record<string, ProductDetail> = {
     slug: "specialty-alloys",
     name: "Specialty Alloys & Fine Perforation",
     heading: "Specialty alloys & fine perforation",
-    metaTitle: "SS 316 & Monel Perforated Sheet Manufacturer — Mumbai",
+    metaTitle: "SS 316 & Monel Perforated Sheet — Mumbai",
     metaDescription:
       "Monel, SS 316L, titanium, copper and brass perforated sheets. Fine perforation from 0.5 mm, dimple, capsule and oblong holes. Bhayandar, Mumbai.",
     lead: "Monel, SS 316L, titanium, copper and brass — perforated to tolerances that hold across a production run, in hole forms most plants will not quote.",
@@ -215,7 +215,7 @@ export const productDetails: Record<string, ProductDetail> = {
     slug: "custom-to-drawing",
     name: "Custom to Drawing",
     heading: "Custom perforation to drawing",
-    metaTitle: "Custom Perforated Components & Screens to Drawing — Mumbai",
+    metaTitle: "Custom Perforated Screens to Drawing — Mumbai",
     metaDescription:
       "Embossed plates, dimple de-stoners, huller screens, herringbone screens, perforated test sieves and ladder sheets made to drawing. Bhayandar, Mumbai.",
     lead: "Embossed plates, de-stoners, huller and herringbone screens, test sieves, ladder sheets. Send a drawing — we will tell you plainly whether we can make it.",

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
+import { track } from "@/lib/track";
 
 /**
  * Floating pill nav — the landing page's only chrome.
@@ -55,6 +56,7 @@ export function FloatingNav() {
           href={whatsappUrl(QUOTE_MESSAGE)}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => track("quote_whatsapp", { from: "floating-nav" })}
           className="ml-1 rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover"
         >
           Get a quote
