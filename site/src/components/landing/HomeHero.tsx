@@ -93,7 +93,7 @@ export function HomeHero() {
 
           <Link
             href="/tools/pattern-designer"
-            className="group inline-flex items-center gap-2.5 text-base font-medium text-white"
+            className="tap-inline group inline-flex items-center gap-2.5 text-base font-medium text-white"
           >
             <span className="border-b border-border-strong pb-0.5 transition-colors duration-200 group-hover:border-brand">
               Design a pattern
@@ -102,7 +102,7 @@ export function HomeHero() {
 
           <Link
             href="/products"
-            className="text-base font-medium text-secondary transition-colors duration-200 hover:text-white"
+            className="tap-inline inline-flex text-base font-medium text-secondary transition-colors duration-200 hover:text-white"
           >
             Explore products
           </Link>
@@ -127,7 +127,7 @@ export function HomeHero() {
                     {s.u}
                   </span>
                 </span>
-                <span className="mt-1.5 block text-[10px] uppercase tracking-[0.18em] text-muted">
+                <span className="mt-1.5 block text-[11px] uppercase tracking-[0.18em] text-muted">
                   {s.l}
                 </span>
               </dd>

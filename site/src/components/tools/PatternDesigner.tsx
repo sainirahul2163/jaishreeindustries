@@ -177,7 +177,7 @@ function Designer() {
                   type="button"
                   onClick={() => setPattern(p.pattern)}
                   title={p.note}
-                  className="rounded-md border border-border-strong px-2.5 py-1.5 text-[11px] text-secondary transition-colors hover:border-brand hover:text-white"
+                  className="tap rounded-md border border-border-strong px-3 text-[11px] text-secondary transition-colors hover:border-brand hover:text-white"
                 >
                   {p.name}
                 </button>
@@ -326,7 +326,7 @@ function Designer() {
                     type="button"
                     onClick={() => setZoom(z)}
                     aria-pressed={zoom === z}
-                    className={`tnum rounded border px-2 py-1 text-[11px] transition-colors ${
+                    className={`tap tnum rounded border px-3 text-[11px] transition-colors ${
                       zoom === z
                         ? "border-brand bg-brand/10 text-white"
                         : "border-border-strong text-secondary hover:text-white"
@@ -347,7 +347,7 @@ function Designer() {
                     type="button"
                     onClick={() => changeUnits(u)}
                     aria-pressed={units === u}
-                    className={`rounded border px-2 py-1 text-[11px] capitalize transition-colors ${
+                    className={`tap rounded border px-3 text-[11px] capitalize transition-colors ${
                       units === u
                         ? "border-brand bg-brand/10 text-white"
                         : "border-border-strong text-secondary hover:text-white"
@@ -380,7 +380,7 @@ function Designer() {
                 <div className="tnum text-lg font-medium text-spec md:text-xl">
                   {s.v}
                 </div>
-                <div className="mt-1 text-[10px] uppercase tracking-wider text-muted">
+                <div className="mt-1 text-[11px] uppercase tracking-wider text-muted">
                   {s.l}
                 </div>
               </div>
@@ -491,7 +491,7 @@ function Designer() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 border-t border-border pt-3 text-[10px] leading-relaxed text-muted">
+                <p className="mt-4 border-t border-border pt-3 text-[11px] leading-relaxed text-muted">
                   {credentials.iso} · GST {credentials.gst} · IEC{" "}
                   {credentials.iec}
                 </p>

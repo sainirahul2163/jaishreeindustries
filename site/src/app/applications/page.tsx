@@ -49,7 +49,7 @@ export default function ApplicationsPage() {
                   {a.materials.slice(0, 3).map((m) => (
                     <li
                       key={m}
-                      className="tnum rounded border border-border bg-surface-2 px-2 py-1 text-[10px] text-spec"
+                      className="tnum rounded border border-border bg-surface-2 px-2 py-1 text-[11px] text-spec"
                     >
                       {m}
                     </li>

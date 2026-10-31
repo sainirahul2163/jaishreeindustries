@@ -48,7 +48,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2.5 h-1 w-full cursor-pointer appearance-none rounded-full bg-surface-3 accent-[var(--brand)]"
+        className="mt-1 w-full"
       />
     </div>
   );
@@ -149,7 +149,7 @@ export function PatternTeaser() {
             />
           </svg>
 
-          <span className="tnum absolute bottom-3 right-4 text-[10px] uppercase tracking-wider text-muted">
+          <span className="tnum absolute bottom-3 right-4 text-[11px] uppercase tracking-wider text-muted">
             60° staggered
           </span>
         </div>
@@ -196,7 +196,7 @@ export function PatternTeaser() {
                     type="button"
                     onClick={() => setMaterial(m)}
                     aria-pressed={material === m}
-                    className={`rounded-md border px-3 py-1.5 text-xs transition-colors ${
+                    className={`tap rounded-md border px-3.5 text-xs transition-colors ${
                       material === m
                         ? "border-brand bg-brand/10 text-white"
                         : "border-border-strong text-secondary hover:border-muted hover:text-white"
@@ -216,7 +216,7 @@ export function PatternTeaser() {
                 {result.openArea.toFixed(1)}
                 <span className="text-sm text-spec-dim">%</span>
               </div>
-              <div className="mt-1 text-[10px] uppercase tracking-wider text-muted">
+              <div className="mt-1 text-[11px] uppercase tracking-wider text-muted">
                 Open area
               </div>
             </div>
@@ -225,7 +225,7 @@ export function PatternTeaser() {
                 {result.ligament.toFixed(1)}
                 <span className="text-sm text-spec-dim">mm</span>
               </div>
-              <div className="mt-1 text-[10px] uppercase tracking-wider text-muted">
+              <div className="mt-1 text-[11px] uppercase tracking-wider text-muted">
                 Ligament
               </div>
             </div>
@@ -233,7 +233,7 @@ export function PatternTeaser() {
               <div className="tnum text-2xl font-medium text-spec">
                 {result.perM2.toFixed(1)}
               </div>
-              <div className="mt-1 text-[10px] uppercase tracking-wider text-muted">
+              <div className="mt-1 text-[11px] uppercase tracking-wider text-muted">
                 kg/m²
               </div>
             </div>

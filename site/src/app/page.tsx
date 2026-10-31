@@ -118,7 +118,7 @@ export default function Home() {
                           <span className="tnum block text-base font-medium text-spec">
                             {line.signature.value}
                           </span>
-                          <span className="block text-[10px] uppercase tracking-wider text-muted">
+                          <span className="block text-[11px] uppercase tracking-wider text-muted">
                             {line.signature.label}
                           </span>
                         </span>
@@ -386,7 +386,7 @@ export default function Home() {
                       {u.name}
                     </h3>
                     {u.primary && (
-                      <span className="shrink-0 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-brand">
+                      <span className="shrink-0 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-brand">
                         Plant
                       </span>
                     )}
@@ -408,7 +408,7 @@ export default function Home() {
                     href={mapsUrl(u.mapQuery)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-brand"
+                    className="mt-5 inline-flex items-center gap-1.5 py-1.5 text-sm text-secondary transition-colors hover:text-brand"
                   >
                     Get directions ↗
                   </a>
@@ -452,7 +452,7 @@ export default function Home() {
               </PillLink>
               <a
                 href={`tel:${contact.phonePrimary}`}
-                className="tnum text-sm text-secondary transition-colors hover:text-white"
+                className="tnum inline-flex items-center py-1.5 text-sm text-secondary transition-colors hover:text-white"
               >
                 {contact.phonePrimaryDisplay}
               </a>

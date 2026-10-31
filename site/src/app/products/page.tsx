@@ -60,7 +60,7 @@ export default function ProductsPage() {
                   </ul>
                   {line && (
                     <p className="mt-6 flex items-baseline justify-between border-t border-border pt-4">
-                      <span className="text-[10px] uppercase tracking-wider text-muted">
+                      <span className="text-[11px] uppercase tracking-wider text-muted">
                         {line.signature.label}
                       </span>
                       <span className="tnum text-sm font-medium text-spec">

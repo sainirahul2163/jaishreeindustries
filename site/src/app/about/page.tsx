@@ -121,7 +121,7 @@ export default function AboutPage() {
 
               <Link
                 href="/certifications"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-brand"
+                className="mt-5 inline-flex items-center gap-1.5 py-1.5 text-sm text-secondary transition-colors hover:text-brand"
               >
                 What these mean
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 href={site.groupSite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-brand"
+                className="mt-4 inline-flex items-center gap-1.5 py-1.5 text-sm text-secondary transition-colors hover:text-brand"
               >
                 jaishreegroup.com ↗
               </a>

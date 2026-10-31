@@ -351,3 +351,101 @@ body {
     animation: none;
   }
 }
+
+/* ============================================================
+   Touch
+   A 4px slider track and a 24px text link are fine with a mouse
+   and unusable with a thumb. Everything interactive gets a hit
+   area of at least ~40px without changing the visual design.
+   ============================================================ */
+
+/* Range sliders — the designer's primary control on a phone */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  /* The padding is the touch area: 16 + 4 + 16 = 36px tall in the flow.
+     Do NOT pull it back with a negative margin — this rule sits outside
+     Tailwind's layers, so a shorthand `margin` here silently overrides any
+     mt-* utility on the element and the thumb rides up into the label. */
+  padding: 16px 0;
+  touch-action: pan-y;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--background);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  transition: background-color 0.15s;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background: var(--brand-hover);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--background);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+/* Minimum comfortable hit area for small controls */
+.tap {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inline text links that act as buttons need vertical room too */
+.tap-inline {
+  padding-block: 11px;
+}
+
+/* No grey flash on tap, and no 300ms delay */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: rgb(232 82 26 / 0.15);
+  touch-action: manipulation;
+}
+
+/* iOS zooms the page when a focused field is under 16px */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

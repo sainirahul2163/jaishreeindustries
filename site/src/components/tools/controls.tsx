@@ -90,7 +90,7 @@ export function SliderField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2.5 h-1 w-full cursor-pointer appearance-none rounded-full bg-surface-3 accent-[var(--brand)]"
+        className="mt-1 w-full"
       />
     </div>
   );
@@ -128,7 +128,7 @@ export function ChoiceGroup<T extends string>({
             type="button"
             onClick={() => onChange(o.value)}
             aria-pressed={value === o.value}
-            className={`rounded-md border px-3 py-1.5 text-xs transition-colors ${
+            className={`tap rounded-md border px-3.5 text-xs transition-colors ${
               value === o.value
                 ? "border-brand bg-brand/10 text-white"
                 : "border-border-strong text-secondary hover:border-muted hover:text-white"

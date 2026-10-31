@@ -69,7 +69,7 @@ function LoadingGauge({ loading }: { loading: number }) {
           style={{ left: `${(1 / 1.3) * 100}%` }}
         />
       </div>
-      <div className="tnum mt-1.5 flex justify-between text-[10px] text-muted">
+      <div className="tnum mt-1.5 flex justify-between text-[11px] text-muted">
         <span>0%</span>
         <span>85% design limit</span>
         <span>100% flood</span>
@@ -254,7 +254,7 @@ function Selector() {
                     <span className="ml-0.5 text-xs text-spec-dim">{s.u}</span>
                   )}
                 </div>
-                <div className="mt-1 text-[10px] uppercase tracking-wider text-muted">
+                <div className="mt-1 text-[11px] uppercase tracking-wider text-muted">
                   {s.l}
                 </div>
               </div>
@@ -263,7 +263,7 @@ function Selector() {
 
           <div className="grid gap-5 border-b border-border p-6 sm:grid-cols-3">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted">
+              <p className="text-[11px] uppercase tracking-wider text-muted">
                 Material
               </p>
               <p className="tnum mt-1.5 text-base text-spec">
@@ -271,13 +271,13 @@ function Selector() {
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted">
+              <p className="text-[11px] uppercase tracking-wider text-muted">
                 Efficiency
               </p>
               <p className="tnum mt-1.5 text-base text-spec">{r.efficiency}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted">
+              <p className="text-[11px] uppercase tracking-wider text-muted">
                 Pressure drop
               </p>
               <p className="tnum mt-1.5 text-base text-spec">

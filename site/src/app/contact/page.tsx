@@ -49,7 +49,7 @@ export default function ContactPage() {
                   {unit.name}
                 </h2>
                 {unit.primary && (
-                  <span className="shrink-0 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-brand">
+                  <span className="shrink-0 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-brand">
                     Plant
                   </span>
                 )}
@@ -79,7 +79,7 @@ export default function ContactPage() {
                 href={mapsUrl(unit.mapQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-brand"
+                className="mt-4 inline-flex items-center gap-1.5 py-1.5 text-sm text-secondary transition-colors hover:text-brand"
               >
                 Get directions ↗
               </a>
@@ -92,13 +92,13 @@ export default function ContactPage() {
             <p className="text-xs uppercase tracking-wider text-muted">Phone</p>
             <a
               href={`tel:${contact.phonePrimary}`}
-              className="tnum mt-2 block text-sm text-white transition-colors hover:text-brand"
+              className="tnum mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
             >
               {contact.phonePrimaryDisplay}
             </a>
             <a
               href={`tel:${contact.phoneSecondary}`}
-              className="tnum mt-1 block text-sm text-secondary transition-colors hover:text-brand"
+              className="tnum block py-1.5 text-sm text-secondary transition-colors hover:text-brand"
             >
               {contact.phoneSecondaryDisplay}
             </a>
@@ -107,7 +107,7 @@ export default function ContactPage() {
             <p className="text-xs uppercase tracking-wider text-muted">Email</p>
             <a
               href={`mailto:${contact.email}`}
-              className="mt-2 block text-sm text-white transition-colors hover:text-brand"
+              className="mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
             >
               {contact.email}
             </a>

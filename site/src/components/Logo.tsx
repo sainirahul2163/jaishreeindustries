@@ -46,7 +46,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           JAI SHREE <span className="text-brand">INDUSTRIES</span>
         </span>
         {!compact && (
-          <span className="mt-1 text-[10px] uppercase tracking-[0.16em] text-muted">
+          <span className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">
             Architectural Metal &amp; Filtration · Mumbai
           </span>
         )}

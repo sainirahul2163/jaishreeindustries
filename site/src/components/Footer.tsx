@@ -54,7 +54,7 @@ export function Footer() {
               href={site.groupSite}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-block text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-brand"
+              className="mt-4 inline-block py-1.5 text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-brand"
             >
               A Jai Shree Group Company ↗
             </a>
@@ -65,12 +65,12 @@ export function Footer() {
             <h3 className="text-xs uppercase tracking-[0.14em] text-muted">
               Products
             </h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-0.5">
               {productLines.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/products/${p.slug}`}
-                    className="text-sm text-secondary transition-colors hover:text-white"
+                    className="inline-block py-1.5 text-sm text-secondary transition-colors hover:text-white"
                   >
                     {p.name}
                   </Link>
@@ -84,12 +84,12 @@ export function Footer() {
             <h3 className="text-xs uppercase tracking-[0.14em] text-muted">
               Tools
             </h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-0.5">
               {toolLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-secondary transition-colors hover:text-white"
+                    className="inline-block py-1.5 text-sm text-secondary transition-colors hover:text-white"
                   >
                     {l.label}
                   </Link>
@@ -100,12 +100,12 @@ export function Footer() {
             <h3 className="mt-8 text-xs uppercase tracking-[0.14em] text-muted">
               Company
             </h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-0.5">
               {companyLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-secondary transition-colors hover:text-white"
+                    className="inline-block py-1.5 text-sm text-secondary transition-colors hover:text-white"
                   >
                     {l.label}
                   </Link>
@@ -133,13 +133,13 @@ export function Footer() {
             <div className="mt-5 flex flex-col gap-2 text-sm">
               <a
                 href={`tel:${contact.phonePrimary}`}
-                className="tnum text-secondary transition-colors hover:text-white"
+                className="tnum inline-block py-1.5 text-secondary transition-colors hover:text-white"
               >
                 {contact.phonePrimaryDisplay}
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="text-secondary transition-colors hover:text-white"
+                className="inline-block py-1.5 text-secondary transition-colors hover:text-white"
               >
                 {contact.email}
               </a>
@@ -147,7 +147,7 @@ export function Footer() {
                 href={mapsUrl(plant.mapQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-brand"
+                className="inline-flex items-center gap-1.5 py-1.5 text-secondary transition-colors hover:text-brand"
               >
                 Get directions ↗
               </a>
@@ -168,11 +168,11 @@ export function Footer() {
           <p className="text-[11px] text-muted">
             © {BUILD_YEAR} {site.name}. All rights reserved.
             <span className="mx-2 text-border-strong">·</span>
-            <Link href="/privacy" className="transition-colors hover:text-secondary">
+            <Link href="/privacy" className="inline-block py-1.5 transition-colors hover:text-secondary">
               Privacy
             </Link>
             <span className="mx-2 text-border-strong">·</span>
-            <Link href="/terms" className="transition-colors hover:text-secondary">
+            <Link href="/terms" className="inline-block py-1.5 transition-colors hover:text-secondary">
               Terms
             </Link>
           </p>

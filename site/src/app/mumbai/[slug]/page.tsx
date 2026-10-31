@@ -47,7 +47,7 @@ export default async function LocalityPage({
           <nav aria-label="Breadcrumb" className="mb-7">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
               <li>
-                <Link href="/" className="transition-colors hover:text-secondary">
+                <Link href="/" className="inline-block py-1.5 transition-colors hover:text-secondary">
                   Home
                 </Link>
               </li>
@@ -55,7 +55,7 @@ export default async function LocalityPage({
               <li>
                 <Link
                   href="/mumbai"
-                  className="transition-colors hover:text-secondary"
+                  className="inline-block py-1.5 transition-colors hover:text-secondary"
                 >
                   Mumbai
                 </Link>

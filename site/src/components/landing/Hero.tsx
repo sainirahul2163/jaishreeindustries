@@ -152,7 +152,7 @@ export function Hero() {
 
           <Link
             href="/tools/pattern-designer"
-            className="group inline-flex items-center gap-2.5 text-base font-medium text-white"
+            className="tap-inline group inline-flex items-center gap-2.5 text-base font-medium text-white"
           >
             <span className="border-b border-border-strong pb-0.5 transition-colors duration-200 group-hover:border-brand">
               Design a pattern
@@ -163,7 +163,7 @@ export function Hero() {
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 text-base font-medium text-secondary transition-colors duration-200 hover:text-white"
+            className="tap-inline inline-flex items-center gap-2.5 text-base font-medium text-secondary transition-colors duration-200 hover:text-white"
           >
             <WhatsAppIcon className="h-5 w-5" />
             WhatsApp
@@ -177,7 +177,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <span className="h-10 w-px bg-gradient-to-b from-transparent to-border-strong" />
-        <span className="text-[10px] uppercase tracking-[0.3em] text-muted">
+        <span className="text-[11px] uppercase tracking-[0.3em] text-muted">
           Scroll
         </span>
       </div>

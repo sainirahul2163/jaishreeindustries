@@ -96,7 +96,7 @@ export default function MaterialsPage() {
                         <p className="tnum text-base font-medium text-spec">
                           {m.density.toLocaleString("en-IN")}
                         </p>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                           kg/m³
                         </p>
                       </div>
