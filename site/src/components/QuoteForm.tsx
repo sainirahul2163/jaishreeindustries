@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { productLines, whatsappUrl } from "@/lib/site";
+import { contact, productLines, whatsappUrl } from "@/lib/site";
 import { ButtonLink, WhatsAppIcon } from "./ui";
 
 const field =
@@ -163,7 +163,7 @@ export function QuoteForm() {
           Send on WhatsApp
         </ButtonLink>
         <ButtonLink
-          href={`mailto:inder@jaishreegroup.in?subject=${encodeURIComponent("Enquiry — Jai Shree Industries")}&body=${encodeURIComponent(message)}`}
+          href={`mailto:${contact.email}?subject=${encodeURIComponent("Enquiry — Jai Shree Industries")}&body=${encodeURIComponent(message)}`}
           external
           variant="secondary"
           className="flex-1"

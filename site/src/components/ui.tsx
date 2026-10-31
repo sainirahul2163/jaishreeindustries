@@ -86,11 +86,14 @@ export function SectionHeading({
   title,
   lead,
   align = "left",
+  /** Pass "h1" when this is the page's main heading — every page needs one. */
+  as: Tag = "h2",
 }: {
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   align?: "left" | "center";
+  as?: "h1" | "h2";
 }) {
   return (
     <div
@@ -99,9 +102,9 @@ export function SectionHeading({
       }
     >
       {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-      <h2 className="text-balance text-3xl font-semibold tracking-tight text-white md:text-4xl">
+      <Tag className="text-balance text-3xl font-semibold tracking-tight text-white md:text-4xl">
         {title}
-      </h2>
+      </Tag>
       {lead && (
         <p className="mt-5 text-pretty text-base leading-relaxed text-secondary md:text-lg">
           {lead}

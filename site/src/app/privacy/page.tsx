@@ -12,6 +12,7 @@ export default function Page() {
       <SectionHeading
         eyebrow="Privacy"
         title="Privacy"
+        as="h1"
         lead="This page is being written as part of the next build phase."
       />
       <ButtonLink href="/" variant="secondary" className="mt-8">

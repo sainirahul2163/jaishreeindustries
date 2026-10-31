@@ -23,7 +23,10 @@ export async function generateMetadata({
     title: r.metaTitle,
     description: r.metaDescription,
     alternates: { canonical: `/resources/${r.slug}` },
-    openGraph: { type: "article", title: r.metaTitle, description: r.metaDescription },
+    // No openGraph override: a per-page object REPLACES the parent's rather
+    // than merging, which dropped og:url, og:site_name, og:locale and — more
+    // importantly — the generated og:image. Losing og:type "article" is a far
+    // smaller cost than losing the social preview card.
   };
 }
 

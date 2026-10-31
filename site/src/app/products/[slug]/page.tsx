@@ -33,7 +33,9 @@ export async function generateMetadata({
     title: p.metaTitle,
     description: p.metaDescription,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { title: p.metaTitle, description: p.metaDescription },
+    // No openGraph override here: a per-page object REPLACES the parent's
+    // rather than merging, which previously dropped og:url, og:site_name,
+    // og:locale and og:type. title/description already propagate to og.
   };
 }
 

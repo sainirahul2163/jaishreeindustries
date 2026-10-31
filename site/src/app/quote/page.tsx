@@ -16,6 +16,7 @@ export default function QuotePage() {
       <SectionHeading
         eyebrow="Request a quote"
         title="Tell us what you need made"
+        as="h1"
         lead="A specification gets a price. A rough idea gets a conversation — both are welcome. We reply the same working day."
       />
 

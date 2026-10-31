@@ -16,6 +16,7 @@ export default function ContactPage() {
         <SectionHeading
           eyebrow="Contact"
           title="Three units across Mumbai"
+        as="h1"
           lead="The plant is in Bhayandar. The trade counter is at Masjid Bunder. Palghar handles the northern belt."
         />
 
