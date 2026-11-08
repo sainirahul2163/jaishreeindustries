@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Engineering tools",
+  title: "Free Perforation & Demister Pad Calculators",
   description:
     "Free engineering tools from Jai Shree Industries: a perforation pattern designer with live manufacturability checking, and a demister pad sizing calculator.",
   alternates: { canonical: "/tools" },
@@ -27,6 +28,7 @@ const tools = [
 export default function ToolsPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Tools" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

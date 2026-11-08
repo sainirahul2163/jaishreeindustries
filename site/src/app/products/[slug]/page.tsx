@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faqs } from "@/components/Faqs";
 import { HolePatternGallery } from "@/components/HolePatterns";
 import { SpecTable } from "@/components/SpecTable";
@@ -11,9 +12,14 @@ import {
   SectionHeading,
   WhatsAppIcon,
 } from "@/components/ui";
-import { productDetails, productSlugs } from "@/lib/products";
+import {
+  productDetails,
+  productFamilies,
+  productSlugs,
+  relatedProducts,
+} from "@/lib/products";
 import { materials as allMaterials } from "@/lib/materials";
-import { site, whatsappUrl } from "@/lib/site";
+import { contact, site, whatsappUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return productSlugs.map((slug) => ({ slug }));
@@ -32,6 +38,7 @@ export async function generateMetadata({
   return {
     title: p.metaTitle,
     description: p.metaDescription,
+    keywords: p.keywords,
     alternates: { canonical: `/products/${p.slug}` },
     // No openGraph override here: a per-page object REPLACES the parent's
     // rather than merging, which previously dropped og:url, og:site_name,
@@ -46,9 +53,8 @@ export default async function ProductPage({
   const p = productDetails[slug];
   if (!p) notFound();
 
-  const others = productSlugs
-    .filter((s) => s !== slug)
-    .map((s) => productDetails[s]);
+  const others = relatedProducts(slug);
+  const family = productFamilies.find((f) => f.slug === p.family);
 
   const materialSpecs = p.materials
     .map((m) => allMaterials.find((x) => x.short === m))
@@ -60,17 +66,12 @@ export default async function ProductPage({
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">
-          <nav aria-label="Breadcrumb" className="mb-7">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <li>
-                <Link href="/" className="inline-block py-1.5 transition-colors hover:text-secondary">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-secondary">{p.name}</li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            trail={[
+              { href: "/products", label: "Products" },
+              { label: p.name },
+            ]}
+          />
 
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
             {p.heading}
@@ -91,6 +92,13 @@ export default async function ProductPage({
             >
               <WhatsAppIcon className="h-4 w-4" />
               WhatsApp us
+            </ButtonLink>
+            <ButtonLink
+              href={`tel:${contact.phonePrimary}`}
+              external
+              variant="secondary"
+            >
+              Call {contact.phonePrimaryDisplay}
             </ButtonLink>
           </div>
         </div>
@@ -205,9 +213,9 @@ export default async function ProductPage({
       {/* Other lines */}
       <Section className="border-t border-border">
         <h2 className="text-xs uppercase tracking-[0.14em] text-muted">
-          Other lines
+          Related products
         </h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
             <li key={o.slug}>
               <Link
@@ -235,14 +243,27 @@ export default async function ProductPage({
             "@type": "Product",
             name: p.heading,
             description: p.metaDescription,
+            url: `${site.url}/products/${p.slug}`,
+            category: family?.name,
             brand: { "@type": "Brand", name: site.name },
-            material: p.materials,
-            offers: {
-              "@type": "Offer",
-              availability: "https://schema.org/InStock",
-              priceCurrency: "INR",
-              url: `${site.url}/products/${p.slug}`,
+            manufacturer: {
+              "@type": "Organization",
+              name: site.name,
+              url: site.url,
             },
+            material: p.materials,
+            /* No Offer: we quote against a specification rather than
+               publishing a price, and an Offer without one is invalid. */
+            additionalProperty: p.specs.map((r) => ({
+              "@type": "PropertyValue",
+              name: r.label,
+              value: r.value,
+            })),
+            isRelatedTo: others.map((o) => ({
+              "@type": "Product",
+              name: o.name,
+              url: `${site.url}/products/${o.slug}`,
+            })),
           }),
         }}
       />

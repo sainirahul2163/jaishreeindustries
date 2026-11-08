@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,7 +11,7 @@ import {
 import { credentials, site, units } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — forty years in Bhayandar",
+  title: "About — perforated metal in Bhayandar since 1985",
   description:
     "Jai Shree Industries has been perforating metal in Bhayandar since 1985, part of a group founded in Delhi in 1970. Privately owned, three bays, same family.",
   alternates: { canonical: "/about" },
@@ -33,6 +34,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "About" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

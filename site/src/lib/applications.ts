@@ -50,7 +50,7 @@ export const applications: Application[] = [
       "Confirm the panel size against our 2200 × 4000 mm maximum before detailing",
     ],
     materials: ["Aluminium", "SS 316", "SS 304", "Mild Steel", "Brass"],
-    relatedProducts: ["facade-architectural", "custom-to-drawing"],
+    relatedProducts: ["perforated-aluminium-facade-panel", "expanded-metal-jali", "perforated-ceiling-mesh", "decorative-perforated-screen"],
     faqs: [
       {
         q: "What open area gives good daylight without losing privacy?",
@@ -93,7 +93,7 @@ export const applications: Application[] = [
       "Material test certificates should be requested with the enquiry, not after despatch",
     ],
     materials: ["SS 316", "Monel", "SS 304", "Titanium"],
-    relatedProducts: ["filtration-media", "specialty-alloys"],
+    relatedProducts: ["demister-pad", "ss-perforated-sheet", "strainer-basket", "monel-perforated-sheet"],
     faqs: [
       {
         q: "How do I size a demister pad?",
@@ -136,7 +136,7 @@ export const applications: Application[] = [
       "Ask for material test certificates with the order",
     ],
     materials: ["SS 316", "SS 304", "Titanium"],
-    relatedProducts: ["specialty-alloys", "custom-to-drawing", "filtration-media"],
+    relatedProducts: ["ss-perforated-sheet", "wire-mesh-filter-screen", "perforated-test-sieve", "demister-pad"],
     faqs: [
       {
         q: "Why 316L rather than 316?",
@@ -180,7 +180,7 @@ export const applications: Application[] = [
       "Conical and tapered holes are possible but need to be called out on the drawing",
     ],
     materials: ["SS 304", "SS 316", "Mild Steel", "GI"],
-    relatedProducts: ["custom-to-drawing", "specialty-alloys"],
+    relatedProducts: ["huller-screen", "de-stoner-dimple-plate", "vibrating-screen-mesh", "ss-perforated-sheet"],
     faqs: [
       {
         q: "Can you copy a worn screen we already have?",
@@ -223,7 +223,7 @@ export const applications: Application[] = [
       "Flow direction matters on tapered and conical apertures",
     ],
     materials: ["SS 316", "Monel", "SS 304", "GI"],
-    relatedProducts: ["filtration-media", "custom-to-drawing"],
+    relatedProducts: ["strainer-basket", "punching-plate", "wire-mesh-filter-screen", "ss-perforated-sheet"],
     faqs: [
       {
         q: "What aperture should an intake screen have?",
@@ -266,7 +266,7 @@ export const applications: Application[] = [
       "Give the destination port early; it affects packing more than people expect",
     ],
     materials: ["Monel", "SS 316", "Titanium", "Copper"],
-    relatedProducts: ["specialty-alloys", "filtration-media"],
+    relatedProducts: ["monel-perforated-sheet", "demister-pad", "ss-perforated-sheet", "strainer-basket"],
     faqs: [
       {
         q: "Why Monel instead of 316L for seawater?",

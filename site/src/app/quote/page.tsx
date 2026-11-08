@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Section, SectionHeading, Spec } from "@/components/ui";
 import { credentials } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Request a quote",
+  title: "Request a Perforated Sheet or Demister Quote",
   description:
-    "Send your perforation, jali or demister pad requirement to Jai Shree Industries, Bhayandar, Mumbai. Response usually the same day.",
+    "Send your perforated sheet, jali or demister pad specification to Jai Shree Industries, Bhayandar, Mumbai. Reply usually the same day, by WhatsApp or email.",
   alternates: { canonical: "/quote" },
 };
 
 export default function QuotePage() {
   return (
     <Section>
+      <Breadcrumbs schemaOnly trail={[{ label: "Request a quote" }]} />
       <SectionHeading
         eyebrow="Request a quote"
         title="Tell us what you need made"

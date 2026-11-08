@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ButtonLink, Section, SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { contact, credentials, mapsUrl, units } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Bhayandar, Masjid Bunder & Palghar",
+  title: "Contact — Perforated Sheet Maker in Mumbai",
   description:
-    "Jai Shree Industries, Swastik Industrial Estate, Bhayandar East, Mumbai 401105. Phone, WhatsApp and directions for all three Mumbai units.",
+    "Call or WhatsApp +91 93202 04154. Jai Shree Industries, Swastik Industrial Estate, Bhayandar East, Mumbai 401105 — with directions to all three units.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Contact" }]} />
       <Section className="border-b border-border">
         <SectionHeading
           eyebrow="Contact"

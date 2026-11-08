@@ -9,8 +9,19 @@ export const site = {
   shortName: "Jai Shree Industries",
   parent: "Jai Shree Group",
   tagline: "Architectural metal & filtration media, built to your drawing.",
-  domain: "jaishreeindustries.co",
-  url: "https://jaishreeindustries.co",
+  /**
+   * Canonical host, and it must match what Vercel actually serves.
+   *
+   * The project has `www.jaishreeind.com` as its primary domain and 308s the
+   * apex to it, so canonicals, the sitemap and OG URLs all have to carry the
+   * `www.` — a canonical that points at a redirect is a signal we do not want
+   * to send. To move to the bare apex instead, make `jaishreeind.com` primary
+   * in Vercel (reversing the redirect) and change these two lines together.
+   */
+  domain: "www.jaishreeind.com",
+  url: "https://www.jaishreeind.com",
+  /** Bare form, for print and anywhere a human reads it. */
+  brandDomain: "jaishreeind.com",
   established: 1985,
   groupEstablished: 1970,
   groupSite: "https://www.jaishreegroup.com",
@@ -98,81 +109,6 @@ export const capabilities = {
   maxExpandedThickness: 6, // mm
   minHoleRule: "Hole diameter must be at least the sheet thickness",
 } as const;
-
-export type ProductLine = {
-  slug: string;
-  name: string;
-  blurb: string;
-  items: string[];
-  buyer: string;
-  signature: { label: string; value: string };
-};
-
-export const productLines: ProductLine[] = [
-  {
-    slug: "facade-architectural",
-    name: "Facade & Architectural",
-    blurb:
-      "Perforated aluminium facades, jali, ceiling mesh and decorative panels — specified by open area, not by catalogue number.",
-    items: [
-      "Perforated aluminium facade",
-      "Expanded metal jali",
-      "Ceiling & acoustic mesh",
-      "Decorative panels",
-      "Screens & partitions",
-      "Balustrade infill",
-    ],
-    buyer: "Architects, facade consultants, interior contractors",
-    signature: { label: "Open area", value: "5–80%" },
-  },
-  {
-    slug: "filtration-media",
-    name: "Filtration Media",
-    blurb:
-      "Demister pads, filter screens and strainer baskets. Knitted wire mesh in SS 316L, Monel and copper for separation duty.",
-    items: [
-      "Demister pads (knitted mesh)",
-      "Filter & strainer screens",
-      "Vibrating screen cloth",
-      "Strainer baskets",
-      "Perforated cylinders",
-    ],
-    buyer: "Process engineers, EPC contractors, pharma & petrochemical",
-    signature: { label: "Droplet removal", value: "≥ 99% @ 5µm" },
-  },
-  {
-    slug: "specialty-alloys",
-    name: "Specialty Alloys & Fine Perforation",
-    blurb:
-      "Monel, SS 316L, titanium, copper and brass — perforated to tolerances that hold across a production run.",
-    items: [
-      "Monel 400",
-      "SS 316 / 316L",
-      "SS 304",
-      "Copper & brass",
-      "Fine perforation below 1mm",
-      "Dimple, capsule & oblong holes",
-    ],
-    buyer: "OEMs, exporters, equipment builders",
-    signature: { label: "Minimum hole", value: "0.5 mm" },
-  },
-  {
-    slug: "custom-to-drawing",
-    name: "Custom to Drawing",
-    blurb:
-      "Embossed plates, de-stoners, huller and herringbone screens, test sieves. Send a drawing; we will tell you if we can make it.",
-    items: [
-      "Embossed plates",
-      "Dimple / de-stoners",
-      "Huller screens",
-      "Herringbone screens",
-      "Perforated test sieves",
-      "Ladder sheets, coils & rolls",
-    ],
-    buyer: "Anyone with a drawing",
-    signature: { label: "Max sheet", value: "2200 × 4000 mm" },
-  },
-];
 
 /**
  * Default enquiry text.

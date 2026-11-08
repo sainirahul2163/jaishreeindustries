@@ -55,7 +55,7 @@ export const localities: Locality[] = [
     logistics:
       "Collection from the plant is straightforward and often same-day for stock sizes. We are on Goddev Road behind Gaurav Dharam Kanta, a few minutes from Bhayandar station.",
     sectors: ["Fabrication", "Construction", "Light engineering", "Packaging"],
-    relatedProducts: ["facade-architectural", "custom-to-drawing"],
+    relatedProducts: ["ms-perforated-sheet", "expanded-metal-jali", "custom-perforated-sheet"],
     faqs: [
       {
         q: "Can I visit the plant?",
@@ -90,7 +90,7 @@ export const localities: Locality[] = [
     logistics:
       "About 15 km up the Western corridor from Bhayandar. Short enough that deliveries are usually next-day and often same-day for stock sizes.",
     sectors: ["Fabrication", "Engineering", "Chemicals", "Construction"],
-    relatedProducts: ["facade-architectural", "custom-to-drawing"],
+    relatedProducts: ["expanded-metal-jali", "perforated-aluminium-facade-panel", "ms-perforated-sheet"],
     faqs: [
       {
         q: "How quickly can you deliver to Vasai East?",
@@ -125,7 +125,7 @@ export const localities: Locality[] = [
     logistics:
       "About 55 km north of Bhayandar, and the group operates Jai Shree Perforator at Marudhar Estate, Aliyali, on the New Satpati Road in Palghar West — so there is a presence in the district as well as delivery into it.",
     sectors: ["Chemicals", "Pharmaceutical", "Engineering", "Textiles"],
-    relatedProducts: ["filtration-media", "specialty-alloys"],
+    relatedProducts: ["demister-pad", "ss-perforated-sheet", "strainer-basket"],
     faqs: [
       {
         q: "Do you have a unit near Tarapur?",
@@ -160,7 +160,7 @@ export const localities: Locality[] = [
     logistics:
       "About 25 km from the plant via the Ghodbunder Road corridor. Deliveries are routine; schedule a day ahead for anything sizeable.",
     sectors: ["Engineering", "Electrical", "Packaging", "Construction"],
-    relatedProducts: ["custom-to-drawing", "facade-architectural"],
+    relatedProducts: ["custom-perforated-sheet", "ms-perforated-sheet", "punching-plate"],
     faqs: [
       {
         q: "Do you supply perforated cable trays?",
@@ -195,7 +195,7 @@ export const localities: Locality[] = [
     logistics:
       "About 45 km from Bhayandar, across the Thane–Belapur corridor. Worth consolidating into a single despatch rather than running part loads.",
     sectors: ["Engineering", "Electronics", "Pharmaceutical", "Export"],
-    relatedProducts: ["specialty-alloys", "custom-to-drawing"],
+    relatedProducts: ["ss-perforated-sheet", "monel-perforated-sheet", "custom-perforated-sheet"],
     faqs: [
       {
         q: "Can you hold a tolerance for OEM supply?",
@@ -230,7 +230,7 @@ export const localities: Locality[] = [
     logistics:
       "About 65 km from the plant. For process work the lead time is normally set by material procurement and fabrication rather than by the delivery run.",
     sectors: ["Chemicals", "Pharmaceutical", "Dyestuffs", "Process plant"],
-    relatedProducts: ["filtration-media", "specialty-alloys"],
+    relatedProducts: ["demister-pad", "strainer-basket", "ss-perforated-sheet"],
     faqs: [
       {
         q: "Can you size a demister pad for our vessel?",
@@ -265,7 +265,7 @@ export const localities: Locality[] = [
     logistics:
       "Jai Shree Filtration is at Shop 80-B, Keshavji Jadhavji Building, 24/26 Khadak Street, near Satkar Hotel, Masjid Bunder Road, Mumbai 400009. Manufacture happens at Bhayandar; the counter handles trade supply.",
     sectors: ["Trading", "Contracting", "Fabrication", "Hardware"],
-    relatedProducts: ["filtration-media", "facade-architectural"],
+    relatedProducts: ["wire-mesh-filter-screen", "demister-pad", "ss-perforated-sheet"],
     faqs: [
       {
         q: "Is the Masjid Bunder unit a factory?",
@@ -300,7 +300,7 @@ export const localities: Locality[] = [
     logistics:
       "About 30 km from Bhayandar along the Western Express Highway. Fit-out work usually runs to a site programme, so we schedule despatch to the installation date rather than to stock availability.",
     sectors: ["Architecture", "Interior fit-out", "Commercial construction", "Retail"],
-    relatedProducts: ["facade-architectural"],
+    relatedProducts: ["perforated-aluminium-facade-panel", "perforated-ceiling-mesh", "decorative-perforated-screen"],
     faqs: [
       {
         q: "Can you supply samples for client approval?",

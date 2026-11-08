@@ -575,6 +575,198 @@ export const resources: Resource[] = [
     ],
     related: ["open-area-formulas", "perforation-spec-guide"],
   },
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "perforated-sheet-weight-chart",
+    title: "Perforated sheet weight chart & standard sizes",
+    metaTitle: "Perforated Sheet Weight Chart & Sizes",
+    metaDescription:
+      "How to calculate perforated sheet weight, with a chart for common patterns in SS, MS, GI and aluminium, plus the standard sheet sizes stocked in India.",
+    lead: "The arithmetic behind a perforated sheet's weight, a chart for the patterns that come up most, and the standard sizes worth designing around.",
+    readingMinutes: 6,
+    updated: "2026-11-07",
+    blocks: [
+      {
+        type: "p",
+        text: "Perforated sheet is bought by the sheet, quoted against a specification and freighted by weight, which is why the weight question comes up on almost every enquiry. The calculation is not difficult, but it is easy to get wrong in one specific way, and that way costs money on a freight booking.",
+      },
+      { type: "h2", text: "The calculation" },
+      {
+        type: "formula",
+        label: "Gross weight of the solid sheet",
+        expr: "W = length (m) × width (m) × thickness (m) × density (kg/m³)",
+        note: "Densities: SS 304 7930, SS 316 8000, MS and GI 7850, aluminium 2700, copper 8960, brass 8500, Monel 8800, titanium 4510 kg/m³.",
+      },
+      {
+        type: "formula",
+        label: "Net weight after perforation",
+        expr: "W_net = W − (perforated zone area × thickness × density × open area)",
+      },
+      {
+        type: "callout",
+        tone: "warn",
+        text: "The common mistake is to compute net weight as gross × (1 − open area). That is wrong whenever the sheet has unperforated margins, which almost every sheet does. Metal is only removed from inside the perforated zone, so on a sheet with generous borders the two answers differ by several percent — enough to matter when freight is charged by weight.",
+      },
+      { type: "h2", text: "Weight chart — common patterns" },
+      {
+        type: "table",
+        caption:
+          "Net weight in kg per square metre of fully perforated area. Multiply by the perforated zone area, and add the unperforated margins at the solid figure.",
+        head: ["Pattern", "Open area", "SS 304, 1 mm", "MS, 2 mm", "Aluminium, 2 mm"],
+        rows: [
+          ["Ø3 mm @ 5 mm, 60° stagger", "32.6%", "5.34", "10.57", "3.64"],
+          ["Ø5 mm @ 8 mm, 60° stagger", "35.4%", "5.12", "10.14", "3.49"],
+          ["Ø5 mm @ 10 mm, 60° stagger", "22.7%", "6.13", "12.14", "4.18"],
+          ["Ø8 mm @ 12 mm, 60° stagger", "40.3%", "4.73", "9.37", "3.22"],
+          ["Ø10 mm @ 15 mm, 60° stagger", "40.3%", "4.73", "9.37", "3.22"],
+          ["6 mm square @ 9 mm straight", "44.4%", "4.41", "8.72", "3.00"],
+          ["Solid sheet, no perforation", "0%", "7.93", "15.70", "5.40"],
+        ],
+      },
+      {
+        type: "p",
+        text: "For any other combination, the open area comes first — our open-area note gives the formulas, and the pattern designer computes it along with hole count and net weight for a sheet size you choose.",
+      },
+      { type: "h2", text: "Standard sheet sizes" },
+      {
+        type: "p",
+        text: "Most Indian mills supply in a handful of sizes, and designing around one of them is the single cheapest decision available on a perforation enquiry. A panel that needs 1300 mm of width forces a 1500 mm sheet and scraps 200 mm down its whole length.",
+      },
+      {
+        type: "list",
+        items: [
+          "1000 × 2000 mm — the commonest stainless and aluminium size",
+          "1250 × 2500 mm — the general-purpose size, best availability across grades",
+          "1500 × 3000 mm — fewer grades, useful for larger facade panels",
+          "1220 × 2440 mm (4 × 8 ft) — imperial equivalent, common in GI and MS",
+          "2200 × 4000 mm — our maximum perforated size, made to order",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "note",
+        text: "Perforation also needs an unperforated margin — typically 15–25 mm on all four edges — so the usable pattern area is always smaller than the sheet. Allow for it at design stage rather than discovering it on the shop drawing.",
+      },
+      { type: "h2", text: "What the weight does not tell you" },
+      {
+        type: "p",
+        text: "Weight is a freight and handling number, not a strength number. Removing metal reduces stiffness and load capacity disproportionately, and unevenly depending on the pattern direction. For anything structural — a walkway, a cladding panel on a long span, a screen under load — treat perforated sheet as an engineered component rather than scaling a solid-sheet figure by open area.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I calculate the weight of a perforated sheet?",
+        a: "Take the solid sheet weight — length × width × thickness × density — then subtract the metal removed, which is the perforated zone area × thickness × density × open area. Do not apply the open area to the whole sheet, because the margins are not perforated.",
+      },
+      {
+        q: "Is perforated sheet sold by weight or by area?",
+        a: "Raw material is costed by weight, but perforated sheet is quoted by the sheet or by the square metre of finished panel, because the punching cost depends on hole count rather than on mass. That is why a rate per kilo cannot be quoted meaningfully until the pattern is known.",
+      },
+      {
+        q: "What is the standard size of a perforated sheet in India?",
+        a: "1250 × 2500 mm has the best availability across grades, with 1000 × 2000 mm and 1220 × 2440 mm (4 × 8 ft) also common. We perforate up to 2200 × 4000 mm to order.",
+      },
+      {
+        q: "Why does my supplier's weight differ from my calculation?",
+        a: "Usually the margins, occasionally the density. A supplier quoting gross sheet weight will be several percent above a correctly computed net weight, and the published density of a grade varies slightly between references. Mill thickness tolerance accounts for the rest.",
+      },
+    ],
+    related: ["open-area-formulas", "perforation-spec-guide", "perforated-sheet-price-guide"],
+    tool: { href: "/tools/pattern-designer", label: "Compute weight for your pattern" },
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "perforated-sheet-price-guide",
+    title: "What drives the price of a perforated sheet",
+    metaTitle: "Perforated Sheet Price: What Drives It",
+    metaDescription:
+      "Why perforated sheet cannot be priced per kilo, the five variables that actually move the number, and what to send so a quotation comes back the same day.",
+    lead: "Nobody can quote perforated sheet from a rate card. Here is what actually moves the number, and the five lines of information that turn an enquiry into a firm price.",
+    readingMinutes: 5,
+    updated: "2026-11-07",
+    blocks: [
+      {
+        type: "p",
+        text: "Search for perforated sheet prices and you will find rates per kilo and rates per square foot differing by a factor of twenty, often for what looks like the same product. They are not wrong so much as incomplete: the same grade and thickness can legitimately cost very different amounts depending on how much metal is removed and how many holes it took to remove it.",
+      },
+      { type: "h2", text: "The five variables" },
+      {
+        type: "list",
+        items: [
+          "Material and grade — the base metal cost, and the single largest component. SS 316 runs well above 304; aluminium is cheaper by weight than steel but dearer per kilo; Monel and titanium are in a different bracket entirely.",
+          "Thickness — drives both the metal cost and the punch load, and above 12 mm pushes the job onto the laser, which is charged by cutting time rather than by stroke.",
+          "Open area — determines how much metal becomes scrap. A 50% open sheet throws away half the plate you paid for, and scrap value recovers only a fraction of it.",
+          "Hole count — the real driver of machine time. Ø2 mm holes at 4 mm pitch means about nine times as many strokes per square metre as Ø8 mm at 12 mm.",
+          "Finish and secondary work — powder coating, anodising, galvanising, deburring, rolling, cutting to panel size and fixing holes. Each is a separate operation with its own setup.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "note",
+        text: "Tooling is the sixth variable, and it only bites on small orders. If your pattern needs a punch profile we do not hold, that cost is real and it does not amortise over two sheets. Ask at enquiry — we will tell you whether an adjacent standard pattern avoids it.",
+      },
+      { type: "h2", text: "Why a rate per kilo misleads" },
+      {
+        type: "p",
+        text: "A kilo rate implicitly assumes a fixed open area. Quote 35% open at a rate per kilo and the same rate applied to a 55% open sheet undercharges the machine time by a wide margin while overcharging for metal that was never bought. It is the reason quotations that start as a rate card tend to be revised, and the reason we quote against the specification instead.",
+      },
+      {
+        type: "example",
+        title: "Two sheets, same grade and thickness, very different cost",
+        lines: [
+          ["Sheet A", "2 mm SS 304, Ø8 mm @ 12 mm stagger, 40% open"],
+          ["Holes per m²", "about 8,000"],
+          ["Sheet B", "2 mm SS 304, Ø2 mm @ 3.5 mm stagger, 29% open"],
+          ["Holes per m²", "about 94,000"],
+          ["Metal cost", "Sheet A higher — more metal removed and scrapped"],
+          ["Machine cost", "Sheet B far higher — twelve times the strokes"],
+          ["Net", "Sheet B costs more, despite less open area"],
+        ],
+      },
+      { type: "h2", text: "What to send for a same-day quotation" },
+      {
+        type: "list",
+        items: [
+          "Material and grade — SS 304, SS 316L, MS, GI, aluminium alloy, and so on",
+          "Thickness in mm",
+          "Hole size and pitch, or the pattern as a DXF — or simply the open area you need, and we will propose a pattern",
+          "Sheet or finished panel size, and the quantity",
+          "Finish, and whether you need cutting, fixing holes or forming",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "note",
+        text: "If some of that is still open, send the enquiry anyway and say which parts are undecided. A quotation with the assumptions written down is more useful than a fortnight of silence while a specification is finalised.",
+      },
+      { type: "h2", text: "Where the money is usually saved" },
+      {
+        type: "p",
+        text: "Three decisions account for most of the avoidable cost on a perforation enquiry. Design the panel to a standard sheet size so the offcut is not scrapped. Open the pitch slightly where the application tolerates it, which can halve the hole count for a few percent of open area. And specify the grade the service actually needs rather than the grade that feels safe — buying 316 where 304 would last the life of the installation is the commonest overspend we see.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the price of perforated sheet per kg?",
+        a: "There is no meaningful single figure, because a kilo rate assumes a fixed open area and a fixed hole count, and both vary enormously. Send material, thickness, hole size, pitch, sheet size and quantity and you will get a firm price against that specification instead of a rate that has to be corrected later.",
+      },
+      {
+        q: "Is a higher open area cheaper, since there is less metal?",
+        a: "No. More open area means more metal scrapped, not less metal bought — you still pay for the full plate — and it usually means more holes and so more machine time. Higher open area is almost always dearer.",
+      },
+      {
+        q: "Why is fine perforation so much more expensive?",
+        a: "Hole count. Dropping from Ø8 mm to Ø2 mm holes at a comparable open area multiplies the number of strokes per square metre by an order of magnitude, and tool wear rises with it. The metal cost barely moves; the machine cost does.",
+      },
+      {
+        q: "Do you charge for tooling?",
+        a: "Only where your pattern needs a punch profile we do not already hold, and we will say so at quotation. On a repeating order it amortises quickly; on a single sheet it does not, and we will usually suggest the nearest standard pattern instead.",
+      },
+    ],
+    related: ["perforated-sheet-weight-chart", "perforation-spec-guide", "ss304-vs-ss316"],
+    tool: { href: "/quote", label: "Send a specification" },
+  },
 ];
 
 export const resourceSlugs = resources.map((r) => r.slug);

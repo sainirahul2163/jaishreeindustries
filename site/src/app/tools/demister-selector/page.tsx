@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faqs } from "@/components/Faqs";
 import { DemisterSelector } from "@/components/tools/DemisterSelector";
 import { Section } from "@/components/ui";
@@ -40,26 +40,7 @@ export default function DemisterPage() {
     <>
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-14 lg:px-12">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <li>
-                <Link href="/" className="inline-block py-1.5 transition-colors hover:text-secondary">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href="/tools"
-                  className="inline-block py-1.5 transition-colors hover:text-secondary"
-                >
-                  Tools
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-secondary">Demister selector</li>
-            </ol>
-          </nav>
+          <Breadcrumbs trail={[{ href: "/tools", label: "Tools" }, { label: "Demister selector" }]} />
           <h1 className="max-w-3xl text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-4xl">
             Demister pad selector
           </h1>

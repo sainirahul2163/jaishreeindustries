@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import {
   ArrowRight,
   ButtonLink,
@@ -59,6 +60,7 @@ export default function CertificationsPage() {
 
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Certifications" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
 import { resources } from "@/lib/resources";
 
 export const metadata: Metadata = {
-  title: "Technical reference",
+  title: "Perforated Sheet Technical Reference",
   description:
-    "Reference on perforated metal: open area formulas, writing a spec that can be quoted, demister sizing, SS 304 vs 316, facade daylight.",
+    "Open area formulas, weight charts and standard sizes, what drives perforated sheet price, demister pad sizing, SS 304 vs SS 316, and facade daylight.",
   alternates: { canonical: "/resources" },
 };
 
 export default function ResourcesPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Reference" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { Section } from "@/components/ui";
 
 export type LegalSection = { heading: string; body: ReactNode[] };
@@ -21,6 +22,7 @@ export function LegalPage({
 }) {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: title }]} />
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-3xl px-5 py-14 md:px-8 md:py-16">
           <p className="eyebrow mb-4">{eyebrow}</p>

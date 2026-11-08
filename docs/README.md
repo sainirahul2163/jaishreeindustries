@@ -1,7 +1,7 @@
 # Jai Shree Industries (Mumbai) — Project Docs
 
 Website for the Bhayander manufacturing unit of Jai Shree Group.
-Target domain: **jaishreeindustries.co**
+Live domain: **jaishreeind.com** (registered and connected Nov 2026)
 
 | Doc | What's in it |
 |---|---|
@@ -19,7 +19,7 @@ Target domain: **jaishreeindustries.co**
 ## Headline findings
 
 1. The Mumbai unit has **no working website**. The URL printed in its own brochure (`jaishreefiltration.com`) does not resolve. Leads land on a typo-ridden IndiaMART page.
-2. `jaishreeindustries.com/.in/.co.in` all belong to an **unrelated Delhi company**. Hence `.co`.
+2. `jaishreeindustries.com/.in/.co.in` all belong to an **unrelated Delhi company**. Hence the shortened `jaishreeind.com`.
 3. Mumbai's actual product mix — facade, jali, ceiling mesh, demister pads, Monel/SS316 — is **genuinely different** from Pune's heavy-industrial CNC volume. The site should lead with that rather than mirror the group.
 
 ## Build phases
@@ -29,3 +29,4 @@ Target domain: **jaishreeindustries.co**
 3. **Flagship tools** — Pattern Designer, demister selector.
 4. **Depth** — applications, projects, resources, local SEO pages.
 5. **Launch** — schema, redirects, GBP, Lighthouse.
+- `05-SEO-2026-11-07.md` — keyword research, the search-shaped URL architecture, structured-data map, and the off-site work that needs the client's accounts.

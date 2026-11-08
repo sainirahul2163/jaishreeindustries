@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faqs } from "@/components/Faqs";
 import {
   ArrowRight,
@@ -9,9 +10,9 @@ import {
 import { finishes, materials } from "@/lib/materials";
 
 export const metadata: Metadata = {
-  title: "Materials — alloys, densities & finishes",
+  title: "Perforated Metal Materials — SS, MS, Al, Monel",
   description:
-    "Alloy reference for perforated metal: SS 304, SS 316L, Monel, titanium, aluminium, copper and brass. Densities, corrosion and finishes.",
+    "Which metal to perforate: SS 304 and 316L, mild steel, GI, aluminium, copper, brass, Monel and titanium — densities, corrosion ratings and finishes.",
   alternates: { canonical: "/materials" },
 };
 
@@ -54,6 +55,7 @@ export default function MaterialsPage() {
 
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Materials" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

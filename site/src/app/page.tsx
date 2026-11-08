@@ -12,13 +12,12 @@ import {
 import { PatternTeaser } from "@/components/PatternTeaser";
 import { WhatsAppIcon } from "@/components/ui";
 import { applications } from "@/lib/applications";
-import { productDetails, productSlugs } from "@/lib/products";
+import { productDetails, productFamilies } from "@/lib/products";
 import {
   capabilities,
   contact,
   credentials,
   mapsUrl,
-  productLines,
   QUOTE_MESSAGE,
   site,
   units,
@@ -77,9 +76,9 @@ export default function Home() {
           </Reveal>
 
           <ul className="mt-16 grid gap-5 md:grid-cols-2">
-            {productSlugs.map((slug, i) => {
+            {productFamilies.map((line, i) => {
+              const slug = line.flagship;
               const p = productDetails[slug];
-              const line = productLines.find((l) => l.slug === slug);
               return (
                 <Reveal as="li" key={slug} delay={i * 70}>
                   <Link
@@ -113,7 +112,7 @@ export default function Home() {
                         Explore
                         <Arrow />
                       </span>
-                      {line && (
+                      {(
                         <span className="text-right">
                           <span className="tnum block text-base font-medium text-spec">
                             {line.signature.value}

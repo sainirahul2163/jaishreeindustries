@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { Faqs } from "@/components/Faqs";
 import {
@@ -44,26 +45,7 @@ export default async function LocalityPage({
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">
-          <nav aria-label="Breadcrumb" className="mb-7">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <li>
-                <Link href="/" className="inline-block py-1.5 transition-colors hover:text-secondary">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href="/mumbai"
-                  className="inline-block py-1.5 transition-colors hover:text-secondary"
-                >
-                  Mumbai
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-secondary">{l.name}</li>
-            </ol>
-          </nav>
+          <Breadcrumbs trail={[{ href: "/mumbai", label: "Across Mumbai" }, { label: l.name }]} />
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
             {l.name}
           </h1>

@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
 import { applications } from "@/lib/applications";
 
 export const metadata: Metadata = {
-  title: "Industries we supply",
+  title: "Industries We Supply — Perforated Metal",
   description:
-    "Perforated metal, expanded jali and filtration media for architecture, petrochemical, pharmaceutical, food, water and marine duty.",
+    "Perforated sheet, expanded jali and filtration media for architecture, petrochemical, pharmaceutical, food processing, water treatment and marine duty.",
   alternates: { canonical: "/applications" },
 };
 
 export default function ApplicationsPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Industries" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

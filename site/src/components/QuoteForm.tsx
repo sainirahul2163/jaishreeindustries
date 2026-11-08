@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { contact, productLines, whatsappUrl } from "@/lib/site";
+import { productsByFamily } from "@/lib/products";
+import { contact, whatsappUrl } from "@/lib/site";
 import { track } from "@/lib/track";
 import { ButtonLink, WhatsAppIcon } from "./ui";
 
@@ -14,7 +15,7 @@ export function QuoteForm() {
     name: "",
     company: "",
     phone: "",
-    product: productLines[0].name,
+    product: productsByFamily[0].products[0].name,
     material: "",
     thickness: "",
     size: "",
@@ -93,7 +94,7 @@ export function QuoteForm() {
         </div>
         <div>
           <label htmlFor="q-product" className={labelCls}>
-            Product line
+            Product
           </label>
           <select
             id="q-product"
@@ -101,10 +102,14 @@ export function QuoteForm() {
             value={form.product}
             onChange={(e) => set("product")(e.target.value)}
           >
-            {productLines.map((p) => (
-              <option key={p.slug} value={p.name}>
-                {p.name}
-              </option>
+            {productsByFamily.map(({ family, products }) => (
+              <optgroup key={family.slug} label={family.name}>
+                {products.map((p) => (
+                  <option key={p.slug} value={p.name}>
+                    {p.name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

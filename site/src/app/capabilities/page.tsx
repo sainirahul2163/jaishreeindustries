@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faqs } from "@/components/Faqs";
 import { HolePatternGallery } from "@/components/HolePatterns";
 import { SpecTable } from "@/components/SpecTable";
@@ -12,7 +13,7 @@ import {
 import { whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Capabilities — limits, processes & tolerances",
+  title: "Perforation Capabilities, Limits & Tolerances",
   description:
     "What Jai Shree Industries can and cannot make: 12 mm punching, 14 mm laser, 2200 × 4000 mm sheet, hole ≥ thickness. Processes, finishing and quality control.",
   alternates: { canonical: "/capabilities" },
@@ -86,6 +87,7 @@ const faqs = [
 export default function CapabilitiesPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Capabilities" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

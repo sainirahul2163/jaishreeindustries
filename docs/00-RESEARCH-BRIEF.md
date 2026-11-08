@@ -82,7 +82,7 @@ Ranked by impact per unit of effort.
 
 | Decision | Outcome |
 |---|---|
-| **Domain** | **`jaishreeindustries.co`** — confirmed available via RDAP. Exact brand match, no conflict with the Delhi firm. `.com/.in/.co.in` are unavailable. Also free if wanted as defensive registrations: `jaishreemetals.co`, `jaishreeperforators.co`. |
+| **Domain** | **`jaishreeind.com`** — registered and connected Nov 2026. (`jaishreeindustries.co` was the earlier recommendation, confirmed available via RDAP but not taken.) Exact brand match, no conflict with the Delhi firm. `.com/.in/.co.in` are unavailable. Also free if wanted as defensive registrations: `jaishreemetals.co`, `jaishreeperforators.co`. |
 | **Flagship tools** | **Perforation Pattern Designer + manufacturability check** and **Demister / filtration selector**. Facade visualiser and cost estimator deferred. |
 | **Positioning** | *Not yet confirmed.* Proceeding on the researched recommendation — architectural + filtration specialist. See `01-BRAND-AND-CONTENT.md` §1. |
 

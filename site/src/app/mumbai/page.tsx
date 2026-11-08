@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
 import { localities } from "@/lib/localities";
 
 export const metadata: Metadata = {
-  title: "Where we supply across Mumbai",
+  title: "Perforated Sheet Supplier Across Mumbai",
   description:
     "Perforated sheet, expanded metal and filtration media supplied across Mumbai — Bhayandar, Vasai, Palghar, Thane, Navi Mumbai, Taloja, Masjid Bunder and Andheri.",
   alternates: { canonical: "/mumbai" },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function MumbaiPage() {
   return (
     <>
+      <Breadcrumbs schemaOnly trail={[{ label: "Across Mumbai" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

@@ -35,7 +35,7 @@ Architectural Metal & Filtration · Mumbai
         A Jai Shree Group Company
 ```
 
-- Own logo lockup, own domain (**jaishreeindustries.co**), own voice.
+- Own logo lockup, own domain (**jaishreeind.com**), own voice.
 - Group endorsement sits in the header strip, the About page and the footer — it carries the 1970 heritage and the ISO 9001:2015 certification without making the site feel like a sub-page.
 - Reciprocal link with jaishreegroup.com (`rel="related"`), and the group site's `/mumbai/*` pages should eventually point here rather than compete.
 

@@ -53,6 +53,36 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /**
+   * Permanent redirects for the pre-Nov-2026 URL structure.
+   *
+   * The old slugs were our internal product-line names; the new ones are the
+   * terms buyers actually search. Each old URL maps to the page that best
+   * answers the same intent so no accumulated signal is thrown away.
+   */
+  async redirects() {
+    const moved: [string, string][] = [
+      ["/products/facade-architectural", "/products/perforated-aluminium-facade-panel"],
+      ["/products/filtration-media", "/products/demister-pad"],
+      ["/products/specialty-alloys", "/products/ss-perforated-sheet"],
+      ["/products/custom-to-drawing", "/products/custom-perforated-sheet"],
+      // Common hand-typed and inbound-link variants
+      ["/perforated-sheet", "/products/ss-perforated-sheet"],
+      ["/demister-pads", "/products/demister-pad"],
+      ["/products/demister-pads", "/products/demister-pad"],
+      ["/jali", "/products/expanded-metal-jali"],
+      ["/facade", "/products/perforated-aluminium-facade-panel"],
+      ["/industries", "/applications"],
+      ["/enquiry", "/quote"],
+      ["/contact-us", "/contact"],
+    ];
+    return moved.map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+  },
+
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

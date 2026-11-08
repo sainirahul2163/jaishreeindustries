@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { applicationSlugs } from "@/lib/applications";
 import { localitySlugs } from "@/lib/localities";
-import { productSlugs } from "@/lib/products";
+import { productDetails, productSlugs } from "@/lib/products";
 import { resourceSlugs } from "@/lib/resources";
 import { site } from "@/lib/site";
 
@@ -33,7 +33,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/applications", 0.8),
     ...applicationSlugs.map((s) => entry(`/applications/${s}`, 0.7)),
     entry("/products", 0.9),
-    ...productSlugs.map((s) => entry(`/products/${s}`, 0.9)),
+    /* Priority follows commercial intent — the material and filtration pages
+       are the ones enquiries arrive through. */
+    ...productSlugs.map((s) =>
+      entry(`/products/${s}`, productDetails[s].priority ?? 0.8),
+    ),
     entry("/resources", 0.8),
     ...resourceSlugs.map((s) => entry(`/resources/${s}`, 0.7)),
     entry("/mumbai", 0.7),

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { footerProducts } from "@/lib/products";
 import {
   contact,
   credentials,
   mapsUrl,
-  productLines,
   site,
   units,
 } from "@/lib/site";
@@ -66,7 +66,7 @@ export function Footer() {
               Products
             </h3>
             <ul className="mt-4 space-y-0.5">
-              {productLines.map((p) => (
+              {footerProducts.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/products/${p.slug}`}

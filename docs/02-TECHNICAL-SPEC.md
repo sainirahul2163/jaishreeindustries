@@ -1,6 +1,6 @@
 # Jai Shree Industries — Technical Specification
 
-_v1 · 30 Oct 2026 · Target domain: **jaishreeindustries.co**_
+_v1 · 30 Oct 2026 · Target domain: **jaishreeind.com**_
 
 ---
 

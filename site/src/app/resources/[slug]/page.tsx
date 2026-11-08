@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { Faqs } from "@/components/Faqs";
 import { ResourceBlocks } from "@/components/ResourceBlocks";
@@ -45,24 +46,7 @@ export default async function ResourcePage({
     <>
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-3xl px-5 py-14 md:px-8 md:py-16">
-          <nav aria-label="Breadcrumb" className="mb-7">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <li>
-                <Link href="/" className="inline-block py-1.5 transition-colors hover:text-secondary">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href="/resources"
-                  className="inline-block py-1.5 transition-colors hover:text-secondary"
-                >
-                  Reference
-                </Link>
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs trail={[{ href: "/resources", label: "Reference" }, { label: r.title }]} />
           <h1 className="text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-white md:text-4xl">
             {r.title}
           </h1>
