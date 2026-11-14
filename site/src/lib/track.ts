@@ -17,6 +17,8 @@ export type TrackEvent =
   | "sizing_sent"
   /** A spec or datasheet was copied to the clipboard */
   | "spec_copied"
+  /** A spec sheet was printed or saved as PDF */
+  | "spec_printed"
   /** The designer offered a correction and the user accepted it */
   | "fix_applied"
   /** A quote enquiry opened WhatsApp from anywhere on the site */

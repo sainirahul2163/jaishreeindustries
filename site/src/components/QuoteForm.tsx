@@ -189,9 +189,12 @@ export function QuoteForm() {
           Name and phone are needed before sending.
         </p>
       )}
+      {/* The form hands off to WhatsApp or the mail client, and both carry
+          attachments natively — so say that, rather than promising an upload
+          field that would need a server this site deliberately does without. */}
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        Drawings: send DXF or PDF directly on WhatsApp or by email — attachment
-        upload is coming to this form shortly.
+        Drawings: attach the DXF, DWG or PDF to the WhatsApp chat or the email
+        this opens — both take files directly, and it reaches the same desk.
       </p>
     </div>
   );

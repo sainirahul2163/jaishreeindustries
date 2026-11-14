@@ -4,6 +4,7 @@ import { Faqs } from "@/components/Faqs";
 import { PatternDesigner } from "@/components/tools/PatternDesigner";
 import { Section } from "@/components/ui";
 import { site } from "@/lib/site";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Pattern designer & open area calculator",
@@ -38,7 +39,7 @@ const faqs = [
 export default function PatternDesignerPage() {
   return (
     <>
-      <section className="border-b border-border">
+      <section className="border-b border-border print:hidden">
         <div className="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-14 lg:px-12">
           <Breadcrumbs trail={[{ href: "/tools", label: "Tools" }, { label: "Pattern designer" }]} />
           <h1 className="max-w-3xl text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-4xl">
@@ -52,11 +53,11 @@ export default function PatternDesignerPage() {
         </div>
       </section>
 
-      <Section className="!py-10 md:!py-12">
+      <Section className="!py-10 md:!py-12 print:!py-0">
         <PatternDesigner />
       </Section>
 
-      <Section className="border-t border-border bg-surface/30">
+      <Section className="border-t border-border bg-surface/30 print:hidden">
         <div className="max-w-3xl">
           <Faqs faqs={faqs} title="How the designer works" />
         </div>
@@ -64,18 +65,16 @@ export default function PatternDesignerPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            name: "Perforation Pattern Designer",
-            applicationCategory: "EngineeringApplication",
-            operatingSystem: "Any",
-            url: `${site.url}/tools/pattern-designer`,
-            publisher: { "@type": "Organization", name: site.name },
-            offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Perforation Pattern Designer",
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Any",
+          url: `${site.url}/tools/pattern-designer`,
+          publisher: { "@type": "Organization", name: site.name },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        })}
       />
     </>
   );

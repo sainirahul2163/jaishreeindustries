@@ -49,7 +49,7 @@ export function Header() {
   return (
     <>
       {/* Credential strip — the trust layer, always visible */}
-      <div className="hidden border-b border-border bg-surface md:block">
+      <div className="hidden border-b border-border bg-surface md:block print:!hidden">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-2 text-[11px] md:px-8 lg:px-12">
           <p className="tnum tracking-wide text-muted">
             {credentials.iso}
@@ -73,7 +73,7 @@ export function Header() {
       </div>
 
       <header
-        className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+        className={`sticky top-0 z-50 border-b transition-colors duration-200 print:hidden ${
           scrolled
             ? "border-border bg-background/90 backdrop-blur-md"
             : "border-transparent bg-background"

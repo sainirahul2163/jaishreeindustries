@@ -31,6 +31,7 @@ const CONVERSIONS: Record<string, string> = {
   spec_sent: "Pattern spec sent",
   sizing_sent: "Demister sizing sent",
   spec_copied: "Spec copied",
+  spec_printed: "Spec sheet printed",
   fix_applied: "Correction accepted",
 };
 

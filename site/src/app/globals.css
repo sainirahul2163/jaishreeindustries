@@ -449,3 +449,43 @@ textarea,
     font-size: 16px;
   }
 }
+
+/* ============================================================
+   Print
+   The tools' spec sheet is a document people hand to a buyer or
+   take onto the shop floor, so it has to print properly. No PDF
+   library: every browser prints to PDF, the output keeps real
+   selectable text, and it costs no JavaScript.
+
+   The sheet (components/tools/PrintSheet.tsx) styles itself in
+   black-on-white. Everything else on the page is removed from the
+   flow with `print:hidden`, so the document starts at the top of
+   page 1 and the page count is the sheet's own height.
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Browsers drop background colours to save ink. The plate greys in
+     the pattern drawing and the brand rule on the letterhead are the
+     document's content, not decoration, so opt them back in. */
+  .print-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Next's dev overlay and the route announcer have no business on paper */
+  nextjs-portal,
+  [data-nextjs-toast] {
+    display: none !important;
+  }
+}

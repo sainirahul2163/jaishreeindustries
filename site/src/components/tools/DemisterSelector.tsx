@@ -23,6 +23,7 @@ import {
   SelectField,
   VerdictPanel,
 } from "./controls";
+import { PrintSheet, type PrintGroup } from "./PrintSheet";
 
 function fmt(n: number, dp = 2) {
   return n.toLocaleString("en-IN", {
@@ -136,10 +137,67 @@ function Selector() {
     }
   };
 
+  const printDatasheet = () => {
+    track("spec_printed", { tool: "demister-selector", verdict });
+    window.print();
+  };
+
+  /* Built from the input rather than read off window.location, so the printed
+     link carries the canonical domain instead of the visitor's host. */
+  const shareUrl = `${site.url}/tools/demister-selector?${demisterToQuery(input)}`;
+
+  const printGroups: PrintGroup[] = [
+    {
+      heading: "Duty",
+      rows: [
+        { label: "Service", value: SERVICE_LABELS[input.service] },
+        { label: "Pad orientation", value: ORIENTATION_LABELS[input.orientation] },
+        { label: "Fouling tendency", value: FOULING_LABELS[input.fouling] },
+        { label: "Target droplet", value: `${input.targetDroplet} µm` },
+      ],
+    },
+    {
+      heading: "Vessel & flow",
+      rows: [
+        { label: "Vessel diameter", value: `Ø ${input.vesselDia} mm` },
+        { label: "Manhole diameter", value: `Ø ${input.manholeDia} mm` },
+        { label: "Gas velocity", value: `${input.gasVelocity} m/s` },
+        { label: "Liquid density", value: `${input.liquidDensity} kg/m³` },
+        { label: "Gas density", value: `${input.gasDensity} kg/m³` },
+      ],
+    },
+    {
+      heading: "Souders–Brown",
+      rows: [
+        { label: "K factor", value: `${fmt(r.k, 3)} m/s` },
+        { label: "V max", value: `${fmt(r.vMax)} m/s` },
+        {
+          label: "Loading",
+          value: `${(r.loading * 100).toFixed(0)} % of maximum`,
+        },
+        { label: "Pressure drop", value: `~${fmt(r.pressureDrop)} mbar` },
+      ],
+    },
+    {
+      heading: "Pad selection",
+      rows: [
+        { label: "Thickness", value: `${r.pad.thickness} mm` },
+        { label: "Density", value: `${r.pad.density} kg/m³` },
+        { label: "Wire diameter", value: `${r.pad.wire} mm` },
+        { label: "Material", value: r.material.material },
+        { label: "Efficiency", value: r.efficiency },
+        {
+          label: "Pad area",
+          value: `${fmt(r.padArea)} m², ${r.segments} segment${r.segments > 1 ? "s" : ""}`,
+        },
+      ],
+    },
+  ];
+
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div className="grid gap-6 lg:grid-cols-12 print:block">
       {/* Inputs */}
-      <div className="lg:col-span-5 xl:col-span-4">
+      <div className="lg:col-span-5 xl:col-span-4 print:hidden">
         <div className="rounded-xl border border-border bg-surface p-6">
           <div className="space-y-5">
             <SelectField<Service>
@@ -221,7 +279,7 @@ function Selector() {
       </div>
 
       {/* Results */}
-      <div className="lg:col-span-7 xl:col-span-8">
+      <div className="lg:col-span-7 xl:col-span-8 print:hidden">
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
           {/* Souders–Brown */}
           <div className="border-b border-border p-6">
@@ -314,11 +372,11 @@ function Selector() {
               )}
             </VerdictPanel>
 
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-nowrap">
               <ButtonLink
                 href={whatsappUrl(datasheet)}
                 external
-                className="flex-1 !py-2.5"
+                className="flex-1 !py-2.5 sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
                 onClick={() =>
                   track("sizing_sent", {
                     service: input.service,
@@ -332,15 +390,22 @@ function Selector() {
               </ButtonLink>
               <button
                 type="button"
+                onClick={printDatasheet}
+                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
+              >
+                Print / save PDF
+              </button>
+              <button
+                type="button"
                 onClick={copy}
-                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand"
+                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
               >
                 {copied ? "Copied ✓" : "Copy datasheet"}
               </button>
               <ButtonLink
                 href="/quote"
                 variant="secondary"
-                className="flex-1 !py-2.5"
+                className="flex-1 !py-2.5 sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
               >
                 Request a quote
               </ButtonLink>
@@ -360,6 +425,31 @@ function Selector() {
           </div>
         </div>
       </div>
+
+      {/* ---------------- Printable datasheet ---------------- */}
+      <PrintSheet
+        title="Demister pad sizing"
+        groups={printGroups}
+        verdictTone={verdict}
+        verdictLabel={
+          verdict === "ok"
+            ? "Within design limits"
+            : verdict === "warn"
+              ? "Workable — little margin"
+              : "Pad will flood as specified"
+        }
+        checks={[
+          ...r.notes.map((n) => n.message),
+          `Material: ${r.material.reason}`,
+          ...(r.suggestedDia
+            ? [
+                `A vessel of Ø${r.suggestedDia} mm would bring loading back under the design limit.`,
+              ]
+            : []),
+        ]}
+        shareUrl={shareUrl}
+        note="Indicative sizing for preliminary engineering. The K factors are empirical and the pressure drop is an estimate rather than a vendor curve, so final selection should be confirmed against process data sheets. Send this sheet with your conditions and we will review the selection."
+      />
     </div>
   );
 }

@@ -74,7 +74,9 @@ export function Section({
 }) {
   return (
     <section id={id} className={`py-20 md:py-28 ${className}`}>
-      <div className="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12">
+      {/* The @page margin handles the paper's gutter — the screen padding
+          would print as a second, wider one. */}
+      <div className="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12 print:max-w-none print:px-0">
         {children}
       </div>
     </section>

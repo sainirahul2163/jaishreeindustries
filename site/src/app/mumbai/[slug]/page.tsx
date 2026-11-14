@@ -10,6 +10,7 @@ import {
   Spec,
   WhatsAppIcon,
 } from "@/components/ui";
+import { jsonLdScript } from "@/lib/jsonld";
 import { localities, localitySlugs } from "@/lib/localities";
 import { productDetails } from "@/lib/products";
 import { credentials, site, whatsappUrl } from "@/lib/site";
@@ -195,23 +196,21 @@ export default async function LocalityPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: `Perforated metal supply — ${l.name}`,
-            description: l.metaDescription,
-            provider: {
-              "@type": "Organization",
-              name: site.name,
-              hasCredential: credentials.iso,
-            },
-            areaServed: {
-              "@type": "Place",
-              name: `${l.name}, ${l.district}, Maharashtra, India`,
-            },
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: `Perforated metal supply — ${l.name}`,
+          description: l.metaDescription,
+          provider: {
+            "@type": "Organization",
+            name: site.name,
+            hasCredential: credentials.iso,
+          },
+          areaServed: {
+            "@type": "Place",
+            name: `${l.name}, ${l.district}, Maharashtra, India`,
+          },
+        })}
       />
     </>
   );

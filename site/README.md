@@ -1,9 +1,10 @@
 # Jai Shree Industries — website
 
 Mumbai / Bhayandar unit of Jai Shree Group.
-Target domain: **jaishreeindustries.co**
+Live at **[www.jaishreeind.com](https://www.jaishreeind.com)**.
 
-Planning documents live in [`../docs/`](../docs/README.md).
+Planning documents live in [`../docs/`](../docs/README.md); what the client
+still has to do is in [`../docs/06-HANDOVER.md`](../docs/06-HANDOVER.md).
 
 ## Running
 
@@ -12,6 +13,8 @@ pnpm install
 pnpm dev      # http://localhost:3000
 pnpm build    # production build
 pnpm lint
+pnpm verify   # numerical checks against the brochure formulas
+pnpm favicon  # regenerate src/app/favicon.ico from the brand mark
 ```
 
 ## Stack
@@ -120,13 +123,18 @@ Add a locality only when you can write all three honestly.
 
 ## Still to do
 
-- **PDF export** from the spec sheet (currently copy-to-clipboard + WhatsApp).
+The code side is complete — the full remaining list, with reasoning and the
+order to work through it, is in
+[`../docs/06-HANDOVER.md`](../docs/06-HANDOVER.md).
+
 - **/projects — deliberately not built.** Case studies need real photographs
   and client permission. An empty or invented case-study page is worse than
   none, so this is blocked on client content rather than on code.
-- **Phase 5** — sitemap, robots, redirects, Google Business Profile, analytics.
-- **Drawing upload** on the RFQ form needs a serverless endpoint; the form
-  currently hands off to WhatsApp and email, which works without a backend.
+- **Drawing upload** on the RFQ form would need a serverless endpoint and blob
+  storage. The form hands off to WhatsApp and email, both of which carry
+  attachments natively, so this buys little for the backend it would add — and
+  it is the only item that would end the site's "no server, no secrets"
+  posture. Worth revisiting only if enquiry volume justifies it.
 - **Confirm with the client**: the `minLigamentFactor` of 0.7 in
   `lib/perforation.ts` (industry default, not yet checked against their
   tooling), and the founder/plant-year conflict in the history copy.
@@ -136,6 +144,25 @@ Add a locality only when you can write all three honestly.
   for the facade and factory imagery.
 - **Certificate scans** — the certifications page states these are available on
   request; publishing the ISO scan would be stronger.
+
+## The printable spec sheet
+
+Both tools render a `PrintSheet` (`components/tools/PrintSheet.tsx`) — a
+letterheaded A4 document carrying the drawing, the inputs, the computed
+figures, the verdict and a link that reopens the exact configuration. It is
+`display: none` on screen and `display: block` in print.
+
+There is no PDF library. Every browser prints to PDF, so a print stylesheet
+does the job at zero bytes of JavaScript and the output keeps real selectable
+text instead of a rasterised canvas. The sheet styles itself explicitly in
+black-on-white rather than inheriting the dark tokens, because browsers drop
+background colours when printing and the page would otherwise come out white
+on white. Everything else is removed from the flow with `print:hidden`, so the
+document starts at the top of page 1 and the page count is the sheet's own
+height.
+
+To change what the sheet shows, edit the `printGroups` array in the tool — the
+component itself is generic over label/value rows.
 
 ## Hole patterns
 

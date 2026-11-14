@@ -29,6 +29,7 @@ import {
   VerdictPanel,
 } from "./controls";
 import { PatternSvg } from "./PatternSvg";
+import { PrintSheet, type PrintGroup } from "./PrintSheet";
 
 const MM_PER_INCH = 25.4;
 const KG_PER_LB = 0.45359237;
@@ -153,6 +154,11 @@ function Designer() {
     }
   };
 
+  const printSpec = () => {
+    track("spec_printed", { tool: "pattern-designer", verdict: r.verdict });
+    window.print();
+  };
+
   const weight = (kg: number) =>
     units === "metric" ? `${fmt(kg)} kg` : `${fmt(kg / KG_PER_LB)} lb`;
   const len = (mm: number, dp = 1) =>
@@ -160,10 +166,71 @@ function Designer() {
       ? `${fmt(mm, dp)} mm`
       : `${fmt(mm / MM_PER_INCH, 2)} in`;
 
+  /* Built from the pattern rather than read off window.location, so the
+     printed link carries the canonical domain instead of whatever host the
+     visitor happens to be on. */
+  const shareUrl = `${site.url}/tools/pattern-designer?${patternToQuery(pattern)}`;
+
+  /* The printed sheet always states millimetres and kilograms regardless of
+     the on-screen unit toggle — it is a manufacturing document, and the
+     plant works in metric. */
+  const printGroups: PrintGroup[] = [
+    {
+      heading: "Pattern",
+      rows: [
+        { label: "Hole shape", value: SHAPE_LABELS[pattern.shape] },
+        { label: "Arrangement", value: ARRANGEMENT_LABELS[pattern.arrangement] },
+        { label: sizeLabel, value: `${pattern.size} mm` },
+        ...(isSlot
+          ? [{ label: "Slot length", value: `${pattern.slotLength} mm` }]
+          : []),
+        {
+          label: isStraight ? "Pitch X × Y" : "Pitch",
+          value: isStraight
+            ? `${pattern.pitch} × ${pattern.pitchY} mm`
+            : `${pattern.pitch} mm`,
+        },
+        { label: "Material", value: pattern.material },
+        { label: "Thickness", value: `${pattern.thickness} mm` },
+      ],
+    },
+    {
+      heading: "Sheet",
+      rows: [
+        {
+          label: "Size",
+          value: `${pattern.sheetWidth} × ${pattern.sheetLength} mm`,
+        },
+        { label: "Unperforated margin", value: `${pattern.margin} mm` },
+        {
+          label: "Perforated zone",
+          value: `${r.zone.width} × ${r.zone.length} mm`,
+        },
+      ],
+    },
+    {
+      heading: "Computed",
+      rows: [
+        { label: "Open area", value: `${fmt(r.openArea)} %` },
+        { label: "Ligament", value: `${fmt(r.ligament)} mm` },
+        { label: "Hole count", value: r.holes.toLocaleString("en-IN") },
+        { label: "Weight per m²", value: `${fmt(r.perM2)} kg/m²` },
+      ],
+    },
+    {
+      heading: "Weight",
+      rows: [
+        { label: "Gross (solid sheet)", value: `${fmt(r.gross)} kg` },
+        { label: "Metal removed", value: `${fmt(r.removed)} kg` },
+        { label: "Net (perforated)", value: `${fmt(r.net)} kg` },
+      ],
+    },
+  ];
+
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div className="grid gap-6 lg:grid-cols-12 print:block">
       {/* ---------------- Inputs ---------------- */}
-      <div className="lg:col-span-5 xl:col-span-4">
+      <div className="lg:col-span-5 xl:col-span-4 print:hidden">
         <div className="rounded-xl border border-border bg-surface p-6">
           {/* Presets */}
           <div>
@@ -305,7 +372,7 @@ function Designer() {
       </div>
 
       {/* ---------------- Preview + results ---------------- */}
-      <div className="lg:col-span-7 xl:col-span-8">
+      <div className="lg:col-span-7 xl:col-span-8 print:hidden">
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
           {/* Preview */}
           <div className="relative border-b border-border bg-background p-5">
@@ -425,12 +492,12 @@ function Designer() {
               )}
             </VerdictPanel>
 
-            {/* Actions */}
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            {/* Actions — four on a desktop row, 2×2 on a tablet, stacked on a phone */}
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-nowrap">
               <ButtonLink
                 href={whatsappUrl(specSheet)}
                 external
-                className="flex-1 !py-2.5"
+                className="flex-1 !py-2.5 sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
                 onClick={() =>
                   track("spec_sent", {
                     shape: pattern.shape,
@@ -446,15 +513,22 @@ function Designer() {
               </ButtonLink>
               <button
                 type="button"
+                onClick={printSpec}
+                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
+              >
+                Print / save PDF
+              </button>
+              <button
+                type="button"
                 onClick={copySpec}
-                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand"
+                className="flex-1 rounded-md border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
               >
                 {copied ? "Copied ✓" : "Copy spec & link"}
               </button>
               <ButtonLink
                 href="/quote"
                 variant="secondary"
-                className="flex-1 !py-2.5"
+                className="flex-1 !py-2.5 sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
               >
                 Request a quote
               </ButtonLink>
@@ -500,6 +574,32 @@ function Designer() {
           </div>
         </div>
       </div>
+
+      {/* ---------------- Printable sheet ---------------- */}
+      <PrintSheet
+        title="Perforation specification"
+        groups={printGroups}
+        preview={
+          <PatternSvg
+            pattern={pattern}
+            span={pattern.pitch * 9}
+            showDimensions
+            className="block aspect-square w-full"
+          />
+        }
+        previewCaption={`Drawn at true proportion — ${specLine.replace(/^, /, "")}`}
+        verdictTone={r.verdict}
+        verdictLabel={
+          r.verdict === "ok"
+            ? "Manufacturable as specified"
+            : r.verdict === "warn"
+              ? "Manufacturable — with caution"
+              : "Not manufacturable as specified"
+        }
+        checks={r.checks.map((c) => c.message)}
+        shareUrl={shareUrl}
+        note="Figures are computed from the geometry above: gross weight from sheet size, thickness and material density, less the metal removed inside the perforated zone. Use them for planning and freight. A firm price depends on material rate, finish and quantity — send this sheet with your enquiry and we will quote against it."
+      />
     </div>
   );
 }

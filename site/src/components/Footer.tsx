@@ -39,7 +39,7 @@ export function Footer() {
   if (pathname === "/landing") return <LandingFooter />;
 
   return (
-    <footer className="mt-auto border-t border-border bg-surface">
+    <footer className="mt-auto border-t border-border bg-surface print:hidden">
       <div className="mx-auto w-full max-w-7xl px-5 py-16 md:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Identity */}
@@ -221,7 +221,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform duration-200 hover:scale-105"
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform duration-200 hover:scale-105 print:hidden"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>

@@ -12,6 +12,7 @@ import {
   SectionHeading,
   WhatsAppIcon,
 } from "@/components/ui";
+import { jsonLdScript } from "@/lib/jsonld";
 import {
   productDetails,
   productFamilies,
@@ -237,35 +238,33 @@ export default async function ProductPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: p.heading,
+          description: p.metaDescription,
+          url: `${site.url}/products/${p.slug}`,
+          category: family?.name,
+          brand: { "@type": "Brand", name: site.name },
+          manufacturer: {
+            "@type": "Organization",
+            name: site.name,
+            url: site.url,
+          },
+          material: p.materials,
+          /* No Offer: we quote against a specification rather than
+             publishing a price, and an Offer without one is invalid. */
+          additionalProperty: p.specs.map((r) => ({
+            "@type": "PropertyValue",
+            name: r.label,
+            value: r.value,
+          })),
+          isRelatedTo: others.map((o) => ({
             "@type": "Product",
-            name: p.heading,
-            description: p.metaDescription,
-            url: `${site.url}/products/${p.slug}`,
-            category: family?.name,
-            brand: { "@type": "Brand", name: site.name },
-            manufacturer: {
-              "@type": "Organization",
-              name: site.name,
-              url: site.url,
-            },
-            material: p.materials,
-            /* No Offer: we quote against a specification rather than
-               publishing a price, and an Offer without one is invalid. */
-            additionalProperty: p.specs.map((r) => ({
-              "@type": "PropertyValue",
-              name: r.label,
-              value: r.value,
-            })),
-            isRelatedTo: others.map((o) => ({
-              "@type": "Product",
-              name: o.name,
-              url: `${site.url}/products/${o.slug}`,
-            })),
-          }),
-        }}
+            name: o.name,
+            url: `${site.url}/products/${o.slug}`,
+          })),
+        })}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/products";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export function Faqs({ faqs, title = "Common questions" }: { faqs: Faq[]; title?: string }) {
   return (
@@ -18,17 +19,15 @@ export function Faqs({ faqs, title = "Common questions" }: { faqs: Faq[]; title?
       </dl>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}
       />
     </>
   );

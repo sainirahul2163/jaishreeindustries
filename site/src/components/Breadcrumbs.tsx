@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export type Crumb = { href?: string; label: string };
 
@@ -49,18 +50,16 @@ export function Breadcrumbs({
       )}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: items.map((c, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              name: c.label,
-              ...(c.href ? { item: `${site.url}${c.href}` } : {}),
-            })),
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: items.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.label,
+            ...(c.href ? { item: `${site.url}${c.href}` } : {}),
+          })),
+        })}
       />
     </>
   );

@@ -7,6 +7,7 @@ import { ResourceBlocks } from "@/components/ResourceBlocks";
 import { ArrowRight, ButtonLink, Section } from "@/components/ui";
 import { getResource, resourceSlugs } from "@/lib/resources";
 import { site } from "@/lib/site";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export function generateStaticParams() {
   return resourceSlugs.map((slug) => ({ slug }));
@@ -112,18 +113,16 @@ export default async function ResourcePage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
-            headline: r.title,
-            description: r.metaDescription,
-            dateModified: r.updated,
-            author: { "@type": "Organization", name: site.name },
-            publisher: { "@type": "Organization", name: site.name },
-            mainEntityOfPage: `${site.url}/resources/${r.slug}`,
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: r.title,
+          description: r.metaDescription,
+          dateModified: r.updated,
+          author: { "@type": "Organization", name: site.name },
+          publisher: { "@type": "Organization", name: site.name },
+          mainEntityOfPage: `${site.url}/resources/${r.slug}`,
+        })}
       />
     </>
   );

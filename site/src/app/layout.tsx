@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
 import { productDetails, productSlugs } from "@/lib/products";
 import { contact, credentials, site, units } from "@/lib/site";
+import { jsonLdScript } from "@/lib/jsonld";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -207,7 +208,7 @@ function OrganizationSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={jsonLdScript(schema)}
     />
   );
 }

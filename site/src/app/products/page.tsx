@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArrowRight, ButtonLink, Section, WhatsAppIcon } from "@/components/ui";
 import { productsByFamily } from "@/lib/products";
 import { capabilities, site, whatsappUrl } from "@/lib/site";
+import { jsonLdScript } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Perforated Sheet, Jali & Demister Pads",
@@ -132,21 +133,19 @@ export default function ProductsPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: "Products — perforated sheet, jali & filtration media",
-            url: `${site.url}/products`,
-            about: productsByFamily.flatMap(({ products }) =>
-              products.map((p) => ({
-                "@type": "Product",
-                name: p.name,
-                url: `${site.url}/products/${p.slug}`,
-              })),
-            ),
-          }),
-        }}
+        dangerouslySetInnerHTML={jsonLdScript({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Products — perforated sheet, jali & filtration media",
+          url: `${site.url}/products`,
+          about: productsByFamily.flatMap(({ products }) =>
+            products.map((p) => ({
+              "@type": "Product",
+              name: p.name,
+              url: `${site.url}/products/${p.slug}`,
+            })),
+          ),
+        })}
       />
     </>
   );

@@ -10,6 +10,8 @@ Live domain: **jaishreeind.com** (registered and connected Nov 2026)
 | [02-TECHNICAL-SPEC.md](02-TECHNICAL-SPEC.md) | Stack, design tokens, sitemap, page anatomy, SEO and schema, performance budget, accessibility, build phases. |
 | [03-TOOLS-SPEC.md](03-TOOLS-SPEC.md) | Engineering spec for the two flagship tools — formulas, manufacturability rules, outputs. Worked examples verified. |
 | [04-AUDIT-2026-10-31.md](04-AUDIT-2026-10-31.md) | End-to-end audit: security headers, bugs, missing pieces, and a prioritised fix order. Measured, not assumed. |
+| [05-SEO-2026-11-07.md](05-SEO-2026-11-07.md) | Keyword research, the search-shaped URL architecture, structured-data map, and the off-site work that needs the client's accounts. |
+| **[06-HANDOVER.md](06-HANDOVER.md)** | **The delivery document.** What exists, what it costs, what only the client can do, and how to make changes. Start here. |
 
 ## Source material
 
@@ -22,11 +24,16 @@ Live domain: **jaishreeind.com** (registered and connected Nov 2026)
 2. `jaishreeindustries.com/.in/.co.in` all belong to an **unrelated Delhi company**. Hence the shortened `jaishreeind.com`.
 3. Mumbai's actual product mix — facade, jali, ceiling mesh, demister pads, Monel/SS316 — is **genuinely different** from Pune's heavy-industrial CNC volume. The site should lead with that rather than mirror the group.
 
-## Build phases
+## Build phases — all complete
 
-1. **Foundation** — tokens, layout, home, contact, RFQ. Deployable.
-2. **Product lines** — four product pages, capabilities, materials, certifications.
-3. **Flagship tools** — Pattern Designer, demister selector.
-4. **Depth** — applications, projects, resources, local SEO pages.
-5. **Launch** — schema, redirects, GBP, Lighthouse.
-- `05-SEO-2026-11-07.md` — keyword research, the search-shaped URL architecture, structured-data map, and the off-site work that needs the client's accounts.
+1. ✅ **Foundation** — tokens, layout, home, contact, RFQ.
+2. ✅ **Product lines** — product pages, capabilities, materials, certifications.
+3. ✅ **Flagship tools** — Pattern Designer, demister selector.
+4. ✅ **Depth** — applications, resources, local SEO pages.
+5. ✅ **Launch** — domain, schema, sitemap, robots, redirects, security headers,
+   analytics, printable spec sheet.
+
+What remains needs the client, not the codebase: photography, the ISO scan, two
+engineering confirmations, and the off-site accounts (Google Business Profile,
+Search Console, directory listings). All of it is in
+[06-HANDOVER.md](06-HANDOVER.md).

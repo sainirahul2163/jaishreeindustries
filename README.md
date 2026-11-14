@@ -4,14 +4,16 @@ Website for **Jai Shree Industries**, the Bhayandar (Mumbai) manufacturing unit
 of Jai Shree Group — architectural perforated metal, expanded jali, filtration
 media and specialty alloys.
 
-Target domain: **jaishreeindustries.co**
+Live domain: **[www.jaishreeind.com](https://www.jaishreeind.com)** — registered
+and connected November 2026.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| [`site/`](site/README.md) | The Next.js 16 application — 48 static pages |
+| [`site/`](site/README.md) | The Next.js 16 application — 56 indexable URLs, all prerendered |
 | [`docs/`](docs/README.md) | Research, brand strategy, technical and tool specifications |
+| [`docs/06-HANDOVER.md`](docs/06-HANDOVER.md) | **What the client needs: accounts, access, and the jobs only they can do** |
 | `JaiShree Brochure-2022.pdf` | Group catalogue — the source for formulas, specs and unit details |
 
 ## Running the site
@@ -32,8 +34,15 @@ printed formulas and fails on any mismatch. Run it after touching
 
 ## Where things stand
 
-Phases 1–4 are built: foundation, product lines, the two engineering tools, and
-the content layer (applications, reference articles, Mumbai locality pages).
+**All five phases are built and the code side is complete.** Foundation,
+product lines, the two engineering tools, the content layer, and launch —
+domain, sitemap, robots, redirects, schema, security headers, analytics and the
+printable spec sheet.
+
+What remains is not code. It is the material only the client can supply
+(photography, the ISO scan, two engineering confirmations) and the off-site
+accounts only they can open (Google Business Profile, Search Console). Those
+are set out in **[`docs/06-HANDOVER.md`](docs/06-HANDOVER.md)**.
 
 **Still blocked on client input:**
 
@@ -49,7 +58,12 @@ the content layer (applications, reference articles, Mumbai locality pages).
   permission; an invented case-study page would be worse than none.
 
 **Domain note:** `jaishreeindustries.com`, `.in` and `.co.in` are all owned by
-an unrelated Delhi company, which is why the target is `.co`. The group also
-still appears to own `jaishreefiltration.com` (registered 2009, renewed
-September 2026, DNS currently dead) — worth pointing at this site for its age
-and the backlink from the printed brochure.
+an unrelated Delhi company, which is why the name was shortened to
+`jaishreeind.com`. The canonical host is `www.jaishreeind.com` — Vercel has the
+`www` as primary and 308s the apex to it, so every canonical, sitemap entry and
+OG URL carries it. Changing that means editing `domain` and `url` in
+`site/src/lib/site.ts` together with the Vercel setting.
+
+The group also still appears to own `jaishreefiltration.com` (registered 2009,
+renewed September 2026, DNS currently dead) — worth pointing at this site for
+its age and the backlink from the printed brochure.
