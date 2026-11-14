@@ -4,9 +4,10 @@
 
 ## Facts
 
-- Plant: Factory L-8, L-9, L-11, Swastik Industrial Estate, Goddev Road, Near Phatak, Behind Gaurav Dharam Kanta, Bhayandar East, Mumbai 401105, India
-- Phone and WhatsApp: +91 93202 04154
-- Email: inder@jaishreegroup.in
+- Plant: L-9, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Bhayandar East, Mumbai 401105, India
+- Phone: +91 93202 04154
+- WhatsApp and enquiries: +91 81697 65872
+- Email: info@jaishreeind.com
 - GST: 27ACLPJ5081F1ZI · Import-export code: 0304084174
 - Limits: punching to 12 mm, laser cutting to 14 mm, sheet to 2200 x 4000 mm, expanded metal to 6 mm
 - Rule of thumb we hold to: hole diameter must be at least the sheet thickness

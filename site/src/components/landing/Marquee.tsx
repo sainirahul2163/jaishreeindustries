@@ -28,7 +28,7 @@ export function Marquee({
           <span key={i} className="flex items-center">
             <span
               className={`display whitespace-nowrap px-7 text-[clamp(2rem,6vw,4.25rem)] ${
-                i % 3 === 1 ? "outline-text-brand" : "outline-text"
+                i % 3 === 1 ? "marquee-text-brand" : "marquee-text"
               }`}
             >
               {item}

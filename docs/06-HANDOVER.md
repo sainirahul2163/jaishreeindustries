@@ -73,9 +73,8 @@ this list combined. Someone in Thane searching "perforated sheet manufacturer
 near me" sees the map pack before they see any website.
 
 - Claim the **Bhayandar plant** at
-  `Factory L-8, L-9, L-11, Swastik Industrial Estate, Goddev Road, Bhayandar East, Mumbai 401105`
+  `L-9, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Bhayandar East, Mumbai 401105`
 - Category: **Perforated Sheet Supplier**, or Metal Fabricator if that is unavailable
-- Add **Masjid Bunder** as a second location (the trade counter)
 - Phone `+91 93202 04154`, website `https://www.jaishreeind.com`
 - Hours 09:30–19:00, Monday to Saturday — these match the hours published in
   the site's structured data, and the two must agree
@@ -126,9 +125,10 @@ IndiaMART, TradeIndia, ExportersIndia, Justdial. Each should carry **exactly**:
 
 ```
 Jai Shree Industries
-Factory L-8, L-9, L-11, Swastik Industrial Estate, Goddev Road,
+L-9, Swastik Industrial Estate, Behind Gaurav Dharam Kanta,
 Bhayandar East, Mumbai 401105
 +91 93202 04154
+info@jaishreeind.com
 jaishreeind.com
 ```
 

@@ -17,10 +17,8 @@ import {
   capabilities,
   contact,
   credentials,
-  mapsUrl,
   QUOTE_MESSAGE,
   site,
-  units,
   whatsappUrl,
 } from "@/lib/site";
 
@@ -361,60 +359,6 @@ export default function Home() {
               </ol>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* ---------------- Locations ---------------- */}
-      <section className="border-b border-border bg-surface/20">
-        <div className="mx-auto w-full max-w-7xl px-5 py-24 md:px-8 md:py-32 lg:px-12">
-          <Reveal>
-            <Eyebrow>Where we are</Eyebrow>
-            <DisplayHeading top="Three units." bottom="One city." />
-          </Reveal>
-
-          <ul className="mt-16 grid gap-5 lg:grid-cols-3">
-            {units.map((u, i) => (
-              <Reveal as="li" key={u.name} delay={i * 80}>
-                <div
-                  className={`flex h-full flex-col rounded-2xl border bg-surface p-8 ${
-                    u.primary ? "border-brand/50" : "border-border"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-semibold tracking-tight text-white">
-                      {u.name}
-                    </h3>
-                    {u.primary && (
-                      <span className="shrink-0 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-brand">
-                        Plant
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 text-[11px] uppercase tracking-wider text-muted">
-                    {u.role}
-                  </p>
-                  <address className="mt-6 flex-1 text-sm not-italic leading-relaxed text-secondary">
-                    {u.address.map((l) => (
-                      <span key={l} className="block">
-                        {l}
-                      </span>
-                    ))}
-                    <span className="block">
-                      {u.city} — {u.pincode}
-                    </span>
-                  </address>
-                  <a
-                    href={mapsUrl(u.mapQuery)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1.5 py-1.5 text-sm text-secondary transition-colors hover:text-brand"
-                  >
-                    Get directions ↗
-                  </a>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </section>
 

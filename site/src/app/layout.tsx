@@ -167,9 +167,15 @@ function OrganizationSchema() {
     openingHoursSpecification: hours,
   };
 
-  /* One LocalBusiness per unit, each tied back to the organisation. Google
-     treats these as separate places, which is what they are. */
-  const places = units.map((u) => ({
+  /* One LocalBusiness per unit, each tied back to the organisation — Google
+     treats these as separate places, which is what they are.
+
+     With a single unit there is nothing to disambiguate: the organisation
+     node above is already typed LocalBusiness and already carries that
+     address, so emitting a second node with the same name and address would
+     describe one place twice and invite Google to treat it as a duplicate.
+     Add a second unit to lib/site.ts and the per-place nodes come back. */
+  const places = units.length < 2 ? [] : units.map((u) => ({
     "@type": "LocalBusiness",
     "@id": `${site.url}/contact#${u.name.toLowerCase().replace(/\s+/g, "-")}`,
     name: u.name,

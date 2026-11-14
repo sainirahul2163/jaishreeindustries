@@ -34,14 +34,22 @@ export const credentials = {
 } as const;
 
 export const contact = {
-  /** The number enquiries should land on — WhatsApp and calls alike. */
+  /** Listed first, and the number already printed on existing material. */
   phonePrimary: "+919320204154",
   phonePrimaryDisplay: "+91 93202 04154",
-  phoneSecondary: "+918181815592",
-  phoneSecondaryDisplay: "+91 81818 15592",
-  whatsapp: "919320204154",
-  email: "inder@jaishreegroup.in",
-  emailAlt: "inderjangid@gmail.com",
+  phoneSecondary: "+918169765872",
+  phoneSecondaryDisplay: "+91 81697 65872",
+  /**
+   * Every WhatsApp link on the site and the enquiry form land here — this is
+   * deliberately the secondary number, not the primary one. Change it here and
+   * it changes in the header, footer, floating button, both tools, the quote
+   * form and the printed spec sheets at once.
+   */
+  whatsapp: "918169765872",
+  /** Domain email — the one to put on print and in directory listings. */
+  email: "info@jaishreeind.com",
+  /** Also monitored. Listed on the contact page, not used for links. */
+  emailsAlt: ["jaishreejaliwala@gmail.com", "kritjangid1011@gmail.com"],
 } as const;
 
 export type Unit = {
@@ -55,48 +63,36 @@ export type Unit = {
   primary?: boolean;
 };
 
+/**
+ * The plant. One address, confirmed by the client in November 2026.
+ *
+ * This was previously three entries — the Bhayandar plant plus a Masjid Bunder
+ * trade counter and a Palghar unit. The site now presents the single
+ * manufacturing address the business wants enquiries sent to, so the array has
+ * one member. It stays an array because the layout's LocalBusiness schema, the
+ * contact page and the footer all map over it, and a second address can be
+ * added back here alone.
+ *
+ * Spelling: the site uses "Bhayandar" throughout, including the indexed URL
+ * /mumbai/bhayandar. `mapQuery` keeps the client's own "Bhayander" wording
+ * because that is the string verified to drop the Google Maps pin in the right
+ * place — it is a lookup key, never shown to a reader.
+ */
 export const units: Unit[] = [
   {
     name: "Jai Shree Industries",
     role: "Manufacturing plant",
     address: [
-      "Factory L-8, L-9, L-11",
-      "Swastik Industrial Estate, Goddev Road",
-      "Near Phatak, Behind Gaurav Dharam Kanta",
+      "L-9, Swastik Industrial Estate",
+      "Behind Gaurav Dharam Kanta",
       "Bhayandar East",
     ],
     city: "Mumbai",
     pincode: "401105",
     gst: credentials.gst,
     mapQuery:
-      "Swastik Industrial Estate, Goddev Road, Bhayandar East, Mumbai 401105",
+      "L-9, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Bhayander East, Mumbai- 401105",
     primary: true,
-  },
-  {
-    name: "Jai Shree Filtration",
-    role: "Trade counter & filtration",
-    address: [
-      "Shop No. 80-B, Ground Floor",
-      "Keshavji Jadhavji Building, 24/26",
-      "Khadak Street, Near Satkar Hotel",
-      "Masjid Bunder Road",
-    ],
-    city: "Mumbai",
-    pincode: "400009",
-    gst: "27AAHPJ7800J1ZM",
-    mapQuery: "Khadak Street, Masjid Bunder, Mumbai 400009",
-  },
-  {
-    name: "Jai Shree Perforator",
-    role: "Palghar unit",
-    address: [
-      "2, Marudhar Estate",
-      "Village Aliyali, Next to Tembhode Village",
-      "New Satpati Road",
-    ],
-    city: "Palghar West",
-    pincode: "401404",
-    mapQuery: "New Satpati Road, Aliyali, Palghar West, Maharashtra",
   },
 ];
 

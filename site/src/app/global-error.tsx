@@ -1,10 +1,16 @@
 "use client";
 
+import { contact } from "@/lib/site";
+
 /**
  * Last-resort boundary: catches failures in the root layout itself, where
  * the normal error.tsx cannot render because the layout never mounted.
  * It must therefore supply its own <html> and <body>, and cannot rely on
  * the site's CSS having loaded.
+ *
+ * The phone number still comes from lib/site — a plain value import costs
+ * nothing here and keeps this page out of the "number changed everywhere
+ * except one file" trap.
  */
 export default function GlobalError({
   error,
@@ -45,8 +51,11 @@ export default function GlobalError({
           </h1>
           <p style={{ color: "#a0a0a0", lineHeight: 1.7, marginTop: "1rem" }}>
             The site failed to load. Please try again, or reach us on{" "}
-            <a href="tel:+919320204154" style={{ color: "#e8521a" }}>
-              +91 93202 04154
+            <a
+              href={`tel:${contact.phonePrimary}`}
+              style={{ color: "#e8521a" }}
+            >
+              {contact.phonePrimaryDisplay}
             </a>
             .
           </p>

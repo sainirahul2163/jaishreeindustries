@@ -44,7 +44,7 @@ export default function AboutPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-secondary md:text-lg">
             The plant has grown sideways rather than moved. Same road in
-            Bhayandar since {site.established}, now across three units of
+            Bhayandar since {site.established}, now across three bays of
             Swastik Industrial Estate.
           </p>
         </div>

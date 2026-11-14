@@ -110,7 +110,7 @@ export const localities: Locality[] = [
     metaTitle: "Perforated Screens — Tarapur MIDC, Palghar",
     metaDescription:
       "Perforated screens, filter elements and demister pads in SS 316L for chemical and pharmaceutical plants at Tarapur MIDC, Boisar and Palghar.",
-    lead: "Tarapur MIDC is one of Maharashtra's heaviest concentrations of chemical and pharmaceutical manufacturing — and the group has its own unit in Palghar West.",
+    lead: "Tarapur MIDC is one of Maharashtra's heaviest concentrations of chemical and pharmaceutical manufacturing, and process internals are what it orders.",
     character: [
       "Tarapur MIDC at Boisar holds a dense cluster of chemical, dyestuff, pharmaceutical and engineering plants",
       "Process plant means process internals: screens, filter elements, demister pads and strainer baskets",
@@ -123,13 +123,13 @@ export const localities: Locality[] = [
       { item: "Perforated baskets and cylinders", why: "Centrifuges, dryers and filtration vessels" },
     ],
     logistics:
-      "About 55 km north of Bhayandar, and the group operates Jai Shree Perforator at Marudhar Estate, Aliyali, on the New Satpati Road in Palghar West — so there is a presence in the district as well as delivery into it.",
+      "About 55 km north of the Bhayandar plant, up the NH-48 corridor. Deliveries into Tarapur MIDC, Boisar and Palghar are routine, and process internals are usually made to a drawing or a sample rather than held in stock.",
     sectors: ["Chemicals", "Pharmaceutical", "Engineering", "Textiles"],
     relatedProducts: ["demister-pad", "ss-perforated-sheet", "strainer-basket"],
     faqs: [
       {
-        q: "Do you have a unit near Tarapur?",
-        a: "Yes — Jai Shree Perforator at 2, Marudhar Estate, Village Aliyali, New Satpati Road, Palghar West. The Bhayandar plant handles manufacture; the Palghar unit serves the northern belt.",
+        q: "Do you deliver to Tarapur and Boisar?",
+        a: "Regularly. Everything is made at the Bhayandar plant, about 55 km south, and the chemical belt around Tarapur is one of the areas this plant was set up to serve — demister pads, filter screens and 316L process internals go up that corridor constantly.",
       },
       {
         q: "Which grade for a Tarapur chemical plant?",
@@ -249,31 +249,31 @@ export const localities: Locality[] = [
     distanceKm: 45,
     metaTitle: "Perforated Sheet & Wire Mesh — Masjid Bunder",
     metaDescription:
-      "Jai Shree Filtration, Khadak Street, Masjid Bunder — the group's Mumbai trade counter for perforated sheet, wire mesh and filtration products. Since 1970.",
-    lead: "Masjid Bunder is Mumbai's steel and hardware market, and the group's trade counter — Jai Shree Filtration — has been on Khadak Street for decades.",
+      "Perforated sheet, expanded metal and wire mesh supplied to the Masjid Bunder steel market — traders, contractors and fabricators across the island city.",
+    lead: "Masjid Bunder is Mumbai's steel and hardware market. The buyers here are traders, contractors and smaller fabricators, and we supply them from the Bhayandar plant.",
     character: [
       "Khadak Street and the surrounding lanes form one of India's oldest and densest steel and hardware trading markets",
-      "Buyers here want availability and a counter to walk into, not a lead time",
-      "The trading arm serves contractors, traders and smaller fabricators across the island city",
+      "Buyers here want availability and a firm delivery date, not a long lead time",
+      "Orders tend to be standard sizes in quantity rather than one-off architectural work",
     ],
     demand: [
-      { item: "Perforated sheet in standard sizes", why: "Counter sales to contractors and traders" },
+      { item: "Perforated sheet in standard sizes", why: "Resale and contracting stock" },
       { item: "Wire mesh and welded mesh", why: "General trade demand" },
       { item: "Expanded metal", why: "Fabricators and contractors across south Mumbai" },
-      { item: "Filtration mesh", why: "The arm is named for it — knitted and woven mesh" },
+      { item: "Filtration mesh", why: "Knitted and woven mesh for the trade" },
     ],
     logistics:
-      "Jai Shree Filtration is at Shop 80-B, Keshavji Jadhavji Building, 24/26 Khadak Street, near Satkar Hotel, Masjid Bunder Road, Mumbai 400009. Manufacture happens at Bhayandar; the counter handles trade supply.",
+      "Masjid Bunder is about 45 km south of the plant. Standard sizes in stock can go out the same day; made-to-order work is quoted and scheduled from Bhayandar.",
     sectors: ["Trading", "Contracting", "Fabrication", "Hardware"],
     relatedProducts: ["wire-mesh-filter-screen", "demister-pad", "ss-perforated-sheet"],
     faqs: [
       {
-        q: "Is the Masjid Bunder unit a factory?",
-        a: "No — it is the group's trade counter and filtration arm. Manufacturing happens at the Bhayandar plant. For custom or drawing-led work, the enquiry is best directed to Bhayandar.",
+        q: "Do you have a counter at Masjid Bunder?",
+        a: "No. Everything is made and dispatched from the Bhayandar plant — there is one address, and enquiries are best sent there directly by phone or WhatsApp. We supply traders and fabricators in the Masjid Bunder market rather than selling over a counter in it.",
       },
       {
-        q: "Can I buy a single sheet over the counter?",
-        a: "Standard sizes are what the counter is for. Anything custom — specific hole pattern, material or size — is quoted from Bhayandar and made to order.",
+        q: "Can I order a single sheet?",
+        a: "Yes, for standard sizes. Anything custom — a specific hole pattern, material or sheet size — is made to order, so it is quoted first and then scheduled at Bhayandar.",
       },
     ],
   },

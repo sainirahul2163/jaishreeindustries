@@ -6,7 +6,7 @@ import { contact, credentials, mapsUrl, units } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Perforated Sheet Maker in Mumbai",
   description:
-    "Call or WhatsApp +91 93202 04154. Jai Shree Industries, Swastik Industrial Estate, Bhayandar East, Mumbai 401105 — with directions to all three units.",
+    "Call +91 93202 04154 or WhatsApp +91 81697 65872. Jai Shree Industries, L-9 Swastik Industrial Estate, Bhayandar East, Mumbai 401105 — directions and hours.",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,15 +17,17 @@ export default function ContactPage() {
       <Section className="border-b border-border">
         <SectionHeading
           eyebrow="Contact"
-          title="Three units across Mumbai"
-        as="h1"
-          lead="The plant is in Bhayandar. The trade counter is at Masjid Bunder. Palghar handles the northern belt."
+          title="The plant at Bhayandar"
+          as="h1"
+          lead="Everything is made at one address in Bhayandar East. Send a drawing or a specification and you will have an answer the same working day."
         />
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          {/* The label must name the number the link actually opens — these
+              are two different numbers. */}
           <ButtonLink href={`https://wa.me/${contact.whatsapp}`} external>
             <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp {contact.phonePrimaryDisplay}
+            WhatsApp {contact.phoneSecondaryDisplay}
           </ButtonLink>
           <ButtonLink
             href={`tel:${contact.phonePrimary}`}
@@ -38,11 +40,13 @@ export default function ContactPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-5 lg:grid-cols-3">
+        {/* One plant, so the address sits beside the contact details rather
+            than in a row of cards. */}
+        <div className="grid gap-5 lg:grid-cols-2">
           {units.map((unit) => (
             <div
               key={unit.name}
-              className={`flex flex-col rounded-xl border bg-surface p-7 ${
+              className={`flex flex-col rounded-xl border bg-surface p-7 md:p-8 ${
                 unit.primary ? "border-brand/50" : "border-border"
               }`}
             >
@@ -87,39 +91,59 @@ export default function ContactPage() {
               </a>
             </div>
           ))}
-        </div>
 
-        <div className="mt-12 grid gap-5 rounded-xl border border-border bg-surface p-7 sm:grid-cols-3 md:p-8">
-          <div>
-            <p className="text-xs uppercase tracking-wider text-muted">Phone</p>
-            <a
-              href={`tel:${contact.phonePrimary}`}
-              className="tnum mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
-            >
-              {contact.phonePrimaryDisplay}
-            </a>
-            <a
-              href={`tel:${contact.phoneSecondary}`}
-              className="tnum block py-1.5 text-sm text-secondary transition-colors hover:text-brand"
-            >
-              {contact.phoneSecondaryDisplay}
-            </a>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-wider text-muted">Email</p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
-            >
-              {contact.email}
-            </a>
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-wider text-muted">Hours</p>
-            <p className="mt-2 text-sm text-white">Mon–Sat, 9:30–19:00</p>
-            <p className="tnum mt-1 text-[11px] text-muted">
-              {credentials.iso}
-            </p>
+          <div className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-7 md:p-8">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-muted">
+                Phone
+              </p>
+              <a
+                href={`tel:${contact.phonePrimary}`}
+                className="tnum mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
+              >
+                {contact.phonePrimaryDisplay}
+              </a>
+              <a
+                href={`tel:${contact.phoneSecondary}`}
+                className="tnum block py-1.5 text-sm text-white transition-colors hover:text-brand"
+              >
+                {contact.phoneSecondaryDisplay}
+                <span className="ml-2 text-[11px] uppercase tracking-wider text-brand">
+                  WhatsApp
+                </span>
+              </a>
+            </div>
+
+            <div className="border-t border-border pt-5">
+              <p className="text-xs uppercase tracking-wider text-muted">
+                Email
+              </p>
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-1 block py-1.5 text-sm text-white transition-colors hover:text-brand"
+              >
+                {contact.email}
+              </a>
+              {contact.emailsAlt.map((e) => (
+                <a
+                  key={e}
+                  href={`mailto:${e}`}
+                  className="block py-1.5 text-sm text-secondary transition-colors hover:text-brand"
+                >
+                  {e}
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-auto border-t border-border pt-5">
+              <p className="text-xs uppercase tracking-wider text-muted">
+                Hours
+              </p>
+              <p className="mt-2 text-sm text-white">Mon–Sat, 9:30–19:00</p>
+              <p className="tnum mt-1 text-[11px] text-muted">
+                {credentials.iso} · GST {credentials.gst}
+              </p>
+            </div>
           </div>
         </div>
       </Section>
