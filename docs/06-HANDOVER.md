@@ -85,15 +85,30 @@ near me" sees the map pack before they see any website.
 
 ### 2. Google Search Console
 
-Add `jaishreeind.com` as a **Domain property** using the DNS TXT method — that
-covers the apex, the `www` and both protocols in one go.
+**Verification is in place.** The HTML-file method is used:
+`site/public/google6e4a13f9b21384c3.html`, served at
+`https://www.jaishreeind.com/google6e4a13f9b21384c3.html`.
 
-Then submit `https://www.jaishreeind.com/sitemap.xml` and request indexing on
-the 19 product pages.
+> ⚠️ **Never delete that file.** Google re-checks it periodically, and removing
+> it silently un-verifies the property — you lose the data and the ability to
+> submit sitemaps until it is restored.
 
-*(If you prefer the URL-prefix method, verify `https://www.jaishreeind.com` —
-the host that actually serves — and set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
-in Vercel's environment variables; the meta tag then appears automatically.)*
+Remaining steps in Search Console itself:
+
+1. Press **Verify** on the URL-prefix property `https://www.jaishreeind.com` —
+   use the `www` host, since that is what actually serves; the apex 308s to it.
+2. Submit `https://www.jaishreeind.com/sitemap.xml`.
+3. Request indexing on the 19 product pages.
+
+**Worth also adding the Domain property later.** The file verifies one host
+(`https://www.jaishreeind.com`) only. A Domain property added via DNS TXT
+covers the apex, the `www` and both protocols together, so you see every
+variant's data in one place. The two can coexist — the file keeps working.
+
+*(A third route exists if ever needed: set
+`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel's environment variables and
+the meta-tag version appears automatically. Not required while the file is
+there.)*
 
 ### 3. Redirect `jaishreefiltration.com`
 

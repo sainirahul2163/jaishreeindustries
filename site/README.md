@@ -72,6 +72,11 @@ src/
     localities.ts           Eight Mumbai localities
 scripts/
   verify.ts                 Numerical checks — `pnpm verify`
+  make-favicon.ts           Draws src/app/favicon.ico — `pnpm favicon`
+public/
+  llms.txt                  Product/resource index for AI search surfaces
+  google…html               Google Search Console verification — DO NOT DELETE;
+                            removing it un-verifies the property
 ```
 
 ## Two conventions worth keeping
