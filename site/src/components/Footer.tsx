@@ -221,7 +221,12 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform duration-200 hover:scale-105 print:hidden"
+      /* White rather than WhatsApp's #25D366. That green is the one colour on
+         the site that belongs to nobody's palette but WhatsApp's, and against
+         the dark ground and the orange it read as a sticker someone had
+         dropped on the page. The glyph alone is recognisable, so the button
+         keeps its meaning and stops fighting the design. */
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0a0a0a] shadow-lg shadow-black/50 ring-1 ring-black/10 transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-brand hover:text-white print:hidden"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>

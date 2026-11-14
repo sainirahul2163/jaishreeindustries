@@ -83,7 +83,10 @@ export function HomeHero() {
             href="/tools/pattern-designer"
             className="tap-inline group inline-flex items-center gap-2.5 text-base font-medium text-white"
           >
-            <span className="border-b border-border-strong pb-0.5 transition-colors duration-200 group-hover:border-brand">
+            {/* No rule under the label: against the perforated plate it read
+                as a stray line rather than as an underline. The hover colour
+                carries the affordance instead. */}
+            <span className="transition-colors duration-200 group-hover:text-brand">
               Design a pattern
             </span>
           </Link>
