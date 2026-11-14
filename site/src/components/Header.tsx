@@ -13,6 +13,7 @@ const nav = [
   { href: "/tools", label: "Tools" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/resources", label: "Reference" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -20,7 +21,6 @@ const nav = [
 const navSecondary = [
   { href: "/materials", label: "Materials" },
   { href: "/mumbai", label: "Across Mumbai" },
-  { href: "/about", label: "About" },
   { href: "/certifications", label: "Certifications" },
 ];
 
@@ -82,7 +82,13 @@ export function Header() {
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-8 lg:px-12">
           <Logo />
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {/* Seven items now. gap-7 across all of them overflows a 1024-wide
+              window and pushes "Get a quote" off the edge, so the spacing
+              tightens at lg and opens back up at xl. */}
+          <nav
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            aria-label="Main"
+          >
             {nav.map((item) => (
               <Link
                 key={item.href}

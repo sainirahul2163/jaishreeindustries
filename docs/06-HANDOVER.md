@@ -52,11 +52,15 @@ to the plant.
 | Source code | This Git repository | — |
 | Analytics | Vercel Web Analytics, cookieless | Free tier covers this volume |
 
-**Running cost today is the domain renewal and nothing else.** The site is
-static, so it does not run a server, hold a database, or store anything a
-customer types. That is also why there is nothing to be hacked and no data to
-leak — the quote form composes a WhatsApp or email message in the browser and
-never posts anywhere.
+**Running cost today is the domain renewal and nothing else.** Every page is a
+static file on a CDN. There is no database and nothing a customer types is
+stored anywhere, which is why there is very little to attack and no data to
+leak.
+
+The one exception is the enquiry form, which posts to a small function that
+emails the plant (see §5b). It still stores nothing — it composes the message,
+sends it, and forgets it — but it is the only part of the site that runs code
+on a server, and the only part that holds a secret.
 
 **The one thing to never miss: the domain renewal.** Set it to auto-renew and
 put a calendar reminder a month before. Everything else degrades gracefully; a
@@ -204,6 +208,42 @@ search term and should be merged rather than left thin.
 
 ---
 
+## 5b. Switching on enquiry emails — you need to do this
+
+The quote form posts to the site, which emails the enquiry to the plant and
+shows the sender a confirmation. **Until the three variables below exist the
+form still works**, but it falls back to opening the visitor's own mail app, so
+no enquiry is lost in the meantime. Setting them up is what makes it feel
+finished.
+
+1. **Create a Resend account** (free tier covers this volume comfortably) and
+   add **jaishreeind.com** as a sending domain.
+2. **Add the DNS records Resend gives you** at your registrar — a DKIM record
+   and usually an SPF entry. Without these the mail either does not send or
+   lands in spam.
+3. **Create an API key** in Resend, then set these in
+   **Vercel → Project → Settings → Environment Variables**:
+
+| Variable | What it is |
+|---|---|
+| `RESEND_API_KEY` | The Resend API key. Create it yourself; never paste it into a chat, an email or a file. |
+| `LEAD_FROM` | The from-address, e.g. `Jai Shree Industries <enquiries@jaishreeind.com>`. It must be on the domain you verified. |
+| `LEAD_TO` | Where enquiries land. Defaults to `info@jaishreeind.com`. Comma-separate to send to several people. |
+
+4. **Redeploy**, then send yourself a test enquiry from the live form.
+
+**Why WhatsApp is not automatic.** Sending to WhatsApp without the customer
+pressing anything needs Meta's WhatsApp Cloud API, and the number registered to
+it is taken over by the API — it stops working as a normal chat in the app. It
+would therefore cost you the use of **+91 81697 65872**, plus a verified Meta
+Business account and an approved message template. Instead the confirmation
+screen hands the sender a WhatsApp button already filled with their enquiry, so
+one tap puts it in your chat list. That is usually more useful anyway: you get
+a live thread with the buyer rather than a one-way notification from a bot.
+
+If you later want it fully automatic, get a **second** number for the API and
+say so — the integration is a small addition on top of what is already there.
+
 ## 6. Making changes
 
 **Company facts live in exactly one file:** `site/src/lib/site.ts` — addresses,
@@ -241,10 +281,12 @@ Stating these so nobody later mistakes them for oversights.
   show a rich result. This business quotes against a specification, so
   publishing a placeholder price to win a snippet would be a lie. The pages
   forgo the snippet and keep honest structured data.
-- **No drawing upload on the quote form.** It would need a server and file
-  storage — the only thing that would end the site's "no server, no secrets"
-  posture — and WhatsApp and email both carry attachments already. Worth
-  revisiting only if enquiry volume justifies it.
+- **No drawing upload on the quote form.** The form now posts to a function,
+  so the old objection — that it would be the only server-side code — no longer
+  applies. What it would still add is file storage, a size and file-type policy,
+  and malware exposure from accepting uploads from strangers. WhatsApp and
+  email both carry attachments already and the confirmation screen points at
+  them, so this is worth revisiting only if enquiry volume justifies it.
 - **No cookie banner.** The site sets no tracking cookies and uses cookieless
   analytics, so there is nothing to consent to. A banner would be theatre.
 - **No `/projects`.** See §4.

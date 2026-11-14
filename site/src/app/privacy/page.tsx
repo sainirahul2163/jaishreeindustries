@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="What we collect, and what we don't"
       lead="Short version: we collect nothing automatically that identifies you, we set no tracking cookies, and the only personal information we hold is what you choose to send us in an enquiry."
-      updated="31 October 2026"
+      updated="15 November 2026"
       sections={[
         {
           heading: "Who we are",
@@ -45,13 +45,21 @@ export default function PrivacyPage() {
           body: [
             <p key="1">
               If you use the enquiry form, you choose what to tell us — typically
-              a name, a phone number, a company and a description of what you
-              want made. The form does not submit to a server of ours. It
-              assembles the text you typed into a WhatsApp message or an email
-              that <em>you</em> send, so your details travel through WhatsApp or
-              your own mail provider, under their terms, not through this site.
+              a name, a phone number, an email address, a company and a
+              description of what you want made. Pressing{" "}
+              <em>Send enquiry</em> submits that to this site, which emails it
+              straight to the plant and keeps no copy: there is no database
+              here, and nothing you type is written to one.
             </p>,
             <p key="2">
+              The email itself is delivered by Resend, an email service acting
+              as our processor, so the contents of your enquiry pass through
+              their systems on the way to our inbox. If you use the WhatsApp
+              button instead, the message is one <em>you</em> send from your own
+              account, so it travels through WhatsApp under their terms rather
+              than through this site at all.
+            </p>,
+            <p key="3">
               We use what you send only to prepare a quotation and to carry out
               any order that follows. We do not sell it, rent it, or share it
               with anyone outside the Jai Shree group except where a courier,

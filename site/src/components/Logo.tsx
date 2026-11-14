@@ -21,7 +21,11 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           JAI SHREE <span className="text-brand">INDUSTRIES</span>
         </span>
         {!compact && (
-          <span className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">
+          /* Hidden in the lg band only: that is where the seven nav items and
+             both buttons are competing for the same row, and the descriptor
+             wraps to three lines rather than giving way. There is room for it
+             again at xl, and on a phone where the nav is behind the menu. */
+          <span className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted lg:hidden xl:block">
             Architectural Metal &amp; Filtration · Mumbai
           </span>
         )}

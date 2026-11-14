@@ -30,7 +30,7 @@ src/
     layout.tsx              Root layout, metadata, Organization/LocalBusiness schema
     page.tsx                Home
     contact/                Three Mumbai units
-    quote/                  RFQ form
+    quote/                  RFQ form + actions.ts (the one server action)
     products/               Index + four line pages
     applications/           Index + six sector pages
     resources/              Index + five reference articles
@@ -50,7 +50,7 @@ src/
     Logo.tsx                Wordmark + the flame
     BrandMark.tsx           The flame mark, bare or on its rounded tile
     PatternTeaser.tsx       Live pattern designer (client)
-    QuoteForm.tsx           RFQ → WhatsApp / email (client)
+    QuoteForm.tsx           RFQ → server action, then WhatsApp (client)
     HolePatterns.tsx        The 10 brochure patterns drawn as SVG (server)
     ResourceBlocks.tsx      Renders article blocks — tables, formulas, callouts
     tools/
@@ -169,6 +169,35 @@ height.
 
 To change what the sheet shows, edit the `printGroups` array in the tool — the
 component itself is generic over label/value rows.
+
+## The enquiry form is the one piece of server code
+
+Everything else on this site is a static file. `app/quote/actions.ts` is a
+single server action that emails an enquiry to the plant through Resend's REST
+API, and it exists because the form used to hand off to `mailto:` — which opens
+the visitor's mail client, looks unfinished, and loses the lead outright on a
+phone with no mail account set up.
+
+It stores nothing. The message is composed, posted and forgotten; the only copy
+is the one in the plant's inbox. No SDK either — the call is one `fetch`, and a
+dependency sitting in a lead-capture path is one worth not having.
+
+`/quote` itself still prerenders as a static page; only the POST reaches a
+function.
+
+**It degrades rather than breaks.** With no `RESEND_API_KEY` in the
+environment the action returns `unconfigured` and the form falls back to the
+old mail-client handoff, with a visible notice. A failed send keeps the form
+filled, shows the reason, and leaves the WhatsApp button in place. A lead
+should never be lost to a misconfiguration.
+
+Spam is handled without a captcha: an off-screen honeypot field, and a
+timestamp stamped onto the form after mount that rejects anything submitted
+within two seconds. Both report success to the bot rather than an error, since
+telling it that it failed only invites a retry.
+
+Environment variables are listed in
+[`../docs/06-HANDOVER.md`](../docs/06-HANDOVER.md) §5b.
 
 ## The mark
 
