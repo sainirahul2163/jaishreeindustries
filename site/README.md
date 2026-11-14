@@ -14,7 +14,7 @@ pnpm dev      # http://localhost:3000
 pnpm build    # production build
 pnpm lint
 pnpm verify   # numerical checks against the brochure formulas
-pnpm favicon  # regenerate src/app/favicon.ico from the brand mark
+pnpm icons    # regenerate app/icon.svg + favicon.ico from lib/brand.ts
 ```
 
 ## Stack
@@ -47,7 +47,8 @@ src/
   components/
     Header.tsx              Credential strip + sticky nav + mobile menu
     Footer.tsx              Footer + floating WhatsApp
-    Logo.tsx                Perforation-cell mark
+    Logo.tsx                Wordmark + the flame
+    BrandMark.tsx           The flame mark, bare or on its rounded tile
     PatternTeaser.tsx       Live pattern designer (client)
     QuoteForm.tsx           RFQ → WhatsApp / email (client)
     HolePatterns.tsx        The 10 brochure patterns drawn as SVG (server)
@@ -72,7 +73,7 @@ src/
     localities.ts           Eight Mumbai localities
 scripts/
   verify.ts                 Numerical checks — `pnpm verify`
-  make-favicon.ts           Draws src/app/favicon.ico — `pnpm favicon`
+  make-icons.ts             Renders app/icon.svg + favicon.ico — `pnpm icons`
 public/
   llms.txt                  Product/resource index for AI search surfaces
   google…html               Google Search Console verification — DO NOT DELETE;
@@ -168,6 +169,40 @@ height.
 
 To change what the sheet shows, edit the `printGroups` array in the tool — the
 component itself is generic over label/value rows.
+
+## The mark
+
+The logo is the Jai Shree Group flame. `lib/brand.ts` holds the two path
+strings, copied verbatim from the group's own artwork, and everything that
+draws the mark reads from there — the header, the printed letterhead, the
+Apple touch icon and the OG card. `pnpm icons` renders the same paths into the
+two files that cannot import anything, `app/icon.svg` and `app/favicon.ico`,
+so none of them can drift.
+
+Three things are worth knowing before touching it:
+
+**The box is measured, not inherited.** The group's artwork centres the flame
+with a wrapper transform at x = 306.35, but the paths actually centre at
+305.61. `MARK.box` is the real bounding box, obtained by flattening the curves,
+and it is used directly as the `viewBox` — so the mark is exactly centred and
+there are no nested transforms to reason about.
+
+**The orange is the site token, not the artwork's.** The group fills the flame
+with `#E84512`; this uses `--brand` (`#e8521a`). On the header the mark sits a
+few pixels from the word INDUSTRIES set in `--brand`, and two near-identical
+oranges side by side read as a mistake rather than a choice.
+
+**Small icons get an optically larger mark.** The flame is thin line-art, and
+at 16 px its sweep falls under one pixel and turns to mush at the group's own
+66% proportion. `make-icons.ts` scales it to 90% at 16 px, 78% at 32 and 70% at
+48. The alternative is drawing a simplified 16 px mark, which would mean
+inventing a second logo.
+
+The `.ico` is rasterised in `make-icons.ts` rather than by a library, because
+nothing in the tree can rasterise SVG — sharp ships with Next but pnpm's layout
+does not expose it, and a dependency to draw a favicon is a poor trade. The
+artwork uses only `M`, `C` and `Z`, so flattening the cubics and scan-filling
+with 4×4 supersampling is a page of code and needs nothing.
 
 ## Hole patterns
 

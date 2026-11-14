@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -7,39 +8,13 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       className="group flex items-center gap-3"
       aria-label="Jai Shree Industries — home"
     >
-      {/* Mark: a perforation cell. The product, as the logo. */}
-      <svg
-        viewBox="0 0 32 32"
-        className="h-8 w-8 shrink-0"
-        aria-hidden="true"
-        fill="none"
-      >
-        <rect
-          x="0.75"
-          y="0.75"
-          width="30.5"
-          height="30.5"
-          rx="3"
-          stroke="var(--brand)"
-          strokeWidth="1.5"
-        />
-        {[
-          [10, 10],
-          [22, 10],
-          [16, 16],
-          [10, 22],
-          [22, 22],
-        ].map(([cx, cy]) => (
-          <circle
-            key={`${cx}-${cy}`}
-            cx={cx}
-            cy={cy}
-            r="3.1"
-            fill="var(--brand)"
-            className="transition-opacity duration-300 group-hover:opacity-80"
-          />
-        ))}
-      </svg>
+      {/* The group flame. Bare here rather than boxed — the header is already
+          a dark surface, so the tile would just draw a square around it. */}
+      <BrandMark
+        height={34}
+        brand="var(--brand)"
+        className="shrink-0 transition-opacity duration-300 group-hover:opacity-85"
+      />
 
       <span className="flex flex-col leading-none">
         <span className="text-[15px] font-semibold tracking-tight text-white">

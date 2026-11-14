@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { MARK, MARK_VIEWBOX } from "@/lib/brand";
 import { credentials, site } from "@/lib/site";
 
 export const alt =
@@ -53,37 +54,15 @@ export default function OpengraphImage() {
       >
         {/* Mark + wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              display: "flex",
-              width: 56,
-              height: 56,
-              borderRadius: 10,
-              border: `3px solid ${BRAND}`,
-              position: "relative",
-            }}
+          <svg
+            width={Math.round((MARK.box.w / MARK.box.h) * 62)}
+            height={62}
+            viewBox={MARK_VIEWBOX}
+            xmlns="http://www.w3.org/2000/svg"
           >
-            {[
-              [12, 12],
-              [34, 12],
-              [23, 23],
-              [12, 34],
-              [34, 34],
-            ].map(([x, y], i) => (
-              <div
-                key={i}
-                style={{
-                  position: "absolute",
-                  left: x - 5,
-                  top: y - 5,
-                  width: 10,
-                  height: 10,
-                  borderRadius: 5,
-                  background: BRAND,
-                }}
-              />
-            ))}
-          </div>
+            <path d={MARK.light} fill="#ffffff" fillRule="evenodd" />
+            <path d={MARK.flame} fill={BRAND} fillRule="evenodd" />
+          </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{

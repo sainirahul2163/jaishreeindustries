@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { contact, credentials, site, units } from "@/lib/site";
+import { BrandMark } from "@/components/BrandMark";
 
 /**
  * The printable spec sheet.
@@ -131,33 +132,11 @@ export function PrintSheet({
         }}
       >
         <div style={{ display: "flex", gap: "4mm", alignItems: "flex-start" }}>
-          {/* The perforation-cell mark, drawn rather than fetched so it
-              survives printing with images disabled. */}
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 32 32"
-            aria-hidden="true"
-            style={{ flexShrink: 0 }}
-          >
-            <rect
-              x="1.25"
-              y="1.25"
-              width="29.5"
-              height="29.5"
-              rx="4"
-              fill="none"
-              stroke="#e8521a"
-              strokeWidth="2"
-            />
-            <g fill="#e8521a">
-              <circle cx="11" cy="11" r="2.8" />
-              <circle cx="21" cy="11" r="2.8" />
-              <circle cx="16" cy="16" r="2.8" />
-              <circle cx="11" cy="21" r="2.8" />
-              <circle cx="21" cy="21" r="2.8" />
-            </g>
-          </svg>
+          {/* Inline SVG rather than a fetched image, so the letterhead still
+              carries the mark when a browser prints with images disabled.
+              The pale half of the flame is white on screen and would vanish on
+              paper, so it prints as a mid grey. */}
+          <BrandMark height={38} light="#6b6b6b" />
           <div>
             <p
               style={{
