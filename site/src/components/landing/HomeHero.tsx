@@ -4,32 +4,20 @@ import Link from "next/link";
 import { credentials, QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui";
 import { track } from "@/lib/track";
-import { PerforationField } from "./PerforationField";
+import { PerforatedPlate } from "./PerforatedPlate";
 
 /**
  * Home hero.
  *
- * Same animated perforation field as the landing, sized to sit under the
- * site header rather than taking the whole viewport, and carrying the live
- * capability figures so the first screen states what the plant can do.
+ * The background is a perforated plate lit from behind rather than a field of
+ * dots — see PerforatedPlate. It brings its own vignette and light, so the two
+ * gradient overlays that used to sit here are gone; stacking another scrim over
+ * it only greyed out the light coming through the holes.
  */
 export function HomeHero() {
   return (
     <section className="relative flex min-h-[86svh] items-center overflow-hidden border-b border-border">
-      <PerforationField />
-
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(900px circle at 18% 35%, rgba(232,82,26,0.10), transparent 60%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background"
-        aria-hidden="true"
-      />
+      <PerforatedPlate />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 md:px-8 md:py-24 lg:px-12">
         <p
