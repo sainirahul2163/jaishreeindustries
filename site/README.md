@@ -82,11 +82,23 @@ public/
 
 ## Two conventions worth keeping
 
-**Orange is action, teal is computed.** `--brand` (`#e8521a`) marks brand and
-interaction. `--spec` (`#4ab8a8`) is used *only* for values the site calculated
-or published specs — open area, ligament, weight, capability limits. A number
-the user typed is white; a number we worked out is teal. Use the `<Spec>`
-component and the `.tnum` class for these.
+**Orange is action; `text-spec` is a computed figure.** `--brand` (`#e8521a`)
+marks brand and interaction. `text-spec` marks values the site calculated or
+published specs — open area, ligament, weight, capability limits. Use the
+`<Spec>` component and the `.tnum` class for these.
+
+What `--spec` *looks* like depends on where it sits, and that is deliberate.
+On ordinary pages it resolves to white: the figures there are copy, and
+nothing is being distinguished from anything. Inside the two engineering tools
+the `.tool-scope` class restores the teal (`#4ab8a8`), because there the
+distinction is doing real work — it separates a number the site worked out
+from one the engineer typed. `--ok` follows the same rule, for the same
+reason: three states to read at a glance inside a tool, a lone green badge on
+a page.
+
+So the token carries the *meaning* everywhere and only its appearance changes
+with context. Mark up a computed value with `text-spec` wherever it appears
+and it will be right; do not hardcode either colour.
 
 **`lib/site.ts` is the only place company facts live.** Addresses, GST, IEC,
 phone numbers and product lines are all there. Nothing is hardcoded in a page.

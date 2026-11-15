@@ -228,7 +228,7 @@ function Designer() {
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 print:block">
+    <div className="tool-scope grid gap-6 lg:grid-cols-12 print:block">
       {/* ---------------- Inputs ---------------- */}
       <div className="lg:col-span-5 xl:col-span-4 print:hidden">
         <div className="rounded-xl border border-border bg-surface p-6">

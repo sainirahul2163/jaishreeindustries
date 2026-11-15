@@ -30,13 +30,29 @@
      #8a8a8a clears 5.0:1 on background, surface and surface-2. */
   --text-muted: #8a8a8a;
 
-  /* Spec — computed values only */
-  --spec: #4ab8a8;
-  --spec-dim: #2d7a70;
-  --spec-faint: #1a3d38;
+  /* Spec — computed values and published figures.
 
-  /* Validation */
-  --ok: #4ab8a8;
+     Teal everywhere was too much green for a site whose palette is dark and
+     orange, so on ordinary pages these read as plain white: there the figures
+     are copy, and nothing is being distinguished from anything.
+
+     Inside the two tools the distinction is real — it separates a number the
+     site calculated from one the engineer typed — so `.tool-scope` below
+     puts the teal back. Redefining the token rather than editing two dozen
+     files means `text-spec` keeps meaning "a computed figure" wherever it is
+     written, and only its appearance changes with context. */
+  --spec: #ffffff;
+  --spec-dim: #8a8a8a;
+  --spec-faint: #1f1f1f;
+
+  /* Validation.
+     `--ok` follows `--spec` for the same reason: inside the tools it is one of
+     three states a user is reading at a glance (ok / warn / fail), so it has
+     to be its own colour. On a page — the homepage teaser's "Manufacturable
+     as specified", the sent-enquiry tick — there is no set to distinguish it
+     from, and a lone green badge is the thing that looked out of place. White
+     there, teal again under `.tool-scope`. */
+  --ok: #ffffff;
   --warn: #e8a51a;
   --fail: #e8521a;
 }
@@ -94,6 +110,17 @@ body {
 }
 
 /* ---------- utilities ---------- */
+
+/* Restores the teal inside the engineering tools, where a computed figure has
+   to look different from one the user typed. Scoped on an ancestor, so every
+   `text-spec` / `bg-spec` below it picks the teal up through the cascade —
+   including `stroke="var(--spec)"` on the pattern drawing's dimension lines. */
+.tool-scope {
+  --spec: #4ab8a8;
+  --spec-dim: #2d7a70;
+  --spec-faint: #1a3d38;
+  --ok: #4ab8a8;
+}
 
 /* Numeric / spec output — always mono, always tabular */
 .tnum {
