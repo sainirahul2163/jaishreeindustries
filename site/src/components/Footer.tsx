@@ -9,7 +9,9 @@ import {
   mapsUrl,
   site,
   units,
+  whatsappUrl,
 } from "@/lib/site";
+import { track } from "@/lib/track";
 import { WhatsAppIcon } from "./ui";
 
 /* Evaluated once at build time — Cache Components disallows
@@ -130,12 +132,35 @@ export function Footer() {
               </span>
             </address>
 
+            {/* WhatsApp sits above the phone because that is how most
+                enquiries actually arrive. The two are different numbers —
+                WhatsApp lands on the secondary line by design (see
+                lib/site.ts) — so each row is labelled rather than leaving a
+                reader to guess which number takes a message. The 24px indent
+                on the call row (icon 16 + gap 8) keeps both numbers on the
+                same vertical line. */}
             <div className="mt-5 flex flex-col gap-2 text-sm">
               <a
-                href={`tel:${contact.phonePrimary}`}
-                className="tnum inline-block py-1.5 text-secondary transition-colors hover:text-white"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("quote_whatsapp", { from: "footer" })}
+                className="inline-flex items-center gap-2 py-1.5 text-secondary transition-colors hover:text-brand"
               >
-                {contact.phonePrimaryDisplay}
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span className="tnum">{contact.phoneSecondaryDisplay}</span>
+                <span className="text-[11px] uppercase tracking-wider text-muted">
+                  WhatsApp
+                </span>
+              </a>
+              <a
+                href={`tel:${contact.phonePrimary}`}
+                className="inline-flex items-center gap-2 py-1.5 pl-6 text-secondary transition-colors hover:text-white"
+              >
+                <span className="tnum">{contact.phonePrimaryDisplay}</span>
+                <span className="text-[11px] uppercase tracking-wider text-muted">
+                  Call
+                </span>
               </a>
               <a
                 href={`mailto:${contact.email}`}
