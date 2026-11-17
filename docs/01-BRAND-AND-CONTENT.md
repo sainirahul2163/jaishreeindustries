@@ -47,7 +47,7 @@ Architectural Metal & Filtration · Mumbai
 
 | Do | Don't |
 |---|---|
-| "We punch to 12 mm. Below 3 mm hole on 3 mm plate, we'll tell you no." | "We strive for excellence in all we do." |
+| "We perforate to 14 mm. Below 3 mm hole on 3 mm plate, we'll tell you no." | "We strive for excellence in all we do." |
 | "Open area 35.4%, ligament 3 mm, 4.2 kg/m²." | "High-quality products at competitive prices." |
 | "IEC 0304084174 — export documentation handled in-house." | "We are a leading manufacturer and exporter." |
 | "1985. Same shed, three bays wider." | "A legacy of trust spanning decades." |

@@ -80,7 +80,7 @@ The differentiator. Each rule returns `pass` / `warn` / `fail` with a plain-Engl
 
 | # | Rule | Threshold | Level | Message |
 |---|---|---|---|---|
-| 1 | Punching thickness | `t > 12 mm` | **fail** | "We punch to 12 mm. At {t} mm this needs laser cutting — max 14 mm." → offers laser |
+| 1 | Perforation thickness | `t > 14 mm` | **fail** | "{t} mm is beyond our 14 mm limit — thicker than this the part has to be split or made another way." |
 | 2 | Laser thickness | `t > 14 mm` | **fail** | "Beyond our 14 mm laser capacity." |
 | 3 | Hole vs thickness | `d < t` | **fail** | "Hole must be at least the sheet thickness. For {t} mm, minimum hole is {t} mm." |
 | 4 | Ligament minimum | `ligament < 0.7 × t` | **fail** | "Web of {lig} mm is too thin for {t} mm — tooling will break. Minimum {0.7t} mm." |

@@ -397,7 +397,7 @@ export const productDetails: Record<string, ProductDetail> = {
     heading: "SS perforated sheet — 304 & 316 / 316L",
     metaTitle: "SS Perforated Sheet 304 / 316 — Mumbai",
     metaDescription:
-      "Stainless steel perforated sheet in SS 304 and SS 316/316L, 0.5–12 mm, up to 2200 × 4000 mm. Manufactured in Bhayandar, Mumbai with mill test certificates.",
+      "Stainless steel perforated sheet in SS 304 and SS 316/316L, 0.5–14 mm, up to 2200 × 4000 mm. Manufactured in Bhayandar, Mumbai with mill test certificates.",
     keywords: [
       "ss perforated sheet",
       "stainless steel perforated sheet manufacturer Mumbai",
@@ -417,13 +417,13 @@ export const productDetails: Record<string, ProductDetail> = {
       { name: "SS 316 / 316L perforated sheet", note: "Chloride, marine, amine and pharmaceutical duty" },
       { name: "Perforated coils & rolls", note: "Lighter gauges in coil form for continuous fabrication" },
       { name: "Fine perforated sheet", note: "Holes below 1 mm for instrument and filter screens" },
-      { name: "Thick perforated plate", note: "Up to 12 mm punched, 14 mm laser cut" },
+      { name: "Thick perforated plate", note: "Up to 14 mm, punched or laser cut" },
       { name: "Pickled & passivated sheet", note: "Surface-treated after punching for food and pharma service" },
     ],
     specs: [
       { label: "Grades", value: "SS 304, 304L, 316, 316L" },
       { label: "Standard", value: "ASTM A240 / EN 10088" },
-      { label: "Thickness", value: "0.5 – 12 mm punched, to 14 mm laser" },
+      { label: "Thickness", value: "0.5 – 14 mm" },
       { label: "Hole sizes", value: "0.5 – 50 mm" },
       { label: "Max sheet", value: "2200 × 4000 mm" },
       { label: "Open area", value: "5 – 80%" },
@@ -473,7 +473,7 @@ export const productDetails: Record<string, ProductDetail> = {
     heading: "MS perforated sheet — mild steel",
     metaTitle: "MS Perforated Sheet Manufacturer — Mumbai",
     metaDescription:
-      "MS perforated sheet in mild steel to IS 2062, 1–12 mm, up to 2200 × 4000 mm, powder coated or galvanised after punching. Made in Bhayandar, Mumbai.",
+      "MS perforated sheet in mild steel to IS 2062, 1–14 mm, up to 2200 × 4000 mm, powder coated or galvanised after punching. Made in Bhayandar, Mumbai.",
     keywords: [
       "ms perforated sheet",
       "mild steel perforated sheet manufacturer",
@@ -481,15 +481,15 @@ export const productDetails: Record<string, ProductDetail> = {
       "perforated ms plate supplier",
       "cr ca perforated sheet",
     ],
-    lead: "The workhorse. Mild steel to IS 2062, punched from 1 mm to 12 mm, then powder coated, painted or hot dip galvanised — because bare mild steel will not last a monsoon.",
+    lead: "The workhorse. Mild steel to IS 2062, punched from 1 mm to 14 mm, then powder coated, painted or hot dip galvanised — because bare mild steel will not last a monsoon.",
     body: [
       "Mild steel is the cheapest way to get a perforated panel and the most common thing we punch by tonnage. It takes punching more easily than any other metal we work: lower punch loads than stainless, longer tool life, and tighter patterns achievable at a given thickness. If the application allows a coating, mild steel is usually the right commercial answer.",
       "The catch is corrosion, and it is not a small one in Mumbai. Bare mild steel will show surface rust within weeks of the first monsoon rain, and a perforated panel has far more exposed edge per square metre than a plain one — every hole adds its own cut edge. So the coating is not an optional extra on this material, it is part of the specification.",
       "Coating goes on after perforation, never before. Powder coating gives any RAL shade and is the normal choice for machine guards, enclosures and interior screens. Hot dip galvanising is heavier, uglier and far more durable, and is what we recommend for anything outdoors and unpainted — fencing, compound screens, cable trays. Where the panel will be welded into an assembly on site, leave it bare, weld, then coat the finished assembly; we will supply it oiled to get it there without flash rust.",
-      "For thicker plate — screens for crushers, chutes, trommels — the limit is 12 mm punched. Above that we laser cut to 14 mm, or nest the holes differently so the punch loads stay within the press.",
+      "For thicker plate — screens for crushers, chutes, trommels — the limit is 14 mm. Past that the screen has to be split and joined, or the holes nested differently so the punch loads stay within the press.",
     ],
     items: [
-      { name: "MS perforated sheet", note: "IS 2062 / CRCA, 1–12 mm, mill finish or oiled" },
+      { name: "MS perforated sheet", note: "IS 2062 / CRCA, 1–14 mm, mill finish or oiled" },
       { name: "Powder coated panels", note: "Any RAL shade, coated after punching" },
       { name: "Hot dip galvanised sheet", note: "Heavy zinc coat for outdoor and unpainted service" },
       { name: "Perforated plate for chutes & screens", note: "Thick gauge for crushers, trommels and hoppers" },
@@ -498,7 +498,7 @@ export const productDetails: Record<string, ProductDetail> = {
     ],
     specs: [
       { label: "Materials", value: "MS (IS 2062), CRCA, HR sheet" },
-      { label: "Thickness", value: "1 – 12 mm punched, to 14 mm laser" },
+      { label: "Thickness", value: "1 – 14 mm" },
       { label: "Hole sizes", value: "1 – 50 mm" },
       { label: "Max sheet", value: "2200 × 4000 mm" },
       { label: "Open area", value: "5 – 80%" },
@@ -526,7 +526,7 @@ export const productDetails: Record<string, ProductDetail> = {
       },
       {
         q: "What thickness can you punch?",
-        a: "Up to 12 mm in mild steel, with the hole diameter at least equal to the thickness. Above 12 mm, or for small holes in thick plate, we laser cut to 14 mm.",
+        a: "Up to 14 mm in mild steel, with the hole diameter at least equal to the thickness. For small holes in thick plate — where the punch cannot go at any thickness — we laser cut instead, to the same 14 mm.",
       },
       {
         q: "Can you supply CRCA rather than hot rolled?",
@@ -835,7 +835,7 @@ export const productDetails: Record<string, ProductDetail> = {
     heading: "Punching plate — thick perforated plate",
     metaTitle: "Punching Plate & Thick Perforated Plate",
     metaDescription:
-      "Punching plate — thick perforated plate to 12 mm punched and 14 mm laser cut, in MS, stainless and alloy. Screens for crushers, chutes and hoppers. Mumbai.",
+      "Punching plate — thick perforated plate to 14 mm, punched or laser cut, in MS, stainless and alloy. Screens for crushers, chutes and hoppers. Mumbai.",
     keywords: [
       "punching plate",
       "thick perforated plate manufacturer",
@@ -843,15 +843,15 @@ export const productDetails: Record<string, ProductDetail> = {
       "heavy duty perforated screen plate",
       "punched plate screen India",
     ],
-    lead: "The heavy end of perforation. Plate from 6 mm to 12 mm punched and to 14 mm laser cut, for screens that take impact rather than light.",
+    lead: "The heavy end of perforation. Plate from 6 mm to 14 mm, punched or laser cut, for screens that take impact rather than light.",
     body: [
       "Punching plate — the trade name for thick perforated plate — is a different job from sheet perforation. Above about 6 mm the press is working near its limit, the punch loads go up with the square of nothing convenient, and the governing constraint stops being the pattern and starts being the tonnage available. A 10 mm plate at 40% open area in one pass is not a realistic request; the same plate perforated in stages, or with the pattern re-nested, is.",
       "What thick plate buys you is a screen that survives abrasion and impact: crusher discharge screens, chute liners, trommel panels, hopper and bunker screens, de-watering decks. Here the hole is a wear part. Open area trades directly against remaining web, and a screen specified for maximum throughput will fail at the webs long before one specified a few percent tighter.",
-      "Our punched limit is 12 mm; between 12 and 14 mm we laser cut. Laser is slower and dearer per hole but imposes no minimum hole-to-thickness ratio, so it is also the route for small holes in thick plate — a 4 mm hole in 10 mm plate is a laser job, not a punching job, and quoting it as punching would be dishonest.",
+      "Fourteen millimetres is the limit on the press and on the fibre laser alike, so choosing between them is not a question of thickness. The punch needs the hole diameter to be at least the plate thickness; the laser imposes no such ratio, which makes it the route for small holes in thick plate — a 4 mm hole in 10 mm plate is a laser job, not a punching job, and quoting it as punching would be dishonest. Laser is slower and dearer per hole, so we put work on it where it is the only honest answer, not by default.",
       "Plate at this thickness also needs its edges and flatness thought about. Punching leaves a pronounced burr on the exit face and induces bow across the plate; we flatten after perforation and can grind the burr where the screen beds against a frame.",
     ],
     items: [
-      { name: "Punched plate 6–12 mm", note: "MS, CRCA, stainless and alloy" },
+      { name: "Punched plate 6–14 mm", note: "MS, CRCA, stainless and alloy" },
       { name: "Laser cut plate to 14 mm", note: "Small holes in thick plate, no hole-to-thickness limit" },
       { name: "Crusher & chute screens", note: "Abrasion duty, open area traded against web strength" },
       { name: "Trommel & drum panels", note: "Rolled to radius after perforation" },
@@ -860,7 +860,7 @@ export const productDetails: Record<string, ProductDetail> = {
     ],
     specs: [
       { label: "Materials", value: "MS, CRCA, SS 304, SS 316, alloy" },
-      { label: "Thickness", value: "6 – 12 mm punched, 12 – 14 mm laser" },
+      { label: "Thickness", value: "6 – 14 mm, punched or laser cut" },
       { label: "Hole sizes", value: "From 4 mm (laser), ≥ thickness (punched)" },
       { label: "Max plate", value: "2200 × 4000 mm" },
       { label: "Open area", value: "5 – 50%", note: "Web strength governs at this gauge" },
@@ -880,7 +880,7 @@ export const productDetails: Record<string, ProductDetail> = {
     faqs: [
       {
         q: "What is the thickest plate you can perforate?",
-        a: "12 mm punched and 14 mm laser cut. Punched work needs the hole diameter to be at least the plate thickness; laser has no such limit, which is why small holes in thick plate go to the laser even though it costs more per hole.",
+        a: "Fourteen millimetres, punched or laser cut — the two reach the same thickness. Punched work needs the hole diameter to be at least the plate thickness; laser has no such limit, which is why small holes in thick plate go to the laser even though it costs more per hole.",
       },
       {
         q: "Can I have 40% open area in 10 mm plate?",
@@ -1156,7 +1156,7 @@ export const productDetails: Record<string, ProductDetail> = {
       { label: "Hook forms", value: "To suit deck — specify or send a sample" },
       { label: "Max panel", value: "2200 mm wide" },
       { label: "Edge options", value: "Hooked, hemmed, bare, polyurethane-bound" },
-      { label: "Plate decks", value: "Perforated or slotted, to 12 mm" },
+      { label: "Plate decks", value: "Perforated or slotted, to 14 mm" },
     ],
     materials: ["SS 304", "SS 316", "MS"],
     applications: [
@@ -1182,7 +1182,7 @@ export const productDetails: Record<string, ProductDetail> = {
       },
       {
         q: "Can you supply perforated plate decks instead of cloth?",
-        a: "Yes, punched or slotted to 12 mm. Plate decks last far longer in heavy abrasive duty and in de-watering, at the cost of open area and weight. For fine screening cloth remains the better answer.",
+        a: "Yes, punched or slotted to 14 mm. Plate decks last far longer in heavy abrasive duty and in de-watering, at the cost of open area and weight. For fine screening cloth remains the better answer.",
       },
     ],
     patterns: ["straightRect", "endSlot", "sideSlot", "round60"],
@@ -1414,7 +1414,7 @@ export const productDetails: Record<string, ProductDetail> = {
     heading: "Custom perforated sheet, made to drawing",
     metaTitle: "Custom Perforated Sheet to Drawing — Mumbai",
     metaDescription:
-      "Custom perforated sheet and screens made to your drawing — any pattern, any metal to 12 mm, up to 2200 × 4000 mm. Send a DXF and get a manufacturability answer.",
+      "Custom perforated sheet and screens made to your drawing — any pattern, any metal to 14 mm, up to 2200 × 4000 mm. Send a DXF and get a manufacturability answer.",
     keywords: [
       "custom perforated sheet",
       "perforated sheet to drawing",
@@ -1425,7 +1425,7 @@ export const productDetails: Record<string, ProductDetail> = {
     lead: "Send a drawing or a sample. We will tell you whether it can be made as drawn, what we would change, and what it will cost — before you commit to anything.",
     body: [
       "Most of what leaves this plant is not a catalogue item. It is somebody's drawing: a replacement screen for a machine whose maker no longer exists, a pattern an architect has set out by hand, a cylinder rolled to a radius nobody stocks. That is the work the Mumbai unit is set up for — project quantities and one-offs rather than tonnage, which is what the Pune plant does.",
-      "There are only a few hard limits, and it is worth knowing them before you draw. We punch to 12 mm and laser cut to 14 mm. The sheet cannot exceed 2200 × 4000 mm. For punched work the hole diameter should be at least the sheet thickness, and the web between holes should be at least the thickness too — in soft metals like brass and copper, a little more. Expanded metal stops at 6 mm. Everything else is negotiable.",
+      "There are only a few hard limits, and it is worth knowing them before you draw. Perforation stops at 14 mm, on the press and on the laser alike. The sheet cannot exceed 2200 × 4000 mm. For punched work the hole diameter should be at least the sheet thickness, and the web between holes should be at least the thickness too — in soft metals like brass and copper, a little more. Expanded metal stops at 6 mm. Everything else is negotiable.",
       "What we will not do is take an order for something we know will fail and let you discover it on delivery. If a drawing asks for 1 mm holes in 3 mm plate, or 60% open area in 10 mm plate, or a 1 mm aluminium facade panel two metres square, we will say so at quotation and propose the nearest thing that works. Our pattern designer runs the same manufacturability checks we do, so you can test a specification before sending it.",
       "For replacements, a sample beats a drawing. Send the worn part and we will measure hole size, pitch, pattern orientation, thickness, burr direction, radius, bolt positions and edge detail — all the things a drawing from a machine manual tends to describe as they were specified rather than as they were made.",
     ],
@@ -1438,8 +1438,7 @@ export const productDetails: Record<string, ProductDetail> = {
       { name: "Coils, rolls & ladder sheets", note: "Continuous and strip-form perforation" },
     ],
     specs: [
-      { label: "Max punched thickness", value: "12 mm" },
-      { label: "Max laser thickness", value: "14 mm" },
+      { label: "Max perforation", value: "14 mm, punched or laser cut" },
       { label: "Max sheet", value: "2200 × 4000 mm" },
       { label: "Max expanded thickness", value: "6 mm" },
       { label: "Minimum hole", value: "0.5 mm, and ≥ sheet thickness when punched" },

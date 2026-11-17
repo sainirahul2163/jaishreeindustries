@@ -113,7 +113,7 @@ Restrained: 150–250 ms ease-out. Pattern previews redraw instantly (no transit
 2. **Trust strip** — Since 1985 · ISO 9001:2015 · IEC 0304084174 · Bhayander, Mumbai.
 3. **Four product lines** — large cards, real photography, each with its signature spec.
 4. **Pattern Designer teaser** — live miniature, functional, not an image. Drag a slider, watch open area change. Strongest conversion element on the page.
-5. **Capability table** — the limits, stated plainly. Max punch 12 mm · hole ≥ thickness · 2200 × 4000 mm · laser 14 mm.
+5. **Capability table** — the limits, stated plainly. Max perforation 14 mm · hole ≥ thickness · 2200 × 4000 mm.
 6. **Applications** — six sectors, photographed.
 7. **The 1985 story** — short, with the three-bay detail.
 8. **Demister selector teaser**.

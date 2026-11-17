@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { credentials, QUOTE_MESSAGE, site, whatsappUrl } from "@/lib/site";
+import {
+  capabilities,
+  credentials,
+  QUOTE_MESSAGE,
+  site,
+  whatsappUrl,
+} from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui";
 import { track } from "@/lib/track";
 import { PerforatedPlate } from "./PerforatedPlate";
@@ -106,7 +112,14 @@ export function HomeHero() {
         >
           {[
             { v: "40", u: "yrs", l: "In Bhayandar" },
-            { v: "12", u: "mm", l: "Max perforation" },
+            /* Read from `capabilities`, not typed in. This figure is the
+               first number on the site and was the last one to be updated
+               when the limit changed. */
+            {
+              v: String(capabilities.maxPunchThickness),
+              u: "mm",
+              l: "Max perforation",
+            },
             { v: "2.2×4", u: "m", l: "Max sheet" },
           ].map((s) => (
             <div key={s.l}>

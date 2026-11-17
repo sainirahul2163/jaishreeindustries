@@ -98,7 +98,16 @@ export const units: Unit[] = [
 
 /** Published manufacturing limits — also drive the Pattern Designer's checks. */
 export const capabilities = {
-  maxPunchThickness: 12, // mm
+  /**
+   * One stated maximum for perforation: 14 mm, punched.
+   *
+   * The laser figure is the same thickness, not a higher one — it earns its
+   * place on the site because it has no minimum hole-to-thickness rule, so
+   * it is how a small hole in thick plate gets cut. Do not reintroduce copy
+   * that reads "above X we move to the laser"; above 14 mm the part has to
+   * be split or made another way.
+   */
+  maxPunchThickness: 14, // mm
   maxLaserThickness: 14, // mm
   maxSheetWidth: 2200, // mm
   maxSheetLength: 4000, // mm

@@ -9,7 +9,7 @@
 - WhatsApp and enquiries: +91 81697 65872
 - Email: info@jaishreeind.com
 - GST: 27ACLPJ5081F1ZI · Import-export code: 0304084174
-- Limits: punching to 12 mm, laser cutting to 14 mm, sheet to 2200 x 4000 mm, expanded metal to 6 mm
+- Limits: perforation to 14 mm, punched or laser cut; sheet to 2200 x 4000 mm; expanded metal to 6 mm
 - Rule of thumb we hold to: hole diameter must be at least the sheet thickness
 
 ## Facade & Architectural
@@ -21,13 +21,13 @@
 
 ## Perforated Sheet by Material
 
-- [SS perforated sheet](https://www.jaishreeind.com/products/ss-perforated-sheet): Stainless steel perforated sheet in SS 304 and SS 316/316L, 0.5–12 mm, up to 2200 × 4000 mm. Manufactured in Bhayandar, Mumbai with mill test certificates.
-- [MS perforated sheet](https://www.jaishreeind.com/products/ms-perforated-sheet): MS perforated sheet in mild steel to IS 2062, 1–12 mm, up to 2200 × 4000 mm, powder coated or galvanised after punching. Made in Bhayandar, Mumbai.
+- [SS perforated sheet](https://www.jaishreeind.com/products/ss-perforated-sheet): Stainless steel perforated sheet in SS 304 and SS 316/316L, 0.5–14 mm, up to 2200 × 4000 mm. Manufactured in Bhayandar, Mumbai with mill test certificates.
+- [MS perforated sheet](https://www.jaishreeind.com/products/ms-perforated-sheet): MS perforated sheet in mild steel to IS 2062, 1–14 mm, up to 2200 × 4000 mm, powder coated or galvanised after punching. Made in Bhayandar, Mumbai.
 - [GI perforated sheet](https://www.jaishreeind.com/products/gi-perforated-sheet): GI perforated sheet — galvanised iron, 0.5–4 mm, up to 2200 × 4000 mm — for ducting, trays and outdoor guards. Made in Bhayandar, Mumbai. Ask for a quote.
 - [Aluminium perforated sheet](https://www.jaishreeind.com/products/aluminium-perforated-sheet): Aluminium perforated sheet in 1050, 3003 and 5052 alloys, 0.5–6 mm, anodised or powder coated. Manufactured in Bhayandar, Mumbai. Request a quote today.
 - [Copper & brass perforated sheet](https://www.jaishreeind.com/products/copper-brass-perforated-sheet): Copper and brass perforated sheet, 0.5–4 mm, for decorative screens, grilles and filtration. Punched and deburred in Bhayandar, Mumbai. Samples on request.
 - [Monel & titanium perforated sheet](https://www.jaishreeind.com/products/monel-perforated-sheet): Monel 400 and titanium perforated sheet for seawater, acid and chloride duty. Export documentation and test certificates handled in-house. Bhayandar, Mumbai.
-- [Punching plate](https://www.jaishreeind.com/products/punching-plate): Punching plate — thick perforated plate to 12 mm punched and 14 mm laser cut, in MS, stainless and alloy. Screens for crushers, chutes and hoppers. Mumbai.
+- [Punching plate](https://www.jaishreeind.com/products/punching-plate): Punching plate — thick perforated plate to 14 mm, punched or laser cut, in MS, stainless and alloy. Screens for crushers, chutes and hoppers. Mumbai.
 
 ## Filtration & Separation
 
@@ -41,7 +41,7 @@
 - [Huller screens](https://www.jaishreeind.com/products/huller-screen): Huller screens, herringbone and rice mill screens punched to your machine's pattern, in MS or stainless. Made in Bhayandar, Mumbai — send a sample for a quote.
 - [De-stoner & dimple plates](https://www.jaishreeind.com/products/de-stoner-dimple-plate): De-stoner plates, embossed dimple plates and raised-pattern sheet for gravity separation and grip. Made to pattern in Bhayandar, Mumbai. Request a quote.
 - [Test sieves & sieve plates](https://www.jaishreeind.com/products/perforated-test-sieve): Perforated test sieves and sieve plates to IS 460 / ISO 3310-2 aperture sizes, in SS 304 and brass frames. Made in Bhayandar, Mumbai. Ask for a quote.
-- [Custom perforation to drawing](https://www.jaishreeind.com/products/custom-perforated-sheet): Custom perforated sheet and screens made to your drawing — any pattern, any metal to 12 mm, up to 2200 × 4000 mm. Send a DXF and get a manufacturability answer.
+- [Custom perforation to drawing](https://www.jaishreeind.com/products/custom-perforated-sheet): Custom perforated sheet and screens made to your drawing — any pattern, any metal to 14 mm, up to 2200 × 4000 mm. Send a DXF and get a manufacturability answer.
 
 ## Technical reference
 

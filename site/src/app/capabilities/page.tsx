@@ -15,13 +15,13 @@ import { whatsappUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Perforation Capabilities, Limits & Tolerances",
   description:
-    "What Jai Shree Industries can and cannot make: 12 mm punching, 14 mm laser, 2200 × 4000 mm sheet, hole ≥ thickness. Processes, finishing and quality control.",
+    "What Jai Shree Industries can and cannot make: perforation to 14 mm, 2200 × 4000 mm sheet, hole ≥ thickness. Processes, finishing and quality control.",
   alternates: { canonical: "/capabilities" },
 };
 
 const limits = [
-  { label: "Maximum punching thickness", value: "12 mm", note: "Above this we move to laser cutting" },
-  { label: "Maximum laser thickness", value: "14 mm", note: "Fibre laser, any drawing" },
+  { label: "Maximum punching thickness", value: "14 mm", note: "Thicker than this and the part has to be split" },
+  { label: "Maximum laser thickness", value: "14 mm", note: "Same plate — but no minimum hole, so it cuts what the punch cannot" },
   { label: "Minimum hole diameter", value: "= sheet thickness", note: "A 6 mm plate takes a 6 mm hole, not smaller" },
   { label: "Finest perforation", value: "0.5 mm", note: "On correspondingly thin sheet; specialist tooling" },
   { label: "Maximum sheet size", value: "2200 × 4000 mm", note: "Width × length" },
@@ -71,8 +71,8 @@ const faqs = [
     a: "Because the punch has to survive. A punch narrower than the material it is driven through takes a bending load it was not designed for and snaps. The rule is industry-standard for cold punching, and it is the single most common reason a drawing has to be revised.",
   },
   {
-    q: "What happens when my design exceeds 12 mm?",
-    a: "We move it to the fibre laser, which handles up to 14 mm. Laser cutting is slower per hole than punching, so it costs more on a dense pattern — we will say so when quoting rather than surprising you with it.",
+    q: "What happens when my design exceeds 14 mm?",
+    a: "Fourteen millimetres is the limit on both the press and the fibre laser, so beyond it the part cannot come out of one sheet. We will usually propose splitting it and joining, or a different construction altogether — and we will say so at quotation rather than on delivery.",
   },
   {
     q: "Why does a high open area cause bow?",

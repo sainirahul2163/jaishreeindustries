@@ -220,7 +220,7 @@ export const resources: Resource[] = [
       { type: "h3", text: "3. The sheet has to fit the machine" },
       {
         type: "p",
-        text: "Maximum 2200 mm wide by 4000 mm long, punching to 12 mm and laser to 14 mm. Beyond that the part has to be split and joined, which is a different conversation and should happen before detailing rather than after.",
+        text: "Maximum 2200 mm wide by 4000 mm long, and 14 mm thick whether punched or laser cut. Beyond that the part has to be split and joined, which is a different conversation and should happen before detailing rather than after.",
       },
       { type: "h2", text: "Things worth stating explicitly" },
       {
@@ -695,7 +695,7 @@ export const resources: Resource[] = [
         type: "list",
         items: [
           "Material and grade — the base metal cost, and the single largest component. SS 316 runs well above 304; aluminium is cheaper by weight than steel but dearer per kilo; Monel and titanium are in a different bracket entirely.",
-          "Thickness — drives both the metal cost and the punch load, and above 12 mm pushes the job onto the laser, which is charged by cutting time rather than by stroke.",
+          "Thickness — drives both the metal cost and the punch load, and past 14 mm the part has to be split, which changes the job rather than the price.",
           "Open area — determines how much metal becomes scrap. A 50% open sheet throws away half the plate you paid for, and scrap value recovers only a fraction of it.",
           "Hole count — the real driver of machine time. Ø2 mm holes at 4 mm pitch means about nine times as many strokes per square metre as Ø8 mm at 12 mm.",
           "Finish and secondary work — powder coating, anodising, galvanising, deburring, rolling, cutting to panel size and fixing holes. Each is a separate operation with its own setup.",

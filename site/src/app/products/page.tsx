@@ -27,9 +27,8 @@ export default function ProductsPage() {
             Nineteen things we make, grouped four ways. Perforated sheet in every
             metal we work, facade and ceiling panels specified by open area,
             filtration media sized by velocity, and mill screens copied from the
-            worn part. Punched to {capabilities.maxPunchThickness} mm, laser cut
-            to {capabilities.maxLaserThickness} mm, up to{" "}
-            {capabilities.maxSheetWidth} × {capabilities.maxSheetLength} mm.
+            worn part. Perforated to {capabilities.maxPunchThickness} mm, up
+            to {capabilities.maxSheetWidth} × {capabilities.maxSheetLength} mm.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/quote">

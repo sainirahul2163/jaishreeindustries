@@ -179,7 +179,8 @@ export function kgPerSqM(input: PatternInput): number {
 /* ------------------------------------------------------------------ */
 
 export const LIMITS = {
-  maxPunchThickness: 12,
+  /** Mirrors `capabilities` in lib/site.ts — change both together. */
+  maxPunchThickness: 14,
   maxLaserThickness: 14,
   maxSheetWidth: 2200,
   maxSheetLength: 4000,
@@ -219,17 +220,14 @@ export function checkManufacturability(input: PatternInput): {
     });
   }
 
+  /* Punching and laser cutting reach the same 14 mm, so there is no
+     middle band where the job merely changes machine — past the limit it
+     cannot be made from one sheet at all. */
   if (t > LIMITS.maxLaserThickness) {
     checks.push({
       level: "fail",
       rule: "thickness",
-      message: `${t} mm is beyond our ${LIMITS.maxLaserThickness} mm laser capacity.`,
-    });
-  } else if (t > LIMITS.maxPunchThickness) {
-    checks.push({
-      level: "warn",
-      rule: "thickness",
-      message: `We punch to ${LIMITS.maxPunchThickness} mm. At ${t} mm this moves to laser cutting — possible, but slower and dearer on a dense pattern.`,
+      message: `${t} mm is beyond our ${LIMITS.maxLaserThickness} mm limit — thicker than this the part has to be split or made another way.`,
     });
   }
 

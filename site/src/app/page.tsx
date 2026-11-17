@@ -194,12 +194,12 @@ export default function Home() {
                 {
                   label: "Max perforation",
                   value: <CountUp to={capabilities.maxPunchThickness} suffix="mm" />,
-                  note: "Above this we move to the fibre laser.",
+                  note: "Punched. Thicker than this and the part has to be split.",
                 },
                 {
                   label: "Max laser cutting",
                   value: <CountUp to={capabilities.maxLaserThickness} suffix="mm" />,
-                  note: "Any drawing, any of our metals.",
+                  note: "Same plate, no minimum hole — how small holes in thick plate get cut.",
                 },
                 {
                   label: "Minimum hole",
