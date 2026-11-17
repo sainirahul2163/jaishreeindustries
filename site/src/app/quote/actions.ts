@@ -60,6 +60,27 @@ function clean(v: FormDataEntryValue | null, max = 400) {
     .slice(0, max);
 }
 
+/**
+ * Same, but keeps line breaks.
+ *
+ * The requirement box carries pasted spec sheets — the tools hand one over
+ * ready-made, line per figure. Running those through `clean` turned the
+ * sheet into a single run-on sentence that nobody wants to read off a
+ * phone at the plant. Spaces and tabs still collapse; blank runs cap at
+ * one; every line is trimmed.
+ */
+function cleanMultiline(v: FormDataEntryValue | null, max = 4000) {
+  return String(v ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .split("\n")
+    .map((l) => l.trim())
+    .join("\n")
+    .trim()
+    .slice(0, max);
+}
+
 /** A header injection guard — no CR/LF reaches a header value. */
 function headerSafe(v: string) {
   return v.replace(/[\r\n]+/g, " ").trim();
@@ -82,7 +103,12 @@ export async function sendEnquiry(
   }
 
   const values = new Map(
-    FIELDS.map(([k]) => [k, clean(formData.get(k), k === "details" ? 4000 : 200)]),
+    FIELDS.map(([k]) => [
+      k,
+      k === "details"
+        ? cleanMultiline(formData.get(k))
+        : clean(formData.get(k), 200),
+    ]),
   );
 
   const name = values.get("name") ?? "";
@@ -118,9 +144,10 @@ export async function sendEnquiry(
 ${rows
   .map(
     ([label, v]) =>
+      /* pre-wrap so a pasted spec sheet keeps the shape it was written in. */
       `<tr><td style="padding:4px 18px 4px 0;color:#666;vertical-align:top;white-space:nowrap">${esc(
         label,
-      )}</td><td style="padding:4px 0;color:#111">${esc(v)}</td></tr>`,
+      )}</td><td style="padding:4px 0;color:#111;white-space:pre-wrap">${esc(v)}</td></tr>`,
   )
   .join("\n")}
 </table>
