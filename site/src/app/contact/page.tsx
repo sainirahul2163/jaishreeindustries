@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { QuoteForm } from "@/components/QuoteForm";
 import { ButtonLink, Section, SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { contact, credentials, mapsUrl, units } from "@/lib/site";
 
@@ -36,6 +37,22 @@ export default function ContactPage() {
           >
             Call {contact.phonePrimaryDisplay}
           </ButtonLink>
+        </div>
+      </Section>
+
+      {/* The contact page used to offer only a phone number and a mailto.
+          A mailto is a dead end on a phone with no mail account set up, and
+          it leaves nothing in the plant's inbox when it fails. The same form
+          the quote page uses sits here instead, tagged so the inbox can tell
+          the two apart. */}
+      <Section className="border-b border-border">
+        <SectionHeading
+          eyebrow="Send an enquiry"
+          title="Tell us what you need made"
+          lead="It reaches the Bhayandar plant directly. Name and phone are enough to start; anything you add about the specification gets you a firmer number first time."
+        />
+        <div className="mt-10 max-w-3xl">
+          <QuoteForm source="Contact page" />
         </div>
       </Section>
 

@@ -402,8 +402,13 @@ function Selector() {
               >
                 {copied ? "Copied ✓" : "Copy datasheet"}
               </button>
+              {/* Carries the computed spec to the enquiry form, so a
+                  visitor who has just designed a pattern does not retype it.
+                  The hash keeps /quote static — it never reaches the server. */}
               <ButtonLink
-                href="/quote"
+                href={`/quote#spec=${encodeURIComponent(
+                  datasheet,
+                )}&from=${encodeURIComponent("Demister selector")}`}
                 variant="secondary"
                 className="flex-1 !py-2.5 sm:basis-[calc(50%-0.3125rem)] lg:basis-0"
               >

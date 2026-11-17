@@ -37,6 +37,10 @@ const FIELDS: [key: string, label: string][] = [
   ["size", "Sheet size"],
   ["quantity", "Quantity"],
   ["details", "Requirement"],
+  /* Not typed by the visitor — a hidden field saying which page or tool
+     produced the enquiry, so the plant can tell a pattern-designer spec
+     from a cold contact-page message without asking. */
+  ["source", "Came from"],
 ];
 
 /** Escapes text for the HTML part. The plain-text part needs no escaping. */
@@ -77,7 +81,9 @@ export async function sendEnquiry(
     return { status: "sent" };
   }
 
-  const values = new Map(FIELDS.map(([k]) => [k, clean(formData.get(k), k === "details" ? 4000 : 200)]));
+  const values = new Map(
+    FIELDS.map(([k]) => [k, clean(formData.get(k), k === "details" ? 4000 : 200)]),
+  );
 
   const name = values.get("name") ?? "";
   const phone = values.get("phone") ?? "";

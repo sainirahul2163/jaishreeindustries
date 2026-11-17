@@ -13,7 +13,20 @@ const labelCls = "block text-xs uppercase tracking-wider text-muted";
 
 const EMPTY: EnquiryState = { status: "idle" };
 
-export function QuoteForm() {
+/**
+ * The site's one enquiry path.
+ *
+ * Every route that collects an enquiry ends here — the quote page, the
+ * contact page, and the two tools, which hand over their computed spec in
+ * the URL hash. One form means one server action, one email format and one
+ * place for a bug to live.
+ *
+ * `source` names where this copy of the form sits; a tool can override it
+ * through the hash. It rides along to the plant's inbox so a reply can start
+ * from what the buyer was actually looking at.
+ */
+export function QuoteForm({ source = "Quote page" }: { source?: string }) {
+  const [origin, setOrigin] = useState(source);
   const [form, setForm] = useState({
     name: "",
     company: "",
@@ -28,6 +41,25 @@ export function QuoteForm() {
   });
 
   const [state, action, pending] = useActionState(sendEnquiry, EMPTY);
+
+  /* A spec arrives from the tools in the hash rather than the query string:
+     the hash never reaches the server, so /quote stays a static page instead
+     of becoming a dynamic one for the sake of a prefill. Read after mount,
+     which also keeps it clear of hydration. */
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    const spec = params.get("spec");
+    const from = params.get("from");
+    /* Setting state from an effect is what the rule warns about, and it is
+       the right tool here: the hash is browser-only state that does not
+       exist during render on the server, so seeding it any earlier would be
+       a hydration mismatch. Runs once, on mount. */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (spec) setForm((f) => (f.details ? f : { ...f, details: spec }));
+    if (from) setOrigin(from);
+  }, []);
 
 
   const set = (k: keyof typeof form) => (v: string) =>
@@ -63,7 +95,7 @@ export function QuoteForm() {
 
   useEffect(() => {
     if (state.status === "sent") {
-      track("quote_form_sent", { via: "email", product: form.product });
+      track("quote_form_sent", { via: "email", product: form.product, source: origin });
     }
     // Only when the outcome changes, not on every keystroke.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -164,6 +196,9 @@ export function QuoteForm() {
           which no person can type but every bot does. Deliberately
           uncontrolled — seeding it during render would be a hydration
           mismatch, and it is evidence about the browser, not form state. */}
+      {/* Which page or tool this enquiry came from — read in the email, not
+          shown to the visitor. */}
+      <input type="hidden" name="source" value={origin} readOnly />
       <input
         type="hidden"
         name="startedAt"
