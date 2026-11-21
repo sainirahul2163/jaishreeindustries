@@ -56,7 +56,9 @@ export type Unit = {
   name: string;
   role: string;
   address: string[];
+  /** The city as the postal address and the GST registration give it. */
   city: string;
+  region: string;
   pincode: string;
   gst?: string;
   mapQuery: string;
@@ -77,19 +79,31 @@ export type Unit = {
  * /mumbai/bhayandar. `mapQuery` keeps the client's own "Bhayander" wording
  * because that is the string verified to drop the Google Maps pin in the right
  * place — it is a lookup key, never shown to a reader.
+ *
+ * City: the postal address reads Thane, not Mumbai. Bhayandar East sits in
+ * Mira-Bhayandar, Thane district, inside the Mumbai Metropolitan Region, so
+ * both are true — but only one belongs in an address block. This has to match
+ * the GST registration and the Google Business Profile letter for letter, or
+ * the listing and the site disagree about where the company is. The Mumbai
+ * positioning lives in the copy and the /mumbai pages, which is where a claim
+ * about a region belongs.
  */
 export const units: Unit[] = [
   {
     name: "Jai Shree Industries",
     role: "Manufacturing plant",
     address: [
-      "L-9, Swastik Industrial Estate",
-      "Behind Gaurav Dharam Kanta",
-      "Bhayandar East",
+      "Ground Floor, L/8, 9, 11",
+      "Swastik Industrial Estate, Goddev Road",
+      "Near Phatak, Bhayandar East",
     ],
-    city: "Mumbai",
+    city: "Thane",
+    region: "Maharashtra",
     pincode: "401105",
     gst: credentials.gst,
+    /* Left on the older wording deliberately: this exact string is the one
+       verified to drop the pin on the right estate. It is a geocoding key,
+       not an address — worth re-checking against the pin before changing. */
     mapQuery:
       "L-9, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Bhayander East, Mumbai- 401105",
     primary: true,

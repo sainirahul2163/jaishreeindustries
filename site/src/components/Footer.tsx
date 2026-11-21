@@ -128,7 +128,7 @@ export function Footer() {
                 </span>
               ))}
               <span className="block">
-                {plant.city} — {plant.pincode}
+                {plant.city}, {plant.region} — {plant.pincode}
               </span>
             </address>
 

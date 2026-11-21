@@ -53,13 +53,13 @@ export const localities: Locality[] = [
       { item: "Architectural screens", why: "Residential development across Mira-Bhayandar" },
     ],
     logistics:
-      "Collection from the plant is straightforward and often same-day for stock sizes. We are on Goddev Road behind Gaurav Dharam Kanta, a few minutes from Bhayandar station.",
+      "Collection from the plant is straightforward and often same-day for stock sizes. We are on Goddev Road near the phatak, a few minutes from Bhayandar station.",
     sectors: ["Fabrication", "Construction", "Light engineering", "Packaging"],
     relatedProducts: ["ms-perforated-sheet", "expanded-metal-jali", "custom-perforated-sheet"],
     faqs: [
       {
         q: "Can I visit the plant?",
-        a: "Yes — we would prefer it for anything complicated. Call first so the right person is free, and bring the drawing or the worn part. Factory L-8, L-9 and L-11, Swastik Industrial Estate, Goddev Road, Bhayandar East.",
+        a: "Yes — we would prefer it for anything complicated. Call first so the right person is free, and bring the drawing or the worn part. Ground floor, L/8, 9 and 11, Swastik Industrial Estate, Goddev Road, near Phatak, Bhayandar East.",
       },
       {
         q: "Do you sell small quantities locally?",

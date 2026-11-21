@@ -7,7 +7,7 @@ import { contact, credentials, mapsUrl, units } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Perforated Sheet Maker in Mumbai",
   description:
-    "Call +91 93202 04154 or WhatsApp +91 81697 65872. Jai Shree Industries, L-9 Swastik Industrial Estate, Bhayandar East, Mumbai 401105 — directions and hours.",
+    "Call +91 93202 04154 or WhatsApp +91 81697 65872. Jai Shree Industries, Swastik Industrial Estate, Goddev Road, Bhayandar East, Thane 401105 — directions and hours.",
   alternates: { canonical: "/contact" },
 };
 
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   </span>
                 ))}
                 <span className="block">
-                  {unit.city} — {unit.pincode}
+                  {unit.city}, {unit.region} — {unit.pincode}
                 </span>
               </address>
 
