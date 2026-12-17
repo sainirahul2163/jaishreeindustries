@@ -20,8 +20,8 @@ prerendered as static files, served from Vercel's CDN.
 
 | | |
 |---|---|
-| **19 product pages** | One per term buyers actually search — `ss-perforated-sheet`, `demister-pad`, `expanded-metal-jali`, `huller-screen` and so on |
-| **2 engineering tools** | Pattern designer with a manufacturability check; demister pad selector using Souders–Brown |
+| **18 product pages** | One per term buyers actually search — `ss-perforated-sheet`, `expanded-metal-jali`, `huller-screen` and so on |
+| **1 engineering tool** | Pattern designer with a manufacturability check |
 | **6 industry pages** | Architecture, petrochemical, pharma, food, marine, mining |
 | **7 reference articles** | Weight charts, price guide, open-area formulas, SS 304 vs 316 |
 | **8 Mumbai locality pages** | Bhayandar, Thane, Vasai-Virar, Navi Mumbai, Taloja, Palghar, Masjid Bunder, Andheri |
@@ -77,7 +77,7 @@ this list combined. Someone in Thane searching "perforated sheet manufacturer
 near me" sees the map pack before they see any website.
 
 - Claim the **Bhayandar plant** at
-  `Ground Floor, L/8, 9, 11, Swastik Industrial Estate, Goddev Road, Near Phatak, Bhayandar East, Thane, Maharashtra 401105`
+  `L-8/9/11, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Sonam Sagar, Indira Nagar, Bhayandar East, Mira Bhayandar, Maharashtra 401105`
 - Category: **Perforated Sheet Supplier**, or Metal Fabricator if that is unavailable
 - Phone `+91 93202 04154`, website `https://www.jaishreeind.com`
 - Hours 09:30–19:00, Monday to Saturday — these match the hours published in
@@ -130,8 +130,9 @@ IndiaMART, TradeIndia, ExportersIndia, Justdial. Each should carry **exactly**:
 ```
 Jai Shree Industries
 Ground Floor, L/8, 9, 11, Swastik Industrial Estate,
-Goddev Road, Near Phatak, Bhayandar East,
-Thane, Maharashtra 401105
+Behind Gaurav Dharam Kanta, Sonam Sagar,
+Indira Nagar, Bhayandar East,
+Mira Bhayandar, Maharashtra 401105
 +91 93202 04154
 info@jaishreeind.com
 jaishreeind.com
@@ -148,7 +149,7 @@ remaining on-page change. Ask the customers who already call you back.
 
 ### 6. Pitch the tools for links
 
-The pattern designer and the demister calculator are the kind of pages that
+The pattern designer is the kind of page that
 architecture practices and process-engineering departments link to without
 being paid. Worth sending to facade consultants you work with, and to
 engineering college departments.
@@ -165,7 +166,7 @@ something only the business has.
 | 1 | **Factory and facade photography** | The single biggest credibility gap. Every image on the site today is a generated SVG pattern. Buyers judge a plant by its photographs. Wanted: the press line working, a finished facade panel in daylight, stacked sheet in the yard, the QC bench, and one wide shot of the bay. |
 | 2 | **ISO 9001:2015 certificate scan** | The certifications page says documents are available on request. Publishing the scan is stronger than claiming it. |
 | 3 | **Confirm the minimum ligament rule** | `minLigamentFactor` in `src/lib/perforation.ts` is set to 0.7 × thickness, the industry default. It has not been checked against your actual tooling. This figure decides whether the designer tells a customer "yes we can make this" — if it is wrong, the tool is confidently wrong on a document that reaches the shop floor. |
-| 4 | **Process engineer review of the demister figures** | The K factors are empirical and the pressure drop is scaled from a nominal figure rather than a vendor curve. The page says so plainly, but a review would let it say more. |
+| 4 | **Confirm the minimum web against this plant's tooling** | The 0.7 × thickness figure is an industry default. It was pulled off the published limits table in December 2026 because it had never been confirmed here; the Pattern Designer still enforces it. Confirm it and it can go back. |
 | 5 | **Resolve the history conflict** | Sources disagree: founder recorded as **Tejaram** or **Inder Jangid**, plant year as **1980** or **1985**. The site currently says 1985, Inder and Shyam Jangid, and the About page openly notes the discrepancy rather than papering over it. Tell us which is right and we will state it plainly and remove the caveat. |
 
 **On `/projects`.** There is no case-studies page, and that is deliberate.
@@ -201,7 +202,7 @@ Also enable **Vercel → Project → Analytics → Enable**.
 > or a file.
 
 **What to look at, in three months.** The dashboard records six events —
-WhatsApp handoffs, form sends, pattern specs sent, demister sizings sent, specs
+WhatsApp handoffs, form sends, pattern specs sent, specs
 copied, specs printed. The question worth answering is *which of the 19 product
 pages produce enquiries*. A page with traffic and no enquiries has the wrong
 call to action or the wrong spec table. A page with neither was a mis-estimated
@@ -263,7 +264,7 @@ Other content files, all in `site/src/lib/`:
 | `resources.ts` | The seven reference articles |
 | `localities.ts` | The eight Mumbai locality pages |
 
-After changing anything in `perforation.ts` or `demister.ts`, run
+After changing anything in `perforation.ts`, run
 `pnpm verify` — it checks the maths against the brochure and fails on a
 mismatch.
 
