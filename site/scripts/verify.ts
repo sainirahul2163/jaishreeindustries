@@ -5,7 +5,6 @@ import {
   openArea,
   type PatternInput,
 } from "../src/lib/perforation";
-import { computeDemister, DEFAULT_DEMISTER } from "../src/lib/demister";
 
 let failures = 0;
 function check(label: string, actual: number, expected: number, tol = 0.01) {
@@ -107,42 +106,6 @@ const bad = computePattern({
 console.log(`       13.5mm/Ø5: ${bad.verdict}, ${bad.checks.length} checks`);
 bad.checks.forEach((c) => console.log(`         [${c.level}] ${c.message}`));
 if (bad.verdict !== "fail") failures++;
-
-console.log("\n── Souders–Brown ──");
-const d1 = computeDemister(DEFAULT_DEMISTER); // 700/20, horizontal, clean
-check("K hydrocarbon horiz clean", d1.k, 0.107, 0.0005);
-check("V_max 700/20", d1.vMax, 0.107 * Math.sqrt(680 / 20), 0.001);
-check("pad area Ø1800", d1.padArea, (Math.PI * 1.8 * 1.8) / 4, 0.001);
-check("segments Ø1800/500 manhole", d1.segments, 4, 0);
-console.log(`       loading ${(d1.loading * 100).toFixed(0)}%  material ${d1.material.material}`);
-
-const vac = computeDemister({
-  ...DEFAULT_DEMISTER,
-  service: "vacuum",
-  gasDensity: 0.35,
-  liquidDensity: 800,
-  gasVelocity: 2,
-});
-check("K vacuum", vac.k, 0.107 * 0.57, 0.0005);
-console.log(`       vacuum V_max ${vac.vMax.toFixed(2)} m/s, loading ${(vac.loading * 100).toFixed(0)}%`);
-
-const flood = computeDemister({ ...DEFAULT_DEMISTER, gasVelocity: 1.2 });
-console.log(
-  `       flooding case: ${flood.flooding ? "detected" : "MISSED"}, suggests Ø${flood.suggestedDia} mm`,
-);
-if (!flood.flooding) failures++;
-if (flood.suggestedDia) {
-  const fixed = computeDemister({ ...DEFAULT_DEMISTER, gasVelocity: 1.2, vesselDia: flood.suggestedDia });
-  // velocity through a larger vessel falls as (D_old/D_new)²
-  const vNew = 1.2 * (DEFAULT_DEMISTER.vesselDia / flood.suggestedDia) ** 2;
-  const loadNew = vNew / fixed.vMax;
-  console.log(`       at Ø${flood.suggestedDia}: velocity ${vNew.toFixed(2)} m/s → ${(loadNew * 100).toFixed(0)}% of max`);
-  if (loadNew > 0.85) failures++;
-}
-
-const marine = computeDemister({ ...DEFAULT_DEMISTER, service: "marine" });
-console.log(`       marine material: ${marine.material.material}`);
-if (marine.material.material !== "Monel 400") failures++;
 
 console.log(`\n${failures === 0 ? "✅ all checks passed" : `❌ ${failures} failure(s)`}\n`);
 process.exit(failures === 0 ? 0 : 1);

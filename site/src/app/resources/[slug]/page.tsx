@@ -47,7 +47,7 @@ export default async function ResourcePage({
     <>
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-3xl px-5 py-14 md:px-8 md:py-16">
-          <Breadcrumbs trail={[{ href: "/resources", label: "Reference" }, { label: r.title }]} />
+          <Breadcrumbs trail={[{ href: "/resources", label: "Guides" }, { label: r.title }]} />
           <h1 className="text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-white md:text-4xl">
             {r.title}
           </h1>

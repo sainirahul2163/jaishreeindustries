@@ -13,7 +13,8 @@ import { track as vercelTrack } from "@vercel/analytics";
 export type TrackEvent =
   /** A pattern spec was sent to WhatsApp from the designer */
   | "spec_sent"
-  /** A demister sizing was sent to WhatsApp */
+  /** Retired December 2026 with the demister selector. Kept so historical
+      analytics rows still resolve to a label rather than a raw event name. */
   | "sizing_sent"
   /** A spec or datasheet was copied to the clipboard */
   | "spec_copied"

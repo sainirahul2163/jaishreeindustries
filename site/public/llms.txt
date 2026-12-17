@@ -1,10 +1,10 @@
 # Jai Shree Industries
 
-> Architectural metal & filtration media, built to your drawing. A perforated metal and filtration media manufacturer in Bhayandar East, Mumbai, operating since 1985 as part of Jai Shree Group (founded 1970). ISO 9001:2015. Work is quoted against a specification or a drawing rather than from a price list.
+> Perforated sheet & expanded metal, built to your drawing. A perforated metal and expanded metal manufacturer in Bhayandar East, Mumbai, operating since 1985 as part of Jai Shree Group (founded 1970). ISO 9001:2015. Work is quoted against a specification or a drawing rather than from a price list.
 
 ## Facts
 
-- Plant: Ground Floor, L/8, 9, 11, Swastik Industrial Estate, Goddev Road, Near Phatak, Bhayandar East, Thane, Maharashtra 401105, India
+- Plant: L-8/9/11, Swastik Industrial Estate, Behind Gaurav Dharam Kanta, Sonam Sagar, Indira Nagar, Bhayandar East, Mira Bhayandar, Maharashtra 401105, India
 - Phone: +91 93202 04154
 - WhatsApp and enquiries: +91 81697 65872
 - Email: info@jaishreeind.com
@@ -31,7 +31,6 @@
 
 ## Filtration & Separation
 
-- [Demister pads](https://www.jaishreeind.com/products/demister-pad): Demister pads and wire mesh mist eliminators in SS 304, 316L, Monel and copper. ≥99% removal at 5µm. Sized with Souders–Brown. Bhayandar, Mumbai. Get a quote.
 - [Wire mesh filter screens](https://www.jaishreeind.com/products/wire-mesh-filter-screen): Wire mesh filter screens, filter discs and multilayer elements in SS 304 and 316L, 20–400 mesh. Cut, spot-welded or rimmed to your drawing. Mumbai.
 - [Strainer baskets & cylinders](https://www.jaishreeind.com/products/strainer-basket): Perforated strainer baskets, filter cylinders and temporary cone strainers in SS 304, 316L and MS. Made to flange size and open area. Bhayandar, Mumbai.
 - [Vibrating screen mesh](https://www.jaishreeind.com/products/vibrating-screen-mesh): Vibrating screen mesh, screen cloth and hooked screen panels in high-carbon spring steel, SS 304 and 316. Made to deck size with hooks. Bhayandar, Mumbai.
@@ -47,7 +46,6 @@
 
 - [Open area formulas for perforated sheet](https://www.jaishreeind.com/resources/open-area-formulas): Every open area formula for perforated metal — round, square, hex, slot and rectangular holes, staggered and straight pitch — with worked examples.
 - [How to write a perforation spec that can be quoted](https://www.jaishreeind.com/resources/perforation-spec-guide): What a perforated sheet enquiry needs to get a firm price — and the three rules that quietly decide whether a drawing can be made at all.
-- [Sizing a demister pad with Souders–Brown](https://www.jaishreeind.com/resources/demister-pad-sizing-guide): How to size a knitted mesh demister pad: the Souders–Brown equation, K factors by service, pad density, wire selection and pressure drop.
 - [SS 304 or SS 316: choosing without overspending](https://www.jaishreeind.com/resources/ss304-vs-ss316): When 304 is sufficient and when 316 is essential: chlorides, coastal exposure, welding, cost difference and the L grades explained.
 - [Open area, daylight and privacy in perforated facades](https://www.jaishreeind.com/resources/facade-perforation-daylight): How open area governs daylight, transparency, solar shading and privacy in perforated facades — and how to choose a pattern that behaves.
 - [Perforated sheet weight chart & standard sizes](https://www.jaishreeind.com/resources/perforated-sheet-weight-chart): How to calculate perforated sheet weight, with a chart for common patterns in SS, MS, GI and aluminium, plus the standard sheet sizes stocked in India.
@@ -56,11 +54,11 @@
 ## Industries served
 
 - [Architecture & facades](https://www.jaishreeind.com/applications/architecture-facades)
-- [Petrochemical & refining](https://www.jaishreeind.com/applications/petrochemical)
+- [Industrial & engineering](https://www.jaishreeind.com/applications/industrial-engineering)
 - [Pharmaceutical](https://www.jaishreeind.com/applications/pharmaceutical)
 - [Food processing](https://www.jaishreeind.com/applications/food-processing)
 - [Water & effluent treatment](https://www.jaishreeind.com/applications/water-treatment)
-- [Marine & export](https://www.jaishreeind.com/applications/marine-export)
+- [Interiors & ceilings](https://www.jaishreeind.com/applications/interiors-ceilings)
 
 ## Areas supplied around Mumbai
 
@@ -76,7 +74,6 @@
 ## Tools
 
 - [Perforation pattern designer](https://www.jaishreeind.com/tools/pattern-designer): computes open area, hole count and net weight, and checks a pattern against the manufacturing limits above.
-- [Demister pad selector](https://www.jaishreeind.com/tools/demister-selector): sizes a pad from vessel diameter, flow and phase densities using Souders-Brown.
 
 ## Contact
 

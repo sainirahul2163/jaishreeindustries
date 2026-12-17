@@ -41,7 +41,7 @@ export default function PatternDesignerPage() {
     <>
       <section className="border-b border-border print:hidden">
         <div className="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-14 lg:px-12">
-          <Breadcrumbs trail={[{ href: "/tools", label: "Tools" }, { label: "Pattern designer" }]} />
+          <Breadcrumbs schemaOnly trail={[{ label: "Pattern designer" }]} />
           <h1 className="max-w-3xl text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-4xl">
             Perforation pattern designer
           </h1>

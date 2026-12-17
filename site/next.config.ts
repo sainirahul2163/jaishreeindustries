@@ -63,13 +63,25 @@ const nextConfig: NextConfig = {
   async redirects() {
     const moved: [string, string][] = [
       ["/products/facade-architectural", "/products/perforated-aluminium-facade-panel"],
-      ["/products/filtration-media", "/products/demister-pad"],
+      ["/products/filtration-media", "/products/wire-mesh-filter-screen"],
       ["/products/specialty-alloys", "/products/ss-perforated-sheet"],
       ["/products/custom-to-drawing", "/products/custom-perforated-sheet"],
+
+      /* Retired December 2026 with the filtration line. These pages were
+         indexed and linked, so they 308 to the nearest thing the plant still
+         makes rather than 404ing — a dead page loses the visitor, a redirect
+         keeps them on a product we can actually quote. */
+      ["/products/demister-pad", "/products/wire-mesh-filter-screen"],
+      ["/resources/demister-pad-sizing-guide", "/resources"],
+      ["/tools/demister-selector", "/tools/pattern-designer"],
+      ["/tools", "/tools/pattern-designer"],
+      ["/applications/petrochemical", "/applications/industrial-engineering"],
+      ["/applications/marine-export", "/applications/interiors-ceilings"],
+
       // Common hand-typed and inbound-link variants
       ["/perforated-sheet", "/products/ss-perforated-sheet"],
-      ["/demister-pads", "/products/demister-pad"],
-      ["/products/demister-pads", "/products/demister-pad"],
+      ["/demister-pads", "/products/wire-mesh-filter-screen"],
+      ["/products/demister-pads", "/products/wire-mesh-filter-screen"],
       ["/jali", "/products/expanded-metal-jali"],
       ["/facade", "/products/perforated-aluminium-facade-panel"],
       ["/industries", "/applications"],

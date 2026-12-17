@@ -91,7 +91,7 @@ export const materials: MaterialSpec[] = [
     density: 8800,
     corrosion: "Excellent",
     magnetic: false,
-    typicalUse: "Seawater, hydrofluoric acid, demister pads in marine service",
+    typicalUse: "Seawater, hydrofluoric acid, filter screens in marine service",
     note: "Nickel-copper alloy. Specified where even 316L is not enough — typically seawater and acid duty.",
     group: "specialty",
   },

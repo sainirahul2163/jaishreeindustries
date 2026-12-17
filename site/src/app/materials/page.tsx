@@ -68,6 +68,16 @@ export default function MaterialsPage() {
             than the pattern does. This is what we run, what each is for, and
             when the cheaper grade is a false economy.
           </p>
+          {/* The four we hold in stock, and the size they come in. Asked for
+              by the client: it is the first question on most enquiries and it
+              was buried in a reference article rather than said here. */}
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">
+            Stocked as standard:{" "}
+            <span className="text-white">MS, GI, SS 304 / 316 and aluminium</span>,
+            in <span className="tnum text-white">1250 × 2500 mm</span> sheets.
+            Copper, brass, Monel and titanium are bought in to order, and we
+            perforate up to <span className="tnum text-white">2200 × 4000 mm</span>.
+          </p>
         </div>
       </section>
 

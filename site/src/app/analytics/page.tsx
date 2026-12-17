@@ -29,7 +29,7 @@ const CONVERSIONS: Record<string, string> = {
   quote_whatsapp: "Quote opened on WhatsApp",
   quote_form_sent: "Enquiry form sent",
   spec_sent: "Pattern spec sent",
-  sizing_sent: "Demister sizing sent",
+  sizing_sent: "Demister sizing sent (retired)",
   spec_copied: "Spec copied",
   spec_printed: "Spec sheet printed",
   fix_applied: "Correction accepted",

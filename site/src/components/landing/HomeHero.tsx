@@ -45,13 +45,13 @@ export function HomeHero() {
             className="hero-rise block"
             style={{ ["--rise-delay" as string]: "160ms" }}
           >
-            Architectural metal
+            Perforated sheet
           </span>
           <span
             className="hero-rise display-ghost block"
             style={{ ["--rise-delay" as string]: "280ms" }}
           >
-            &amp; filtration media
+            &amp; expanded metal
           </span>
           <span
             className="hero-rise display-brand block"
@@ -65,9 +65,8 @@ export function HomeHero() {
           className="hero-rise mt-9 max-w-xl text-pretty text-base leading-relaxed text-secondary sm:text-lg"
           style={{ ["--rise-delay" as string]: "540ms" }}
         >
-          Perforated aluminium facades, expanded jali, ceiling mesh and
-          demister pads — from a plant that has been perforating metal in
-          Bhayandar since {site.established}.
+          Perforated sheet, expanded jali, facade panels and custom laser-cut
+          work, made in Bhayandar since {site.established}.
         </p>
 
         <div

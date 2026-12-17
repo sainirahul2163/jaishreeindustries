@@ -7,9 +7,9 @@ import { capabilities, site, whatsappUrl } from "@/lib/site";
 import { jsonLdScript } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Perforated Sheet, Jali & Demister Pads",
+  title: "Perforated Sheet, Expanded Jali & Custom Screens",
   description:
-    "Perforated sheet in SS, MS, GI, aluminium and Monel; facade panels and expanded jali; demister pads, strainers and mill screens. Made in Bhayandar, Mumbai.",
+    "Perforated sheet in SS, MS, GI, aluminium and Monel; facade panels and expanded jali; filter screens, strainers and mill screens. Made in Bhayandar, Mumbai.",
   alternates: { canonical: "/products" },
 };
 
@@ -21,13 +21,13 @@ export default function ProductsPage() {
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">
           <Breadcrumbs trail={[{ label: "Products" }]} />
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
-            Perforated sheet, architectural jali & filtration media
+            Perforated sheet, expanded metal &amp; custom work to drawing
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-secondary md:text-lg">
-            Nineteen things we make, grouped four ways. Perforated sheet in every
+            Everything we make, grouped four ways. Perforated sheet in every
             metal we work, facade and ceiling panels specified by open area,
-            filtration media sized by velocity, and mill screens copied from the
-            worn part. Perforated to {capabilities.maxPunchThickness} mm, up
+            filter screens and strainers for process plant, and mill screens
+            copied from the worn part. Perforated to {capabilities.maxPunchThickness} mm, up
             to {capabilities.maxSheetWidth} × {capabilities.maxSheetLength} mm.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -64,17 +64,29 @@ export default function ProductsPage() {
                 For: {family.buyer}
               </p>
             </div>
-            <p className="text-right">
-              <span className="tnum block text-xl font-medium text-spec">
-                {family.signature.value}
-              </span>
-              <span className="block text-[11px] uppercase tracking-wider text-muted">
-                {family.signature.label}
-              </span>
-            </p>
+            {/* Not every family is summed up by one number — filtration no
+                longer is, since the figure that sat here belonged to demister
+                pads. Rendered only when there is one. */}
+            {family.signature && (
+              <p className="text-right">
+                <span className="tnum block text-xl font-medium text-spec">
+                  {family.signature.value}
+                </span>
+                <span className="block text-[11px] uppercase tracking-wider text-muted">
+                  {family.signature.label}
+                </span>
+              </p>
+            )}
           </div>
 
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* Four cards in a three-column row leave one stranded on a second
+              row, which reads as a loading failure. A group of exactly four
+              goes 2×2 instead; anything else keeps three across. */}
+          <ul
+            className={`mt-10 grid gap-5 md:grid-cols-2 ${
+              products.length === 4 ? "" : "lg:grid-cols-3"
+            }`}
+          >
             {products.map((p) => (
               <li key={p.slug}>
                 <Link

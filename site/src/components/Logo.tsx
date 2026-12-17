@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "./BrandMark";
+import { site } from "@/lib/site";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -25,8 +26,11 @@ export function Logo({ compact = false }: { compact?: boolean }) {
              both buttons are competing for the same row, and the descriptor
              wraps to three lines rather than giving way. There is room for it
              again at xl, and on a phone where the nav is behind the menu. */
-          <span className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted lg:hidden xl:block">
-            Architectural Metal &amp; Filtration · Mumbai
+          /* text-secondary, not text-muted: the client could not read this
+             line against the dark header, and a descriptor nobody reads is
+             just noise under the name. */
+          <span className="mt-1 text-[11px] uppercase tracking-[0.16em] text-secondary lg:hidden xl:block">
+            {site.motto}
           </span>
         )}
       </span>

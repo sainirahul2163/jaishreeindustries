@@ -10,7 +10,7 @@ export const metadata = {
 const routes = [
   { href: "/products", label: "Products" },
   { href: "/tools/pattern-designer", label: "Pattern designer" },
-  { href: "/capabilities", label: "Capabilities" },
+  { href: "/capabilities", label: "Sizes & limits" },
   { href: "/contact", label: "Contact" },
 ];
 

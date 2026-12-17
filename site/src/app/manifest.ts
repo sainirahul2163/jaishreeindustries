@@ -48,12 +48,6 @@ export default function manifest(): MetadataRoute.Manifest {
           "Design a perforation pattern and check it against tooling limits",
       },
       {
-        name: "Demister selector",
-        short_name: "Demister",
-        url: "/tools/demister-selector",
-        description: "Size a knitted-mesh mist eliminator",
-      },
-      {
         name: "Request a quote",
         short_name: "Quote",
         url: "/quote",

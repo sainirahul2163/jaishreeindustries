@@ -8,7 +8,18 @@ export const site = {
   name: "Jai Shree Industries",
   shortName: "Jai Shree Industries",
   parent: "Jai Shree Group",
-  tagline: "Architectural metal & filtration media, built to your drawing.",
+  /**
+   * Sentence form, used in schema and as a fallback description.
+   *
+   * Filtration came out in December 2026: the plant stopped offering demister
+   * pads, so every line that sold them had to go with it rather than linger
+   * and collect enquiries nobody can fill.
+   */
+  tagline: "Perforated sheet & expanded metal, built to your drawing.",
+  /** Sits under the logo, in the header. The company's own motto. */
+  motto: "Accept challenges · Develop · Achieve",
+  /** What we actually sell, for the header's second line and meta copy. */
+  line: "Perforated Sheet & Expanded Metal · Mumbai",
   /**
    * Canonical host, and it must match what Vercel actually serves.
    *
@@ -93,11 +104,11 @@ export const units: Unit[] = [
     name: "Jai Shree Industries",
     role: "Manufacturing plant",
     address: [
-      "Ground Floor, L/8, 9, 11",
-      "Swastik Industrial Estate, Goddev Road",
-      "Near Phatak, Bhayandar East",
+      "L-8/9/11, Swastik Industrial Estate",
+      "Behind Gaurav Dharam Kanta, Sonam Sagar",
+      "Indira Nagar, Bhayandar East",
     ],
-    city: "Thane",
+    city: "Mira Bhayandar",
     region: "Maharashtra",
     pincode: "401105",
     gst: credentials.gst,

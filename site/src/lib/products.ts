@@ -3,7 +3,7 @@
  *
  * One page per term a buyer actually types. The search language for this
  * trade is material-first and product-first — "ss perforated sheet",
- * "gi perforated sheet", "demister pad", "expanded metal jali", "huller
+ * "gi perforated sheet", "expanded metal jali", "huller
  * screen" — so the slugs match that language rather than our internal
  * product-line names. Verified against IndiaMART/TradeIndia category names
  * and competitor title tags, Nov 2026. See ../../docs/05-SEO-2026-11-07.md
@@ -20,21 +20,13 @@ export type ProductFamily = {
   name: string;
   blurb: string;
   buyer: string;
-  signature: { label: string; value: string };
+  /** Headline figure for the family, where one number genuinely sums it up. */
+  signature?: { label: string; value: string };
   /** The page a family card links to. */
   flagship: string;
 };
 
 export const productFamilies: ProductFamily[] = [
-  {
-    slug: "architectural",
-    name: "Facade & Architectural",
-    blurb:
-      "Perforated aluminium facade panels, expanded metal jali, ceiling mesh and decorative screens — specified by open area, not by catalogue number.",
-    buyer: "Architects, facade consultants, interior contractors",
-    signature: { label: "Open area", value: "5–80%" },
-    flagship: "perforated-aluminium-facade-panel",
-  },
   {
     slug: "sheet",
     name: "Perforated Sheet by Material",
@@ -45,13 +37,24 @@ export const productFamilies: ProductFamily[] = [
     flagship: "ss-perforated-sheet",
   },
   {
+    slug: "architectural",
+    name: "Facade & Architectural",
+    blurb:
+      "Perforated aluminium facade panels, expanded metal jali, ceiling mesh and decorative screens — specified by open area, not by catalogue number.",
+    buyer: "Architects, facade consultants, interior contractors",
+    signature: { label: "Open area", value: "5–80%" },
+    flagship: "perforated-aluminium-facade-panel",
+  },
+  {
     slug: "filtration",
     name: "Filtration & Separation",
     blurb:
-      "Demister pads, filter screens, strainer baskets and screen cloth. Knitted wire mesh in SS 316L, Monel and copper for separation duty.",
-    buyer: "Process engineers, EPC contractors, pharma & petrochemical",
-    signature: { label: "Droplet removal", value: "≥ 99% @ 5µm" },
-    flagship: "demister-pad",
+      "Wire mesh filter screens, strainer baskets and vibrating screen mesh.",
+    buyer: "Process engineers, pharma & food plants",
+    /* No signature figure here any more. The one that sat here — ≥ 99% at
+       5µm droplet removal — described demister pads, which the plant no
+       longer makes; nothing left in this family is sold on one number. */
+    flagship: "wire-mesh-filter-screen",
   },
   {
     slug: "industrial",
@@ -704,7 +707,7 @@ export const productDetails: Record<string, ProductDetail> = {
     lead: "Specified for appearance more often than performance, and worth treating accordingly. Soft metals, careful tooling, deburred edges, lacquered if the finish has to hold.",
     body: [
       "Copper and brass are the decorative end of what we punch — restaurant screens, instrument grilles, lamp shades, temple jali, furniture fronts. They are also the metals where the punch tool has to be handled most carefully, because both are soft and both work-harden as they deform. A pattern that runs happily in stainless can tear the webs between holes in brass if the web is thinner than the sheet, so we keep the web width at or above the thickness in these metals and say so when a drawing asks for less.",
-      "Copper is also used in filtration, where its properties rather than its looks are the point — knitted copper mesh in demister service, copper filter screens where the stream would attack steel, and electrical screening where conductivity matters. That work is specified on mesh and alloy, not on finish.",
+      "Copper is also used in filtration, where its properties rather than its looks are the point — copper filter screens where the stream would attack steel, and electrical screening where conductivity matters. That work is specified on mesh and alloy, not on finish.",
       "Both metals move after delivery. Copper patinates, going from bright pink through brown to green depending on exposure, and it does so unevenly wherever hands touch it. Brass dulls and develops fingerprints. If the architect wants the as-delivered brightness held, the panel has to be lacquered, and we will quote it that way; if the patina is the intent, we leave it bare and note it on the drawing so nobody is surprised in six months.",
     ],
     items: [
@@ -745,7 +748,7 @@ export const productDetails: Record<string, ProductDetail> = {
       },
       {
         q: "Do you supply perforated copper for filtration rather than decoration?",
-        a: "Yes. Copper filter screens and knitted copper mesh for demister pads are both regular work, specified on mesh size and alloy rather than finish. The filtration pages cover that side.",
+        a: "Yes. Copper filter screens are regular work, specified on mesh size and alloy rather than finish. The filtration pages cover that side.",
       },
       {
         q: "Is there a minimum order for brass or copper?",
@@ -769,19 +772,19 @@ export const productDetails: Record<string, ProductDetail> = {
       "monel perforated sheet",
       "monel 400 perforated plate",
       "titanium perforated sheet India",
-      "monel demister pad mesh",
+      "monel filter screen",
       "specialty alloy perforated sheet exporter",
     ],
     lead: "For service where even 316L is not enough. Monel 400 and titanium, perforated to tolerance, with the material test certificates and export paperwork handled here rather than through an agent.",
     body: [
-      "Monel 400 is a nickel-copper alloy specified where chlorides or hydrofluoric acid would destroy stainless — seawater intakes, brine streams, refinery overheads, marine demister pads. Titanium goes a step further in oxidising chemical service and in heat exchangers, at a third less weight than steel. Both are expensive enough that nobody specifies them casually, and both reward getting the perforation right the first time.",
+      "Monel 400 is a nickel-copper alloy specified where chlorides or hydrofluoric acid would destroy stainless — seawater intakes, brine streams, refinery overheads, marine filter screens. Titanium goes a step further in oxidising chemical service and in heat exchangers, at a third less weight than steel. Both are expensive enough that nobody specifies them casually, and both reward getting the perforation right the first time.",
       "These alloys are also the hardest things we punch. Monel work-hardens rapidly and galls against tool steel; titanium has a tendency to spring back and to pick up on the punch face. Tool life in both is a fraction of what it is in stainless, lead times are longer, and the minimum hole-to-thickness ratio we are prepared to quote is more conservative. That is why we would rather discuss the specification than take a drawing over email and hope.",
       "Documentation is usually what decides these orders rather than price. Mill test certificates, heat-number traceability from coil to finished sheet, positive material identification on request, and — for overseas buyers — the commercial invoice, packing list and certificate of origin. We have held import-export code 0304084174 for years and handle that paperwork in-house, so the certificates arrive with the goods rather than a fortnight behind them.",
     ],
     items: [
       { name: "Monel 400 perforated sheet", note: "Seawater, brine and HF acid service" },
       { name: "Titanium perforated sheet", note: "Aggressive oxidising chemistry, heat exchangers" },
-      { name: "Monel knitted mesh & demister pads", note: "Marine and offshore separation duty" },
+      { name: "Monel filter screens & strainers", note: "Marine and offshore separation duty" },
       { name: "Perforated cylinders & baskets", note: "Rolled and seam-welded in specialty alloy" },
       { name: "SS 316L perforated plate", note: "Where 316L is the specified grade, not a substitute" },
       { name: "Heat-traceable production", note: "Coil heat number carried to the finished sheet" },
@@ -799,7 +802,7 @@ export const productDetails: Record<string, ProductDetail> = {
     materials: ["Monel", "Titanium", "SS 316"],
     applications: [
       "Seawater intake & cooling screens",
-      "Refinery overhead demister pads",
+      "Refinery overhead filter screens",
       "Brine & chlor-alkali plant internals",
       "Offshore and marine equipment",
       "Heat exchanger components",
@@ -824,7 +827,7 @@ export const productDetails: Record<string, ProductDetail> = {
       },
     ],
     patterns: ["round60", "straightRound", "squareStag"],
-    related: ["ss-perforated-sheet", "demister-pad", "strainer-basket", "custom-perforated-sheet"],
+    related: ["ss-perforated-sheet", "strainer-basket", "custom-perforated-sheet"],
     priority: 0.8,
   },
 
@@ -900,82 +903,7 @@ export const productDetails: Record<string, ProductDetail> = {
     priority: 0.8,
   },
 
-  /* ───────────────────────── Filtration media ───────────────────────── */
-
-  "demister-pad": {
-    slug: "demister-pad",
-    family: "filtration",
-    name: "Demister pads",
-    heading: "Demister pads & mist eliminators",
-    metaTitle: "Demister Pad & Mist Eliminator — Mumbai",
-    metaDescription:
-      "Demister pads and wire mesh mist eliminators in SS 304, 316L, Monel and copper. ≥99% removal at 5µm. Sized with Souders–Brown. Bhayandar, Mumbai. Get a quote.",
-    keywords: [
-      "demister pad",
-      "demister pad manufacturer Mumbai",
-      "wire mesh mist eliminator",
-      "demister pad price",
-      "knitted wire mesh demister supplier India",
-    ],
-    lead: "Knitted wire mesh pads that take entrained droplets out of a gas stream — ≥99% removal down to 5 microns, in SS 304, 316L, Monel and copper.",
-    body: [
-      "A demister pad works by impaction. Gas carrying liquid droplets passes through a thick layer of knitted wire; the gas follows the tortuous path between the wires, the droplets cannot turn fast enough, and they strike a wire, coalesce, and drain back down. Nothing is filtered in the sieving sense — which is why a pad with 97% voidage removes droplets a tiny fraction of its own pore size.",
-      "The number that governs the design is the gas velocity. Below the design velocity the droplets lack the inertia to impact and efficiency drops; above it the drainage cannot keep up, the pad floods, and liquid is re-entrained out of the top — which is worse than having no pad at all. The Souders–Brown equation sets the velocity from the two phase densities and a K factor that depends on the service, and from that you get the required pad area and hence the vessel diameter. Our demister selector runs that calculation, and the sizing note works an example through by hand.",
-      "Standard construction is 100–150 mm of knitted mesh at 110–150 kg/m³ density on a grid, which gives ≥99% removal at 5 micron in clean service. Dirtier streams get a lower density and more thickness so that solids have somewhere to go before the pad plugs; vacuum service gets a lower K; high-pressure separators often get a thinner pad at higher density. There is no single right pad, which is why we ask about the service before quoting one.",
-      "Material follows the chemistry, not the budget. SS 304 for clean, non-chloride duty; 316L wherever chlorides are present, which in coastal Mumbai is most of the time; Monel for seawater and acid; copper and galvanised for specific legacy specifications. Pads are supplied in one piece for small vessels, or in segments sized to pass the manhole for anything that cannot be split in place.",
-    ],
-    items: [
-      { name: "Standard demister pads", note: "100–150 mm knitted mesh on a grid, ≥99% at 5µm" },
-      { name: "Segmented pads", note: "Sized to pass the vessel manhole and assemble inside" },
-      { name: "High-efficiency pads", note: "Finer wire and higher density for sub-micron carry-over" },
-      { name: "Vane-pack & coalescer combinations", note: "Where pressure drop or liquid loading rules out mesh alone" },
-      { name: "Monel & 316L pads", note: "Seawater, brine and amine service" },
-      { name: "Replacement pads to sample", note: "Send the old pad; we match density, wire and grid" },
-    ],
-    specs: [
-      { label: "Efficiency", value: "≥ 99% at 5 µm", note: "Clean service, at design velocity" },
-      { label: "Pad thickness", value: "100 – 150 mm typical" },
-      { label: "Mesh density", value: "110 – 150 kg/m³" },
-      { label: "Wire diameter", value: "0.10 – 0.28 mm" },
-      { label: "Voidage", value: "97 – 99%" },
-      { label: "Pressure drop", value: "Typically < 25 mm WC" },
-      { label: "Materials", value: "SS 304, SS 316L, Monel, copper, GI" },
-      { label: "Max diameter", value: "One piece to 1200 mm; segmented beyond" },
-    ],
-    materials: ["SS 304", "SS 316", "Monel", "Copper", "GI"],
-    applications: [
-      "Knock-out drums & separators",
-      "Refinery column overheads",
-      "Amine & glycol contactors",
-      "Evaporators & crystallisers",
-      "Scrubber outlets",
-      "Steam drums & flash vessels",
-    ],
-    faqs: [
-      {
-        q: "How do I size a demister pad?",
-        a: "From the gas velocity, not from the flow rate alone. The Souders–Brown equation gives the maximum velocity from the vapour and liquid densities and a K factor for the service; dividing the volumetric flow by that velocity gives the required pad area. Our demister selector does the arithmetic from vessel diameter, flow and densities, and the sizing note shows a worked example.",
-      },
-      {
-        q: "What happens if the gas velocity is too high?",
-        a: "The pad floods. Drainage cannot keep up with the liquid being collected, the pad holds liquid, pressure drop climbs, and droplets are re-entrained off the top face — so a flooded pad can carry over more liquid than no pad at all. That is why the velocity, not the pad, is the first thing to check when a separator starts carrying over.",
-      },
-      {
-        q: "SS 304 or 316L for a demister pad?",
-        a: "316L whenever chlorides are present — seawater, brine, coastal air, amine systems. 304 is adequate for clean hydrocarbon and air service. The wire in a pad is 0.1–0.28 mm, so a pitting mechanism that would take years to matter in a plate can sever a wire in months; this is not a place to economise on grade.",
-      },
-      {
-        q: "Can you make a pad to fit an existing vessel?",
-        a: "Yes, and segmented so it passes the manhole. Send the vessel internal diameter, the manhole size, the existing grid or support ring detail, and ideally a piece of the old pad — matching the density and wire diameter from a sample is more reliable than matching it from a datasheet that may not describe what was actually installed.",
-      },
-      {
-        q: "What is the pressure drop across a demister pad?",
-        a: "Typically under 25 mm water column when clean and running at design velocity. It rises as the pad loads with solids, which is why a dirty service gets a lower-density pad and more thickness — the solids have somewhere to accumulate before the drop becomes a process problem.",
-      },
-    ],
-    related: ["wire-mesh-filter-screen", "monel-perforated-sheet", "strainer-basket", "ss-perforated-sheet"],
-    priority: 0.9,
-  },
+  /* ───────────────────── Filtration & separation ───────────────────── */
 
   "wire-mesh-filter-screen": {
     slug: "wire-mesh-filter-screen",
@@ -1043,7 +971,7 @@ export const productDetails: Record<string, ProductDetail> = {
         a: "Usually, and that is the most reliable way to order. Send the old element — we will measure the mesh, wire diameter, weave, backing and rim detail and reproduce it. A drawing from the equipment manual often describes what was specified rather than what was fitted.",
       },
     ],
-    related: ["demister-pad", "strainer-basket", "ss-perforated-sheet", "perforated-test-sieve"],
+    related: ["strainer-basket", "ss-perforated-sheet", "perforated-test-sieve"],
     priority: 0.8,
   },
 
@@ -1114,7 +1042,7 @@ export const productDetails: Record<string, ProductDetail> = {
         a: "Yes, in standard flange sizes, perforated plate with a mesh lining and a reinforced rim. Tell us the line size, the rating and whether the flow is into or out of the cone — fitting one the wrong way round is a surprisingly common commissioning failure.",
       },
     ],
-    related: ["wire-mesh-filter-screen", "demister-pad", "ss-perforated-sheet", "punching-plate"],
+    related: ["wire-mesh-filter-screen", "ss-perforated-sheet", "punching-plate"],
     priority: 0.8,
   },
 
@@ -1499,8 +1427,7 @@ export const footerProducts = [
   "aluminium-perforated-sheet",
   "perforated-aluminium-facade-panel",
   "expanded-metal-jali",
-  "demister-pad",
-].map((slug) => productDetails[slug]);
+  ].map((slug) => productDetails[slug]);
 
 export function getProduct(slug: string) {
   return productDetails[slug];

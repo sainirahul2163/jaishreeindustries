@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Jai Shree",
   },
   description:
-    "Perforated sheet manufacturer in Mumbai — SS 304/316, MS, GI, aluminium and Monel. Facade panels, expanded jali and demister pads. ISO 9001:2015, since 1985.",
+    "Perforated sheet manufacturer in Mumbai — SS 304/316, MS, GI, aluminium and Monel. Facade panels, expanded metal jali and custom perforated sheet. ISO 9001:2015, since 1985.",
   keywords: [
     "perforated sheet manufacturer in Mumbai",
     "ss perforated sheet",
@@ -34,7 +34,8 @@ export const metadata: Metadata = {
     "aluminium perforated sheet",
     "expanded metal jali",
     "perforated aluminium facade panel",
-    "demister pad manufacturer Mumbai",
+    "expanded metal jali",
+    "custom perforated sheet Mumbai",
     "perforated sheet manufacturer Bhayandar",
   ],
   applicationName: site.name,
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Perforated Sheet Manufacturer in Mumbai — Jai Shree Industries",
     description:
-      "SS, MS, GI, aluminium and Monel perforated sheet, facade panels, expanded jali and demister pads from Bhayandar, Mumbai. ISO 9001:2015, since 1985.",
+      "SS, MS, GI, aluminium and Monel perforated sheet, facade panels and expanded metal jali from Bhayandar, Mumbai. ISO 9001:2015, since 1985.",
   },
   twitter: { card: "summary_large_image" },
   robots: {
@@ -120,7 +121,7 @@ function OrganizationSchema() {
       "Perforated sheet manufacturing",
       "Perforated aluminium facade panels",
       "Expanded metal jali",
-      "Demister pads and mist eliminators",
+      "Expanded metal jali and ceiling mesh",
       "Wire mesh filtration",
       "Huller and mill screens",
     ],

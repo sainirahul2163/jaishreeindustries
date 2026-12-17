@@ -10,9 +10,12 @@ import { credentials, site, whatsappUrl } from "@/lib/site";
 const nav = [
   { href: "/products", label: "Products" },
   { href: "/applications", label: "Industries" },
-  { href: "/tools", label: "Tools" },
-  { href: "/capabilities", label: "Capabilities" },
-  { href: "/resources", label: "Reference" },
+  /* Plain names. "Tools", "Capabilities" and "Reference" told a buyer
+     nothing about what was behind them. The demister selector is gone, so
+     the tools menu now points straight at the one tool left. */
+  { href: "/tools/pattern-designer", label: "Pattern designer" },
+  { href: "/capabilities", label: "Sizes & limits" },
+  { href: "/resources", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -82,9 +85,8 @@ export function Header() {
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-8 lg:px-12">
           <Logo />
 
-          {/* Seven items now. gap-7 across all of them overflows a 1024-wide
-              window and pushes "Get a quote" off the edge, so the spacing
-              tightens at lg and opens back up at xl. */}
+          {/* Seven items. gap-7 across all of them overflows a 1024-wide
+              window, so the spacing tightens at lg and opens back up at xl. */}
           <nav
             className="hidden items-center gap-5 lg:flex xl:gap-7"
             aria-label="Main"
@@ -100,16 +102,10 @@ export function Header() {
             ))}
           </nav>
 
+          {/* One button, not two. Two primary-weight actions side by side
+              made neither one the obvious next step, and WhatsApp is already
+              a tap away on the floating button that follows every page. */}
           <div className="hidden items-center gap-3 md:flex">
-            <ButtonLink
-              href={whatsappUrl()}
-              external
-              variant="secondary"
-              className="!px-4 !py-2.5"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </ButtonLink>
             <ButtonLink href="/quote" className="!px-4 !py-2.5">
               Get a quote
             </ButtonLink>

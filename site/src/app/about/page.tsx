@@ -26,7 +26,7 @@ const timeline = [
   { year: "2009", title: "Crimped mesh", text: "Dedicated crimped mesh and vibrating screen plant." },
   { year: "2013", title: "CNC", text: "Conversion of machinery to CNC across the group." },
   { year: "2015", title: "Fibre laser", text: "Welded mesh plant and fibre laser cutting." },
-  { year: "Today", title: "Three bays", text: "Facade, filtration and specialty alloys from L-8, L-9 and L-11." },
+  { year: "Today", title: "Three bays", text: "Perforated sheet, expanded metal and custom laser work from L-8, L-9 and L-11." },
 ];
 
 export default function AboutPage() {
@@ -72,8 +72,8 @@ export default function AboutPage() {
                 heavy industrial volume — automobile supply, vibrating screens,
                 tonnage perforation. Mumbai kept what the port and the city
                 demanded: architectural metal for builders and architects,
-                filtration media for the refineries and pharmaceutical plants,
-                and the specialty alloys that export work requires.
+                process screens for the plants along the chemical belt, and the
+                specialty alloys that export work requires.
               </p>
               <p className="text-white">
                 The company is privately owned with no debt, and holds its own

@@ -39,7 +39,7 @@ export const localities: Locality[] = [
     distanceKm: 0,
     metaTitle: "Perforated Sheet Manufacturer, Bhayandar",
     metaDescription:
-      "Perforated sheet, expanded metal jali and demister pads made in Bhayandar East since 1985. Factory L-8, L-9 and L-11, Swastik Industrial Estate. ISO 9001:2015.",
+      "Perforated sheet, expanded metal jali and custom screens made in Bhayandar East since 1985. Factory L-8, L-9 and L-11, Swastik Industrial Estate. ISO 9001:2015.",
     lead: "This is where the plant is. Three bays of Swastik Industrial Estate on Goddev Road, perforating metal since 1985.",
     character: [
       "Mira-Bhayandar's industrial estates carry a dense cluster of small and medium fabrication, engineering and packaging units",
@@ -109,15 +109,15 @@ export const localities: Locality[] = [
     distanceKm: 55,
     metaTitle: "Perforated Screens — Tarapur MIDC, Palghar",
     metaDescription:
-      "Perforated screens, filter elements and demister pads in SS 316L for chemical and pharmaceutical plants at Tarapur MIDC, Boisar and Palghar.",
+      "Perforated screens, filter elements and strainer baskets in SS 316L for chemical and pharmaceutical plants at Tarapur MIDC, Boisar and Palghar.",
     lead: "Tarapur MIDC is one of Maharashtra's heaviest concentrations of chemical and pharmaceutical manufacturing, and process internals are what it orders.",
     character: [
       "Tarapur MIDC at Boisar holds a dense cluster of chemical, dyestuff, pharmaceutical and engineering plants",
-      "Process plant means process internals: screens, filter elements, demister pads and strainer baskets",
+      "Process plant means process internals: screens, filter elements and strainer baskets",
       "Corrosive duty is the norm rather than the exception, which pushes material selection toward 316L and above",
     ],
     demand: [
-      { item: "Demister pads", why: "Separators and scrubber vessels across the chemical belt" },
+      { item: "Strainer baskets", why: "Pump protection across the chemical belt" },
       { item: "Filter and strainer screens", why: "Process filtration in chemical and pharma plants" },
       { item: "SS 316L perforated plate", why: "Corrosive streams where 304 would pit" },
       { item: "Perforated baskets and cylinders", why: "Centrifuges, dryers and filtration vessels" },
@@ -125,11 +125,11 @@ export const localities: Locality[] = [
     logistics:
       "About 55 km north of the Bhayandar plant, up the NH-48 corridor. Deliveries into Tarapur MIDC, Boisar and Palghar are routine, and process internals are usually made to a drawing or a sample rather than held in stock.",
     sectors: ["Chemicals", "Pharmaceutical", "Engineering", "Textiles"],
-    relatedProducts: ["demister-pad", "ss-perforated-sheet", "strainer-basket"],
+    relatedProducts: ["ss-perforated-sheet", "strainer-basket"],
     faqs: [
       {
         q: "Do you deliver to Tarapur and Boisar?",
-        a: "Regularly. Everything is made at the Bhayandar plant, about 55 km south, and the chemical belt around Tarapur is one of the areas this plant was set up to serve — demister pads, filter screens and 316L process internals go up that corridor constantly.",
+        a: "Regularly. Everything is made at the Bhayandar plant, about 55 km south, and the chemical belt around Tarapur is one of the areas this plant was set up to serve — filter screens, strainer baskets and 316L process internals go up that corridor constantly.",
       },
       {
         q: "Which grade for a Tarapur chemical plant?",
@@ -212,17 +212,17 @@ export const localities: Locality[] = [
     name: "Taloja",
     district: "Raigad",
     distanceKm: 65,
-    metaTitle: "Process Screens & Demister Pads — Taloja",
+    metaTitle: "Process Screens & Strainer Baskets — Taloja",
     metaDescription:
-      "SS 316L perforated screens, filter elements and knitted mesh demister pads for chemical and pharmaceutical plants at Taloja MIDC.",
+      "SS 316L perforated screens, filter elements and strainer baskets for chemical and pharmaceutical plants at Taloja MIDC.",
     lead: "Taloja MIDC is chemical and pharmaceutical territory, and the work that comes from it is almost entirely process internals in corrosion-resistant grades.",
     character: [
       "Taloja MIDC carries a heavy concentration of chemical, pharmaceutical and dyestuff manufacturing",
-      "Process vessels mean separation and filtration duty — demister pads, screens, baskets and distributors",
+      "Process vessels mean separation and filtration duty — screens, baskets, distributors and support grids",
       "Specification here is driven by stream chemistry rather than by cost, which pushes toward 316L, Monel and titanium",
     ],
     demand: [
-      { item: "Demister pads", why: "Separators, scrubbers and knock-out drums" },
+      { item: "Filter screens", why: "Separators, scrubbers and knock-out drums" },
       { item: "SS 316L screens and plate", why: "Chloride-bearing and aggressive streams" },
       { item: "Perforated baskets", why: "Centrifuges and filtration vessels" },
       { item: "Monel and titanium components", why: "Where even 316L will not hold" },
@@ -230,11 +230,11 @@ export const localities: Locality[] = [
     logistics:
       "About 65 km from the plant. For process work the lead time is normally set by material procurement and fabrication rather than by the delivery run.",
     sectors: ["Chemicals", "Pharmaceutical", "Dyestuffs", "Process plant"],
-    relatedProducts: ["demister-pad", "strainer-basket", "ss-perforated-sheet"],
+    relatedProducts: ["strainer-basket", "ss-perforated-sheet"],
     faqs: [
       {
-        q: "Can you size a demister pad for our vessel?",
-        a: "Yes. Send vessel diameter, gas velocity, and liquid and gas densities at operating conditions, and we will size it using the Souders–Brown method — or run it yourself on our demister selector first.",
+        q: "Can you make a strainer basket from the worn one?",
+        a: "Yes, and it is the quicker route. Send the part and we measure hole size, pitch, thickness, rolled diameter and seam detail, then make the replacement to match rather than working from a drawing that describes how it was specified instead of how it was built.",
       },
       {
         q: "Do you supply material test certificates?",
@@ -265,7 +265,7 @@ export const localities: Locality[] = [
     logistics:
       "Masjid Bunder is about 45 km south of the plant. Standard sizes in stock can go out the same day; made-to-order work is quoted and scheduled from Bhayandar.",
     sectors: ["Trading", "Contracting", "Fabrication", "Hardware"],
-    relatedProducts: ["wire-mesh-filter-screen", "demister-pad", "ss-perforated-sheet"],
+    relatedProducts: ["wire-mesh-filter-screen", "ss-perforated-sheet"],
     faqs: [
       {
         q: "Do you have a counter at Masjid Bunder?",

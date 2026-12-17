@@ -12,7 +12,6 @@ import {
 import { PatternTeaser } from "@/components/PatternTeaser";
 import { WhatsAppIcon } from "@/components/ui";
 import { applications } from "@/lib/applications";
-import { productDetails, productFamilies } from "@/lib/products";
 import {
   capabilities,
   contact,
@@ -23,21 +22,68 @@ import {
 } from "@/lib/site";
 
 const marqueeProducts = [
-  "Facade & Jali",
-  "Demister Pads",
-  "Specialty Alloys",
-  "Custom to Drawing",
+  "Perforated Sheet",
+  "Expanded Jali",
+  "Facade Panels",
   "Ceiling Mesh",
   "Filter Screens",
+  "Laser Cutting",
+  "Custom to Drawing",
 ];
 
+/** The top seller, coloured in the first band. */
+const TOP_SELLER = "Perforated Sheet";
+
 const marqueeAttributes = [
-  "Bhayandar",
   "Since 1985",
   "ISO 9001:2015",
-  "Monel & 316L",
-  "Export Ready",
+  "SS 304 & 316L",
   "Built to Drawing",
+  "Same-Day Quote",
+];
+
+/**
+ * The three cards under "Three ways we shape metal", in the client's own
+ * words (change request, December 2026).
+ *
+ * These used to be generated one-per-family from productFamilies. That tied
+ * the home page to how the catalogue happens to be grouped: it gave filtration
+ * a card of its own, and gave expanded metal none, even though expanded metal
+ * is the second thing the plant sells. Written out here instead, so the shop
+ * window can say what sells without reshaping the catalogue behind it.
+ */
+const homeLines: {
+  slug: string;
+  name: string;
+  lead: string;
+  chips: string[];
+  stat?: { label: string; value: string };
+}[] = [
+  {
+    slug: "ss-perforated-sheet",
+    name: "Perforated sheet",
+    lead: "SS, MS, GI and aluminium sheet perforated to your hole size, pitch and sheet size, with the mill test certificate when you need it.",
+    chips: [
+      "SS perforated sheet",
+      "MS perforated sheet",
+      "GI & aluminium sheet",
+      "Facade panels",
+    ],
+    stat: { label: "Minimum hole", value: "0.5 mm" },
+  },
+  {
+    slug: "expanded-metal-jali",
+    name: "Expanded metal",
+    lead: "Expanded metal sheet and jali for facades, ceilings, guards and screens, cut to the size you send.",
+    chips: ["Expanded jali", "Expanded mesh", "Ceiling mesh"],
+  },
+  {
+    slug: "custom-perforated-sheet",
+    name: "Custom to drawing",
+    lead: "Send a drawing or a sample. We will tell you whether it can be made as drawn, what we would change, and what it will cost, before you commit to anything.",
+    chips: ["Made to drawing", "Made to sample", "Rolled cylinders & cones"],
+    stat: { label: "Max sheet", value: "2200 × 4000 mm" },
+  },
 ];
 
 const timeline = [
@@ -46,7 +92,7 @@ const timeline = [
   { year: "1985", text: "Bhayandar plant established" },
   { year: "2013", text: "Conversion to CNC" },
   { year: "2015", text: "Fibre laser and welded mesh" },
-  { year: "Today", text: "Facade, filtration and specialty alloys" },
+  { year: "Today", text: "Perforated sheet, expanded metal and custom laser work" },
 ];
 
 export default function Home() {
@@ -56,7 +102,7 @@ export default function Home() {
 
       {/* ---------------- Marquees ---------------- */}
       <section className="border-b border-border bg-surface/20 py-4">
-        <Marquee items={marqueeProducts} duration={48} />
+        <Marquee items={marqueeProducts} highlight={TOP_SELLER} duration={48} />
         <Marquee items={marqueeAttributes} reverse duration={62} />
       </section>
 
@@ -65,18 +111,16 @@ export default function Home() {
         <div className="mx-auto w-full max-w-7xl px-5 py-24 md:px-8 md:py-32 lg:px-12">
           <Reveal>
             <Eyebrow>What we make</Eyebrow>
-            <DisplayHeading top="Four ways we" bottom="shape metal" />
+            <DisplayHeading top="Three ways we" bottom="shape metal" />
             <p className="mt-7 max-w-xl text-base leading-relaxed text-secondary">
-              Pune makes it by the tonne. Mumbai makes it to the drawing —
-              project quantities, specialty alloys, and patterns specified by
-              open area rather than part number.
+              Perforated, expanded or cut to your drawing. SS, MS, GI,
+              aluminium and Monel, made in our own plant in Bhayandar.
             </p>
           </Reveal>
 
-          <ul className="mt-16 grid gap-5 md:grid-cols-2">
-            {productFamilies.map((line, i) => {
-              const slug = line.flagship;
-              const p = productDetails[slug];
+          <ul className="mt-16 grid gap-5 md:grid-cols-3">
+            {homeLines.map((line, i) => {
+              const slug = line.slug;
               return (
                 <Reveal as="li" key={slug} delay={i * 70}>
                   <Link
@@ -90,18 +134,18 @@ export default function Home() {
                       0{i + 1}
                     </span>
                     <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">
-                      {p.name}
+                      {line.name}
                     </h3>
                     <p className="mt-4 flex-1 text-sm leading-relaxed text-secondary">
-                      {p.lead}
+                      {line.lead}
                     </p>
                     <ul className="mt-7 flex flex-wrap gap-2">
-                      {p.items.slice(0, 3).map((it) => (
+                      {line.chips.map((chip) => (
                         <li
-                          key={it.name}
+                          key={chip}
                           className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-[11px] text-secondary"
                         >
-                          {it.name}
+                          {chip}
                         </li>
                       ))}
                     </ul>
@@ -110,13 +154,13 @@ export default function Home() {
                         Explore
                         <Arrow />
                       </span>
-                      {(
+                      {line.stat && (
                         <span className="text-right">
                           <span className="tnum block text-base font-medium text-spec">
-                            {line.signature.value}
+                            {line.stat.value}
                           </span>
                           <span className="block text-[11px] uppercase tracking-wider text-muted">
-                            {line.signature.label}
+                            {line.stat.label}
                           </span>
                         </span>
                       )}
@@ -227,13 +271,15 @@ export default function Home() {
           <Reveal className="text-center">
             <Eyebrow align="center">Specify it yourself</Eyebrow>
             <DisplayHeading
-              top="Tools no one else"
+              top="A tool no one else"
               bottom="in this trade has"
               align="center"
             />
           </Reveal>
 
-          <div className="mt-16 grid gap-5 lg:grid-cols-2">
+          {/* One card, so it runs full width and centred rather than sitting
+              alone in a two-column row looking like something failed to load. */}
+          <div className="mx-auto mt-16 grid max-w-3xl gap-5">
             {[
               {
                 href: "/tools/pattern-designer",
@@ -242,14 +288,6 @@ export default function Home() {
                 spec: "Round · Square · Hex · Slot",
                 kicker:
                   "Tells you when we cannot make it, then offers the nearest pattern we can.",
-              },
-              {
-                href: "/tools/demister-selector",
-                title: "Demister selector",
-                lead: "Size a knitted-mesh mist eliminator from vessel diameter, gas velocity and densities using the Souders–Brown relation.",
-                spec: "Souders–Brown sizing",
-                kicker:
-                  "Detects flooding and calculates the vessel diameter that fixes it.",
               },
             ].map((t, i) => (
               <Reveal key={t.href} delay={i * 90}>

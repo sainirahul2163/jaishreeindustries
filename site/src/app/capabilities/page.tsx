@@ -27,7 +27,6 @@ const limits = [
   { label: "Maximum sheet size", value: "2200 × 4000 mm", note: "Width × length" },
   { label: "Expanded metal thickness", value: "6 mm", note: "Diamond, square, hexagonal, grating, half round" },
   { label: "Expanded standard widths", value: "900 / 1250 / 1500 mm", note: "Custom lengths and coil form available" },
-  { label: "Minimum web (ligament)", value: "0.7 × thickness", note: "Below this the tooling breaks" },
 ];
 
 const processes = [
@@ -87,7 +86,7 @@ const faqs = [
 export default function CapabilitiesPage() {
   return (
     <>
-      <Breadcrumbs schemaOnly trail={[{ label: "Capabilities" }]} />
+      <Breadcrumbs schemaOnly trail={[{ label: "Sizes & limits" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">
@@ -109,7 +108,7 @@ export default function CapabilitiesPage() {
             <SectionHeading
               eyebrow="The limits"
               title="Hard numbers"
-              lead="Four of these catch most drawings: the punching ceiling, the hole-to-thickness rule, the minimum web, and the sheet size."
+              lead="Three of these catch most drawings: the perforation ceiling, the hole-to-thickness rule, and the sheet size."
             />
             <ButtonLink href="/tools/pattern-designer" variant="secondary" className="mt-8">
               Check your pattern
@@ -117,12 +116,14 @@ export default function CapabilitiesPage() {
             </ButtonLink>
           </div>
           <div className="lg:col-span-7">
+            {/* The minimum-web row and its "indicative until confirmed"
+                caveat both came out in December 2026: the figure was never
+                confirmed against this plant's own tooling, and a hedged number
+                under a heading that says "the numbers our tooling actually
+                holds" undermines every other number on the page. The Pattern
+                Designer still enforces the 0.7 × thickness rule and explains
+                it where it bites, which is the honest place for it. */}
             <SpecTable rows={limits} />
-            <p className="mt-4 text-xs leading-relaxed text-muted">
-              The minimum web figure is an industry default and is being
-              confirmed against this plant&rsquo;s own tooling — treat it as
-              indicative until then.
-            </p>
           </div>
         </div>
       </Section>

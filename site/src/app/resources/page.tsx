@@ -7,14 +7,14 @@ import { resources } from "@/lib/resources";
 export const metadata: Metadata = {
   title: "Perforated Sheet Technical Reference",
   description:
-    "Open area formulas, weight charts and standard sizes, what drives perforated sheet price, demister pad sizing, SS 304 vs SS 316, and facade daylight.",
+    "Open area formulas, weight charts and standard sizes, what drives perforated sheet price, SS 304 vs SS 316, and facade daylight.",
   alternates: { canonical: "/resources" },
 };
 
 export default function ResourcesPage() {
   return (
     <>
-      <Breadcrumbs schemaOnly trail={[{ label: "Reference" }]} />
+      <Breadcrumbs schemaOnly trail={[{ label: "Guides" }]} />
       <section className="relative border-b border-border">
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">

@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "Architectural Metal & Filtration — Bhayandar, Mumbai",
   description:
-    "Perforated aluminium facade, expanded jali, ceiling mesh and demister pads from Bhayandar, Mumbai. Built to your drawing since 1985. ISO 9001:2015.",
+    "Perforated sheet, expanded jali, facade panels and custom laser-cut work from Bhayandar, Mumbai. Built to your drawing since 1985. ISO 9001:2015.",
   /* A second, long-form treatment of the homepage, kept for review. Its
      content overlaps "/" almost entirely, so it must not compete with it in
      search: noindex, and the canonical points at the real homepage. */
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
 };
 
 const marqueeProducts = [
-  "Facade & Jali",
-  "Demister Pads",
-  "Specialty Alloys",
+  "Perforated Sheet",
+  "Expanded Jali",
+  "Facade Panels",
   "Custom to Drawing",
   "Ceiling Mesh",
   "Filter Screens",
@@ -146,7 +146,7 @@ export default function LandingPage() {
                         Explore
                         <Arrow />
                       </span>
-                      {(
+                      {line.signature && (
                         <span className="text-right">
                           <span className="tnum block text-base font-medium text-spec">
                             {line.signature.value}
@@ -192,13 +192,6 @@ export default function LandingPage() {
                 lead: "Set hole shape, size and pitch. Watch the sheet redraw at true proportion while open area, ligament, hole count and weight compute live — checked against our real tooling limits.",
                 spec: "Round · Square · Hex · Slot",
                 kicker: "Tells you when we cannot make it, then offers the nearest pattern we can.",
-              },
-              {
-                href: "/tools/demister-selector",
-                title: "Demister selector",
-                lead: "Size a knitted-mesh mist eliminator from vessel diameter, gas velocity and densities using the Souders–Brown relation. Returns pad density, thickness, wire and material.",
-                spec: "Souders–Brown sizing",
-                kicker: "Detects flooding and calculates the vessel diameter that fixes it.",
               },
             ].map((t, i) => (
               <Reveal key={t.href} delay={i * 90}>

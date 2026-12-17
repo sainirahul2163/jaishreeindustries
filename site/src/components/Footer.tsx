@@ -20,15 +20,14 @@ const BUILD_YEAR = new Date().getFullYear();
 
 const toolLinks = [
   { href: "/tools/pattern-designer", label: "Pattern designer" },
-  { href: "/tools/demister-selector", label: "Demister selector" },
 ];
 
 const companyLinks = [
   { href: "/about", label: "About" },
-  { href: "/capabilities", label: "Capabilities" },
+  { href: "/capabilities", label: "Sizes & limits" },
   { href: "/materials", label: "Materials" },
   { href: "/applications", label: "Industries" },
-  { href: "/resources", label: "Reference" },
+  { href: "/resources", label: "Guides" },
   { href: "/mumbai", label: "Across Mumbai" },
   { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },

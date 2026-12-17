@@ -6,10 +6,14 @@ export function Marquee({
   items,
   reverse = false,
   duration = 45,
+  highlight,
 }: {
   items: string[];
   reverse?: boolean;
   duration?: number;
+  /** One item to carry the brand colour, e.g. the top seller. Without it
+      every third item is coloured, which lands on no item in particular. */
+  highlight?: string;
 }) {
   const doubled = [...items, ...items];
 
@@ -28,7 +32,9 @@ export function Marquee({
           <span key={i} className="flex items-center">
             <span
               className={`display whitespace-nowrap px-7 text-[clamp(2rem,6vw,4.25rem)] ${
-                i % 3 === 1 ? "marquee-text-brand" : "marquee-text"
+                (highlight ? item === highlight : i % 3 === 1)
+                  ? "marquee-text-brand"
+                  : "marquee-text"
               }`}
             >
               {item}

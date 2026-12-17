@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           heading: "What the tools store",
           body: [
             <p key="1">
-              The pattern designer and demister selector run entirely in your
+              The pattern designer runs entirely in your
               browser. Nothing you type into them is transmitted to us unless
               you press a send button yourself. The specification is written
               into the page address so you can share or bookmark it — which also

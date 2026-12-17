@@ -34,7 +34,7 @@ export default function TermsPage() {
           heading: "The calculated figures are indicative",
           body: [
             <p key="1">
-              The pattern designer and demister selector are provided as
+              The pattern designer is provided as
               engineering aids. They implement published formulas — open area
               from the group catalogue, and the Souders&ndash;Brown relation for
               mist eliminator sizing — and their arithmetic is tested against
@@ -45,10 +45,9 @@ export default function TermsPage() {
                 They are not a substitute for engineering judgement.
               </strong>{" "}
               Manufacturability checks reflect our general tooling limits, not a
-              commitment for a particular job. Demister sizing uses empirical K
-              factors and an estimated pressure drop, not a vendor curve. Final
-              selection must be confirmed against your own process data. Send us
-              the conditions and we will review them.
+              commitment for a particular job. Final selection must be confirmed
+              against your own process data. Send us the conditions and we will
+              review them.
             </p>,
             <p key="3">
               We accept no liability for decisions taken solely on a figure

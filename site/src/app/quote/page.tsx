@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Section, SectionHeading, Spec } from "@/components/ui";
-import { credentials } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Request a Perforated Sheet or Demister Quote",
+  title: "Request a Perforated Sheet or Expanded Metal Quote",
   description:
-    "Send your perforated sheet, jali or demister pad specification to Jai Shree Industries, Bhayandar, Mumbai. Reply usually the same day, by WhatsApp or email.",
+    "Send your perforated sheet, expanded jali or custom screen specification to Jai Shree Industries, Bhayandar, Mumbai. Reply usually the same day, by WhatsApp or email.",
   alternates: { canonical: "/quote" },
 };
 
@@ -56,13 +55,6 @@ export default function QuotePage() {
               <Spec value="40" unit="yrs" label="In Bhayandar" />
             </div>
 
-            <p className="tnum mt-6 text-[11px] leading-relaxed text-muted">
-              {credentials.iso}
-              <br />
-              GST {credentials.gst}
-              <br />
-              IEC {credentials.iec}
-            </p>
           </div>
         </aside>
       </div>
