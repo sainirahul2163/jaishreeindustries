@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function QuotePage() {
   return (
-    <Section>
+    /* The h1 and the enquiry form, both on the first screen. */
+    <Section reveal={false}>
       <Breadcrumbs schemaOnly trail={[{ label: "Request a quote" }]} />
       <SectionHeading
         eyebrow="Request a quote"

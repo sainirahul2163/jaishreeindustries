@@ -157,7 +157,7 @@ export default async function AnalyticsPage({
 
   if (!cfg || !process.env.ANALYTICS_PASSWORD) {
     return (
-      <Section>
+      <Section reveal={false}>
         <SetupNotice />
       </Section>
     );
@@ -165,7 +165,7 @@ export default async function AnalyticsPage({
 
   if (!unlocked) {
     return (
-      <Section>
+      <Section reveal={false}>
         <GateForm error={sp?.e === "1"} />
       </Section>
     );
@@ -194,7 +194,7 @@ export default async function AnalyticsPage({
     views && views > 0 ? ((enquiries / views) * 100).toFixed(1) : "—";
 
   return (
-    <Section>
+    <Section reveal={false}>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="eyebrow mb-3">Analytics</p>

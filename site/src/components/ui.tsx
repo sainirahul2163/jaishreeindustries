@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { Reveal } from "@/components/landing/Reveal";
 
 /* ---------- Button ---------- */
 
@@ -63,22 +64,44 @@ export function ButtonLink({
 
 /* ---------- Layout ---------- */
 
+/* The @page margin handles the paper's gutter — the screen padding
+   would print as a second, wider one. */
+const sectionInner =
+  "mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12 print:max-w-none print:px-0";
+
 export function Section({
   children,
   className = "",
   id,
+  /**
+   * Fades the section up as it scrolls into view. On by default, because
+   * every interior page builds its body out of these and the alternative
+   * was animating the home page and nothing else.
+   *
+   * Turn it OFF for:
+   *   - the block carrying the page's h1, when the page has no separate
+   *     hero. An element at opacity 0 until hydration is an element the
+   *     browser cannot count as the largest paint, so revealing the first
+   *     screen trades a measured LCP for a flourish nobody scrolled to see.
+   *   - a live tool or a form. Wrapping one in a transitioning transform
+   *     buys nothing and costs a containing block.
+   *   - a section whose own children reveal individually, so the parent
+   *     does not fade in over the top of its staggered contents.
+   */
+  reveal = true,
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
+  reveal?: boolean;
 }) {
   return (
     <section id={id} className={`py-20 md:py-28 ${className}`}>
-      {/* The @page margin handles the paper's gutter — the screen padding
-          would print as a second, wider one. */}
-      <div className="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12 print:max-w-none print:px-0">
-        {children}
-      </div>
+      {reveal ? (
+        <Reveal className={sectionInner}>{children}</Reveal>
+      ) : (
+        <div className={sectionInner}>{children}</div>
+      )}
     </section>
   );
 }

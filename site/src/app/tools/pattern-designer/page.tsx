@@ -53,7 +53,7 @@ export default function PatternDesignerPage() {
         </div>
       </section>
 
-      <Section className="!py-10 md:!py-12 print:!py-0">
+      <Section className="!py-10 md:!py-12 print:!py-0" reveal={false}>
         <PatternDesigner />
       </Section>
 

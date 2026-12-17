@@ -15,7 +15,8 @@ export default function ContactPage() {
   return (
     <>
       <Breadcrumbs schemaOnly trail={[{ label: "Contact" }]} />
-      <Section className="border-b border-border">
+      {/* Carries the h1 on the first screen — see Section's `reveal`. */}
+      <Section className="border-b border-border" reveal={false}>
         <SectionHeading
           eyebrow="Contact"
           title="The plant at Bhayandar"

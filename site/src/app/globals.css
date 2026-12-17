@@ -314,6 +314,30 @@ body {
   }
 }
 
+/* The reveal is a nicety; the words are the product. Two cases hide content
+   with no scroll to bring it back, so both opt out entirely:
+
+   print  — a section below the fold was never observed, so it would go to
+            paper at opacity 0. The pattern designer's spec sheet is meant
+            to be printed, so this is not hypothetical.
+   no JS  — nothing ever sets data-shown, and a prerendered page that is
+            fully in the HTML would read as blank. */
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ---------- Hero entrance ---------- */
 
 @keyframes hero-rise {

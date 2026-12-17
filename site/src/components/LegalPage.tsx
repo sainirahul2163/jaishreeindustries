@@ -38,7 +38,7 @@ export function LegalPage({
         </div>
       </section>
 
-      <Section className="!py-12 md:!py-16">
+      <Section className="!py-12 md:!py-16" reveal={false}>
         <div className="mx-auto max-w-3xl">
           <ol className="space-y-12">
             {sections.map((s, i) => (

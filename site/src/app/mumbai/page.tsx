@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
+import { Reveal } from "@/components/landing/Reveal";
 import { localities } from "@/lib/localities";
 
 export const metadata: Metadata = {
@@ -30,10 +31,13 @@ export default function MumbaiPage() {
         </div>
       </section>
 
-      <Section>
+      {/* The cards reveal individually below, so the Section does not. */}
+      <Section reveal={false}>
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {localities.map((l) => (
-            <li key={l.slug}>
+          {localities.map((l, i) => (
+            /* Capped so a long list's last card is not still waiting a
+               second after the first one landed. */
+            <Reveal as="li" key={l.slug} delay={Math.min(i, 5) * 60}>
               <Link
                 href={`/mumbai/${l.slug}`}
                 className="group flex h-full flex-col rounded-xl border border-border bg-surface p-7 transition-colors hover:border-brand/60"
@@ -58,7 +62,7 @@ export default function MumbaiPage() {
                     : `~${l.distanceKm} km from the plant`}
                 </p>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Section>

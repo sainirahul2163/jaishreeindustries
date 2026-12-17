@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArrowRight, ButtonLink, Section, WhatsAppIcon } from "@/components/ui";
+import { Reveal } from "@/components/landing/Reveal";
 import { productsByFamily } from "@/lib/products";
 import { capabilities, site, whatsappUrl } from "@/lib/site";
 import { jsonLdScript } from "@/lib/jsonld";
@@ -51,8 +52,10 @@ export default function ProductsPage() {
         <Section
           key={family.slug}
           className={fi > 0 ? "border-t border-border" : undefined}
+          /* The family heading and its cards reveal in sequence below. */
+          reveal={false}
         >
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
                 {family.name}
@@ -77,7 +80,7 @@ export default function ProductsPage() {
                 </span>
               </p>
             )}
-          </div>
+          </Reveal>
 
           {/* Four cards in a three-column row leave one stranded on a second
               row, which reads as a loading failure. A group of exactly four
@@ -87,8 +90,10 @@ export default function ProductsPage() {
               products.length === 4 ? "" : "lg:grid-cols-3"
             }`}
           >
-            {products.map((p) => (
-              <li key={p.slug}>
+            {products.map((p, i) => (
+              /* A beat behind the family heading, then one card after
+                 another. Capped so the last is not left trailing. */
+              <Reveal as="li" key={p.slug} delay={80 + Math.min(i, 5) * 60}>
                 <Link
                   href={`/products/${p.slug}`}
                   className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-brand/60"
@@ -113,7 +118,7 @@ export default function ProductsPage() {
                     ))}
                   </ul>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Section>
