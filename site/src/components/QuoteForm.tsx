@@ -123,6 +123,16 @@ export function QuoteForm({ source = "Quote page" }: { source?: string }) {
               material options, a price and a lead time — or with a question if
               the spec needs one.
             </p>
+            {/* Only when there is an address to have sent it to — the action
+                skips the receipt otherwise, and promising one that never
+                arrives is worse than promising nothing. */}
+            {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) && (
+              <p className="mt-2 text-sm leading-relaxed text-secondary">
+                A copy is on its way to{" "}
+                <span className="text-white">{form.email.trim()}</span>. If it
+                is not there in a minute, look in the spam folder.
+              </p>
+            )}
           </div>
         </div>
 

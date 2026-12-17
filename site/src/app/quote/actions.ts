@@ -1,9 +1,10 @@
 "use server";
 
+import { acknowledgement } from "./acknowledgement";
 import { contact } from "@/lib/site";
 
 /**
- * Sends an enquiry straight to the plant.
+ * Sends an enquiry to the plant, and a receipt back to whoever sent it.
  *
  * This is the one place on the site that talks to a third party at runtime,
  * and it exists because the old form handed off to `mailto:` — which opens
@@ -13,8 +14,14 @@ import { contact } from "@/lib/site";
  * Deliberately no SDK: Resend's REST API is one fetch, and a dependency that
  * ships a lead-capture path is a dependency worth not having.
  *
- * Nothing is persisted. The message is composed, posted and forgotten; the
- * only copy is the one in the plant's inbox.
+ * Nothing is persisted. Each message is composed, posted and forgotten; the
+ * only copies are the ones in the two inboxes — the plant's and the buyer's.
+ *
+ * The two sends are not equal and must not be treated as such. The plant's
+ * copy IS the lead: if it fails, the visitor has to be told, because nobody
+ * has their enquiry. The buyer's receipt is a courtesy: if it fails, the lead
+ * is already safe, and showing an error would send a buyer away from a form
+ * that actually worked.
  */
 
 export type EnquiryState =
@@ -86,6 +93,34 @@ function headerSafe(v: string) {
   return v.replace(/[\r\n]+/g, " ").trim();
 }
 
+/**
+ * Posts one message to Resend. Returns null on success, or a reason to log.
+ *
+ * Two messages leave this action now — the lead and the receipt — and they
+ * must fail differently: one costs the job, the other costs nothing. Giving
+ * them a shared sender keeps that decision at the call site, where the
+ * difference is written down, rather than buried in duplicated try/catch.
+ */
+async function postEmail(
+  apiKey: string,
+  payload: Record<string, unknown>,
+): Promise<string | null> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return `${res.status} ${await res.text()}`;
+    return null;
+  } catch (e) {
+    return String(e);
+  }
+}
+
 export async function sendEnquiry(
   _prev: EnquiryState,
   formData: FormData,
@@ -154,47 +189,61 @@ ${rows
 </div>`;
 
   const customerEmail = values.get("email") ?? "";
+  /* One test, two uses: whether the plant can reply to them, and whether
+     there is anywhere to send a receipt. */
+  const replyable = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
   const subject = headerSafe(
     `Enquiry — ${name}${values.get("company") ? ` (${values.get("company")})` : ""}`,
   );
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to,
-        subject,
-        text,
-        html,
-        /* So hitting reply in the inbox goes to the buyer, not to us. Only
-           when it looks like an address — a malformed one makes Resend
-           reject the whole send, losing a lead over a typo. */
-        ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
-          ? { reply_to: headerSafe(customerEmail) }
-          : {}),
-      }),
-    });
+  /* The plant's copy goes first and alone decides what the visitor is told.
+     The acknowledgement is a courtesy; the notification is the lead. */
+  const failure = await postEmail(apiKey, {
+    from,
+    to,
+    subject,
+    text,
+    html,
+    /* So hitting reply in the inbox goes to the buyer, not to us. Only
+       when it looks like an address — a malformed one makes Resend
+       reject the whole send, losing a lead over a typo. */
+    ...(replyable ? { reply_to: headerSafe(customerEmail) } : {}),
+  });
 
-    if (!res.ok) {
-      /* Log the provider's reason for the server console, never the lead's
-         details. The visitor gets the fallback, not an error code. */
-      console.error("[quote] Resend rejected the send:", res.status, await res.text());
-      return {
-        status: "error",
-        message: "That did not send. Please use WhatsApp below, or call us.",
-      };
-    }
-  } catch (e) {
-    console.error("[quote] Could not reach Resend:", e);
+  if (failure) {
+    /* Log the provider's reason for the server console, never the lead's
+       details. The visitor gets the fallback, not an error code. */
+    console.error("[quote] Enquiry did not reach the plant:", failure);
     return {
       status: "error",
       message: "That did not send. Please use WhatsApp below, or call us.",
     };
+  }
+
+  /* Receipt for the buyer. Only when they gave an address that looks like
+     one, and only after the lead is safely in the plant's inbox.
+     A failure here is logged and swallowed: the enquiry HAS been received,
+     so telling the visitor it failed would be a lie that costs us the job. */
+  if (replyable) {
+    const ack = acknowledgement(
+      name,
+      /* Everything they typed, minus the hidden routing field — "Came from:
+         Pattern designer" means something to the plant and nothing to them. */
+      rows.filter(([label]) => label !== "Came from"),
+    );
+    const ackFailure = await postEmail(apiKey, {
+      from,
+      to: [headerSafe(customerEmail)],
+      subject: ack.subject,
+      text: ack.text,
+      html: ack.html,
+      /* They will reply to this one to correct a figure or add a drawing, so
+         it must land in the monitored inbox, not the sending address. */
+      reply_to: contact.email,
+    });
+    if (ackFailure) {
+      console.error("[quote] Acknowledgement to the buyer failed:", ackFailure);
+    }
   }
 
   return { status: "sent" };
