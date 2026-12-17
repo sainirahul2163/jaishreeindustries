@@ -353,13 +353,25 @@ function PatternSwatch({ pattern }: { pattern: PatternDef }) {
   );
 }
 
-export function HolePatternGallery({ only }: { only?: string[] }) {
+export function HolePatternGallery({
+  only,
+  className = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5",
+}: {
+  only?: string[];
+  /** Override the grid — a sector page shows three, not a full library. */
+  className?: string;
+}) {
+  /* Keep the caller's order when they name the patterns: on a sector page
+     the first one is the most typical, and sorting them back into library
+     order would throw that away. */
   const list = only
-    ? holePatterns.filter((p) => only.includes(p.id))
+    ? only
+        .map((id) => holePatterns.find((p) => p.id === id))
+        .filter((p): p is PatternDef => Boolean(p))
     : holePatterns;
 
   return (
-    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <ul className={className}>
       {list.map((p) => (
         <li key={p.id}>
           <PatternSwatch pattern={p} />

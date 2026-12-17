@@ -287,19 +287,23 @@ export const applications: Application[] = [
 export const applicationSlugs = applications.map((a) => a.slug);
 
 /**
- * A sector card's thumbnail: a real sheet in a pattern that sector actually
- * buys, not decoration picked for looks.
+ * The patterns each sector actually specifies, most typical first.
  *
- * Facades take the standard 60° round; screening plates and strainer baskets
- * are square-punched; pharma sieves are fine 45° round; huller screens run
- * round holes in straight rows; intake and dewatering screens run slots; ceilings and screens are where the ornamental sheet goes.
- * A buyer who knows the trade should recognise their own sheet here.
+ * Used twice: the first one is the card thumbnail and the page's hero image,
+ * and the whole list is the gallery on the sector page. Every id here is one
+ * we hold a photograph of, so a sector page never falls back to a drawing —
+ * the point of the gallery is to show a buyer our own sheet.
  */
-export const SECTOR_PATTERN: Record<string, string> = {
-  "architecture-facades": "round60",
-  "industrial-engineering": "straightSquare",
-  pharmaceutical: "round45",
-  "food-processing": "straightRound",
-  "water-treatment": "sideSlot",
-  "interiors-ceilings": "ornamental",
+export const SECTOR_PATTERNS: Record<string, string[]> = {
+  "architecture-facades": ["round60", "hexStag", "ornamental"],
+  "industrial-engineering": ["straightSquare", "sideSlot", "straightRound"],
+  pharmaceutical: ["round45", "round60", "straightRound"],
+  "food-processing": ["straightRound", "round60", "endSlot"],
+  "water-treatment": ["sideSlot", "endSlot", "straightRound"],
+  "interiors-ceilings": ["ornamental", "hexStag", "round45"],
 };
+
+/** The one that represents the sector — its thumbnail and hero image. */
+export const SECTOR_PATTERN: Record<string, string> = Object.fromEntries(
+  Object.entries(SECTOR_PATTERNS).map(([k, v]) => [k, v[0]]),
+);

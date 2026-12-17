@@ -10,7 +10,13 @@ import {
   SectionHeading,
   WhatsAppIcon,
 } from "@/components/ui";
-import { applications, applicationSlugs } from "@/lib/applications";
+import {
+  applications,
+  applicationSlugs,
+  SECTOR_PATTERN,
+  SECTOR_PATTERNS,
+} from "@/lib/applications";
+import { HolePatternGallery } from "@/components/HolePatterns";
 import { productDetails } from "@/lib/products";
 import { whatsappUrl } from "@/lib/site";
 
@@ -46,12 +52,34 @@ export default async function ApplicationPage({
         <div className="perf-bg absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-20 lg:px-12">
           <Breadcrumbs trail={[{ href: "/applications", label: "Industries" }, { label: a.name }]} />
-          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
-            {a.name}
-          </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-secondary md:text-lg">
-            {a.lead}
-          </p>
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
+                {a.name}
+              </h1>
+              <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-secondary md:text-lg">
+                {a.lead}
+              </p>
+            </div>
+            {/* The sheet this sector buys, photographed at our own plant.
+                It fills a hero that was text on one side and nothing on the
+                other, and it is the one image here that is honestly ours —
+                a stock photograph of somebody else's facade would undo the
+                argument the rest of the page is making. */}
+            {SECTOR_PATTERN[a.slug] && (
+              <div className="lg:col-span-5">
+                {/* eslint-disable-next-line @next/next/no-img-element --
+                    480px WebP, already sized for this box. */}
+                <img
+                  src={`/patterns/${SECTOR_PATTERN[a.slug]}.webp`}
+                  alt={`Perforated sheet made by Jai Shree Industries for ${a.name.toLowerCase()}`}
+                  width={480}
+                  height={480}
+                  className="aspect-[4/3] w-full rounded-xl border border-border bg-surface object-cover"
+                />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -136,6 +164,22 @@ export default async function ApplicationPage({
           </aside>
         </div>
       </Section>
+
+      {SECTOR_PATTERNS[a.slug] && (
+        <Section className="border-t border-border">
+          <SectionHeading
+            eyebrow="Hole patterns"
+            title="What this sector specifies"
+            lead="The patterns this work usually calls for, photographed on our own sheet. Hole size, pitch and open area are adjustable on every one."
+          />
+          <div className="mt-10 max-w-4xl">
+            <HolePatternGallery
+              only={SECTOR_PATTERNS[a.slug]}
+              className="grid grid-cols-2 gap-4 sm:grid-cols-3"
+            />
+          </div>
+        </Section>
+      )}
 
       <Section className="border-t border-border bg-surface/30">
         <div className="max-w-3xl">
