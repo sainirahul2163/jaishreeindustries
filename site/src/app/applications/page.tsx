@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, Section } from "@/components/ui";
-import { applications } from "@/lib/applications";
+import { applications, SECTOR_PATTERN } from "@/lib/applications";
 
 export const metadata: Metadata = {
   title: "Industries We Supply — Perforated Metal",
@@ -38,8 +38,24 @@ export default function ApplicationsPage() {
                 href={`/applications/${a.slug}`}
                 className="group flex h-full flex-col rounded-xl border border-border bg-surface p-7 transition-colors hover:border-brand/60"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-lg font-semibold tracking-tight text-white">
+                <div className="flex items-start gap-3.5">
+                  {SECTOR_PATTERN[a.slug] && (
+                    <span className="h-11 w-11 shrink-0 overflow-hidden rounded-md border border-border bg-surface-2">
+                      {/* Decorative — the heading beside it names the sector. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element --
+                          144px WebP, already sized for this box. */}
+                      <img
+                        src={`/patterns/thumbs/${SECTOR_PATTERN[a.slug]}.webp`}
+                        alt=""
+                        width={144}
+                        height={144}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                      />
+                    </span>
+                  )}
+                  <h2 className="flex-1 text-lg font-semibold tracking-tight text-white">
                     {a.name}
                   </h2>
                   <ArrowRight className="mt-1 shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:text-brand" />

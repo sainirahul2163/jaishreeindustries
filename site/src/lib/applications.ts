@@ -285,3 +285,21 @@ export const applications: Application[] = [
 ];
 
 export const applicationSlugs = applications.map((a) => a.slug);
+
+/**
+ * A sector card's thumbnail: a real sheet in a pattern that sector actually
+ * buys, not decoration picked for looks.
+ *
+ * Facades take the standard 60° round; screening plates and strainer baskets
+ * are square-punched; pharma sieves are fine 45° round; huller screens run
+ * round holes in straight rows; intake and dewatering screens run slots; ceilings and screens are where the ornamental sheet goes.
+ * A buyer who knows the trade should recognise their own sheet here.
+ */
+export const SECTOR_PATTERN: Record<string, string> = {
+  "architecture-facades": "round60",
+  "industrial-engineering": "straightSquare",
+  pharmaceutical: "round45",
+  "food-processing": "straightRound",
+  "water-treatment": "sideSlot",
+  "interiors-ceilings": "ornamental",
+};
