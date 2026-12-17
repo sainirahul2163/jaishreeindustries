@@ -161,15 +161,19 @@ export function QuoteForm({ source = "Quote page" }: { source?: string }) {
 
         <dl className="mt-7 grid gap-4 border-t border-border pt-6 text-xs sm:grid-cols-3">
           <div>
-            <dt className="uppercase tracking-wider text-muted">WhatsApp</dt>
+            <dt className="uppercase tracking-wider text-muted">
+              Call or WhatsApp
+            </dt>
             <dd className="tnum mt-1.5 text-white">
-              {contact.phoneSecondaryDisplay}
+              {contact.phonePrimaryDisplay}
             </dd>
           </div>
           <div>
-            <dt className="uppercase tracking-wider text-muted">Phone</dt>
+            <dt className="uppercase tracking-wider text-muted">
+              Call or WhatsApp
+            </dt>
             <dd className="tnum mt-1.5 text-white">
-              {contact.phonePrimaryDisplay}
+              {contact.phoneSecondaryDisplay}
             </dd>
           </div>
           <div>

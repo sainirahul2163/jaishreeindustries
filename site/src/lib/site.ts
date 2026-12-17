@@ -51,10 +51,12 @@ export const contact = {
   phoneSecondary: "+918169765872",
   phoneSecondaryDisplay: "+91 81697 65872",
   /**
-   * Every WhatsApp link on the site and the enquiry form land here — this is
-   * deliberately the secondary number, not the primary one. Change it here and
-   * it changes in the header, footer, floating button, both tools, the quote
-   * form and the printed spec sheets at once.
+   * Which number the WhatsApp buttons open. Both lines take calls and
+   * WhatsApp, so this is a routing choice, not a property of the number —
+   * never label it on the page as "the WhatsApp number", because that tells
+   * a reader the other one cannot take a message. Change it here and it
+   * changes in the footer, the floating button, the pattern designer, the
+   * quote form and the printed spec sheets at once.
    */
   whatsapp: "918169765872",
   /** Domain email — the one to put on print and in directory listings. */

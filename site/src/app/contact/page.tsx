@@ -7,7 +7,7 @@ import { contact, credentials, mapsUrl, units } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Perforated Sheet Maker in Mumbai",
   description:
-    "Call +91 93202 04154 or WhatsApp +91 81697 65872. Jai Shree Industries, Swastik Industrial Estate, Goddev Road, Bhayandar East, Thane 401105 — directions and hours.",
+    "Call or WhatsApp +91 93202 04154 and +91 81697 65872. Jai Shree Industries, Swastik Industrial Estate, Goddev Road, Bhayandar East, Mira Bhayandar 401105 — directions and hours.",
   alternates: { canonical: "/contact" },
 };
 
@@ -24,11 +24,11 @@ export default function ContactPage() {
         />
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          {/* The label must name the number the link actually opens — these
-              are two different numbers. */}
+          {/* Both numbers take calls and WhatsApp, so the buttons name the
+              action rather than claiming a number is for one or the other. */}
           <ButtonLink href={`https://wa.me/${contact.whatsapp}`} external>
             <WhatsAppIcon className="h-4 w-4" />
-            WhatsApp {contact.phoneSecondaryDisplay}
+            WhatsApp us
           </ButtonLink>
           <ButtonLink
             href={`tel:${contact.phonePrimary}`}
@@ -125,10 +125,10 @@ export default function ContactPage() {
                 className="tnum block py-1.5 text-sm text-white transition-colors hover:text-brand"
               >
                 {contact.phoneSecondaryDisplay}
-                <span className="ml-2 text-[11px] uppercase tracking-wider text-brand">
-                  WhatsApp
-                </span>
               </a>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                Both numbers take calls and WhatsApp.
+              </p>
             </div>
 
             <div className="border-t border-border pt-5">
