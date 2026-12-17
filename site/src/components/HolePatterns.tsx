@@ -13,6 +13,30 @@ type PatternDef = {
   render: () => React.ReactNode;
 };
 
+/**
+ * Patterns we hold a photograph of, shot on the plant's own sheet.
+ *
+ * A drawn tile shows the geometry exactly, which is what it is for, but it
+ * cannot show that we make the thing. Where there is a photograph of our own
+ * sheet it goes in the swatch instead, and the drawn tile stays as the
+ * fallback for the patterns nobody has photographed yet.
+ *
+ * Served as a plain <img>, deliberately. The files are already cropped,
+ * flat-fielded and written as 480px WebP at the size the swatch renders, so
+ * next/image would re-encode them on every deployment for no gain and spend
+ * image-optimisation quota the plan does not have much of.
+ */
+const PATTERN_PHOTOS = new Set([
+  "round60",
+  "straightRound",
+  "round45",
+  "hexStag",
+  "ornamental",
+  "endSlot",
+  "sideSlot",
+  "straightSquare",
+]);
+
 const HOLE = "var(--background)";
 
 /** Round hole on a 60° staggered (triangular) pitch. */
@@ -24,9 +48,7 @@ function round60Tile(r: number, p: number) {
     [0, h],
     [p, h],
     [p / 2, h / 2],
-  ].map(([cx, cy], i) => (
-    <circle key={i} cx={cx} cy={cy} r={r} fill={HOLE} />
-  ));
+  ].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={r} fill={HOLE} />);
 }
 
 export const holePatterns: PatternDef[] = [
@@ -284,27 +306,45 @@ export const holePatterns: PatternDef[] = [
 
 function PatternSwatch({ pattern }: { pattern: PatternDef }) {
   const patternId = `hp-${pattern.id}`;
+  const photo = PATTERN_PHOTOS.has(pattern.id);
   return (
     <figure className="overflow-hidden rounded-lg border border-border bg-surface">
-      <svg
-        viewBox="0 0 120 120"
-        className="block h-auto w-full"
-        role="img"
-        aria-label={`${pattern.name} perforation, ${pattern.arrangement}`}
-      >
-        <defs>
-          <pattern
-            id={patternId}
-            width={pattern.w}
-            height={pattern.h}
-            patternUnits="userSpaceOnUse"
-          >
-            {pattern.render()}
-          </pattern>
-        </defs>
-        <rect width="120" height="120" fill="#b8bdc2" />
-        <rect width="120" height="120" fill={`url(#${patternId})`} />
-      </svg>
+      {photo ? (
+        /* eslint-disable-next-line @next/next/no-img-element --
+           The rule assumes an unoptimised source. These are already 480px
+           WebP, cropped and flat-fielded to the exact size the swatch
+           renders, so next/image would re-encode them on every deploy and
+           bill image-optimisation transforms for an identical result. */
+        <img
+          src={`/patterns/${pattern.id}.webp`}
+          alt={`${pattern.name} perforated sheet, ${pattern.arrangement}, made by Jai Shree Industries in Bhayandar`}
+          width={480}
+          height={480}
+          loading="lazy"
+          decoding="async"
+          className="block aspect-square h-auto w-full object-cover"
+        />
+      ) : (
+        <svg
+          viewBox="0 0 120 120"
+          className="block h-auto w-full"
+          role="img"
+          aria-label={`${pattern.name} perforation, ${pattern.arrangement}`}
+        >
+          <defs>
+            <pattern
+              id={patternId}
+              width={pattern.w}
+              height={pattern.h}
+              patternUnits="userSpaceOnUse"
+            >
+              {pattern.render()}
+            </pattern>
+          </defs>
+          <rect width="120" height="120" fill="#b8bdc2" />
+          <rect width="120" height="120" fill={`url(#${patternId})`} />
+        </svg>
+      )}
       <figcaption className="border-t border-border px-3.5 py-3">
         <p className="text-xs font-medium text-white">{pattern.name}</p>
         <p className="mt-0.5 text-[11px] text-muted">{pattern.arrangement}</p>
