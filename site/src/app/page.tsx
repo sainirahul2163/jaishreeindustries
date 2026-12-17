@@ -86,6 +86,24 @@ const homeLines: {
   },
 ];
 
+/**
+ * A sector card's thumbnail: a real sheet in a pattern that sector actually
+ * buys, not decoration picked for looks.
+ *
+ * Facades take the standard 60° round; screening plates and strainer baskets
+ * are square-punched; pharma sieves are fine 45° round; huller screens run
+ * round holes in straight rows; intake and dewatering screens run slots; ceilings and screens are where the ornamental sheet goes.
+ * A buyer who knows the trade should recognise their own sheet here.
+ */
+const SECTOR_PATTERN: Record<string, string> = {
+  "architecture-facades": "round60",
+  "industrial-engineering": "straightSquare",
+  pharmaceutical: "round45",
+  "food-processing": "straightRound",
+  "water-treatment": "sideSlot",
+  "interiors-ceilings": "ornamental",
+};
+
 const timeline = [
   { year: "1970", text: "Founded in Delhi — wire mesh" },
   { year: "1980", text: "Perforated sheets and expanded metal" },
@@ -333,6 +351,25 @@ export default function Home() {
                   href={`/applications/${a.slug}`}
                   className="group flex h-full flex-col bg-surface p-8 transition-colors duration-300 hover:bg-surface-2"
                 >
+                  {SECTOR_PATTERN[a.slug] && (
+                    <span className="mb-5 block h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-surface-2">
+                      {/* Decorative beside the sector name, so no alt text —
+                          a screen reader announcing "standard round
+                          perforated sheet" before every heading would be
+                          noise, and the link already says where it goes. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element --
+                          144px WebP, already sized for the 56px box. */}
+                      <img
+                        src={`/patterns/thumbs/${SECTOR_PATTERN[a.slug]}.webp`}
+                        alt=""
+                        width={144}
+                        height={144}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                      />
+                    </span>
+                  )}
                   <h3 className="text-lg font-semibold tracking-tight text-white">
                     {a.name}
                   </h3>

@@ -93,5 +93,14 @@ for fn, (pid, rot) in MAP.items():
 
     dest = os.path.join(OUT, f"{pid}.webp")
     im.save(dest, "WEBP", quality=80, method=6)
+
+    # A 144px copy for the sector thumbnails on the home page. They render at
+    # 56px, so serving the full swatch there would have cost ~300 KB above the
+    # fold to draw six postage stamps.
+    tdir = os.path.join(OUT, "thumbs")
+    os.makedirs(tdir, exist_ok=True)
+    im.resize((144, 144), Image.LANCZOS).save(
+        os.path.join(tdir, f"{pid}.webp"), "WEBP", quality=78, method=6
+    )
     g = np.asarray(im.convert("L"), dtype=np.float32)
     print(f"{pid:16s} {os.path.getsize(dest)//1024:4d} KB  mean {g.mean():5.1f}  sd {g.std():5.1f}")
